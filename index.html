@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'; worker-src 'none'; manifest-src 'self'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#3d2c20">
+<meta name="description" content="رحلة سينمائية فوتوغرافية داخل حصن عُماني ساحلي مستلهم من جبرين والميراني والجلالي، لاستكشاف بيت القفل، مدار المعرفة، آفاق التقنية وحساب ai.nxt التعليمي.">
+<title>من الفكرة إلى الإبداع | ai.nxt — مسعود العبدلي</title>
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="preload" href="assets/arabic-regular.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="assets/film/facade.webp" as="image" media="(min-aspect-ratio: 3/4)">
+<link rel="preload" href="assets/film/facade-mobile.webp" as="image" media="(max-aspect-ratio: 3/4)">
+<link rel="stylesheet" href="style.css">
+<script src="projects.js" defer></script>
+<script src="film-world.js" defer></script>
+<script src="experiences.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<a class="skip" id="skip" href="#reader" data-ar="تخطّ الجولة إلى الدليل" data-en="Skip the tour to the guide">تخطّ الجولة إلى الدليل</a>
+<div id="world" aria-hidden="true">
+ <canvas id="fort-canvas" aria-label="مشاهد فوتوغرافية متتابعة لحصن عُماني"></canvas>
+ <div class="vignette"></div>
+ <div class="daylight"></div>
+ <div class="film-grain"></div>
+</div>
+<header class="topbar">
+ <a class="brand" id="brand" href="#gate" aria-label="ai.nxt">
+   <span class="fort-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><b></b></span>
+   <span class="brand-type" dir="ltr">ai<span>.</span>nxt</span>
+   <span class="brand-name" data-ar="مسعود العبدلي" data-en="Masoud Al Abdali">مسعود العبدلي</span>
+ </a>
+ <nav class="top-actions" aria-label="الجولة">
+  <button id="map-open" class="top-button" type="button" aria-haspopup="dialog"><span class="ui-icon map-icon" aria-hidden="true"></span><span data-ar="خريطة الحصن" data-en="Fort map">خريطة الحصن</span></button>
+  <button id="book-open" class="top-button" type="button" aria-haspopup="dialog"><span class="ui-icon book-icon" aria-hidden="true"></span><span data-ar="دفتر الرحلة" data-en="Field notebook">دفتر الرحلة</span><span class="book-count" id="book-count">0</span></button>
+  <button id="language" class="square" type="button" aria-label="Switch to English">EN</button>
+  <button id="mode-open" class="square mode-open" type="button" aria-label="خيارات العرض" title="خيارات العرض"><span class="ui-icon settings-icon" aria-hidden="true"></span></button>
+ </nav>
+</header>
+<nav id="product-nav" class="product-nav" aria-label="المنتجات والحساب التعليمي">
+ <button type="button" class="product-nav-item" data-project="lock"><span class="project-emblem lock" aria-hidden="true"></span><span data-ar="بيت القفل" data-en="Lock House">بيت القفل</span></button>
+ <button type="button" class="product-nav-item" data-project="afaaq"><span class="project-emblem afaaq" aria-hidden="true"></span><span data-ar="آفاق التقنية" data-en="Afaaq Tech">آفاق التقنية</span></button>
+ <button type="button" class="product-nav-item" data-project="madar"><span class="project-emblem madar" aria-hidden="true"></span><span data-ar="مدار المعرفة" data-en="Madar">مدار المعرفة</span></button>
+ <button type="button" class="product-nav-item social-nav" data-open="instagram"><span class="instagram-icon" aria-hidden="true"></span><span dir="ltr">ai.nxt</span><span class="social-nav-label" data-ar="ثقافة وعلوم" data-en="Science & culture">ثقافة وعلوم</span></button>
+</nav>
+<main id="scroll-tour">
+ <div id="route-spacer" aria-hidden="true"></div>
+ <div class="tour-interface">
+  <div class="route-indicator">
+   <span class="path-dot"></span><span id="location-name">أمام الحصن</span><div class="route-depth"><i id="route-progress"></i></div>
+   <button id="recenter" type="button" class="recenter" hidden data-ar="إعادة توجيه النظر" data-en="Recenter view">إعادة توجيه النظر</button>
+  </div>
+  <div id="hotspots" aria-label="نقاط الاستكشاف"></div>
+  <div id="station-panel" class="station-panel" aria-live="polite"></div>
+  <div class="wayfinding" id="wayfinding">
+   <button id="back" type="button" class="way-button"><span class="step-icon previous" aria-hidden="true"></span><span data-ar="السابق" data-en="Back">السابق</span></button>
+   <div class="route-navigation"><span id="step-name">بوابة الحصن</span><span id="station-index" class="station-index">1 / 7</span></div>
+   <button id="next" type="button" class="way-button next-button"><span id="next-label">افتح البوابة</span><span class="step-icon" aria-hidden="true"></span></button>
+  </div>
+  <div class="scroll-tip" id="scroll-tip"><span class="scroll-mouse" aria-hidden="true"></span><span data-ar="مرّر لتكمل الرحلة" data-en="Scroll to continue the journey">مرّر لتكمل الرحلة</span></div>
+ </div>
+</main>
+<section id="reader" class="reader" aria-label="دليل الحصن" hidden></section>
+<dialog id="overlay" aria-modal="true" aria-labelledby="dialog-title">
+ <div class="dialog-wrap"><button type="button" id="close-dialog" class="close-dialog" aria-label="إغلاق">×</button><div id="dialog-body"></div></div>
+</dialog>
+<noscript><section class="nojs"><h1>من الفكرة إلى الإبداع</h1><p>معرض أعمال مسعود العبدلي. لتجربة الجولة السينمائية، شغّل JavaScript في المتصفح.</p><p><a href="https://ainxt-tech.github.io/madar-knowledge/">مدار المعرفة</a> · <a href="https://ainxt-tech.github.io/radar/">آفاق التقنية</a> · <a href="https://www.instagram.com/ai.nxt/">ai.nxt</a></p></section></noscript>
+</body></html>
