@@ -32,7 +32,7 @@
 <script src="experiences.js" defer></script>
 <script src="app.js" defer></script>
 </head>
-<body>
+<body class="opening before-discovery">
 <a class="skip" id="skip" href="#reader" data-ar="تخطّ الجولة إلى الدليل" data-en="Skip the tour to the guide">تخطّ الجولة إلى الدليل</a>
 <div id="world" aria-hidden="true">
  <canvas id="fort-canvas" aria-label="مشاهد فوتوغرافية متتابعة لحصن عُماني"></canvas>
@@ -68,13 +68,17 @@
    <button id="recenter" type="button" class="recenter" hidden data-ar="إعادة توجيه النظر" data-en="Recenter view">إعادة توجيه النظر</button>
   </div>
   <div id="hotspots" aria-label="نقاط الاستكشاف"></div>
-  <div id="station-panel" class="station-panel" aria-live="polite"></div>
+  <div id="station-panel" class="station-panel gate hero" aria-live="polite">
+   <p class="panel-kicker" data-ar="مسعود العبدلي" data-en="Masoud Al Abdali">مسعود العبدلي</p>
+   <h1 data-ar="من الفكرة إلى الإبداع" data-en="From idea to creation">من الفكرة إلى الإبداع</h1>
+   <p class="panel-desc" data-ar="أصمّم أدوات تساعدك على تنظيم ملفاتك، ومتابعة التقنية، واكتشاف فرص التعلّم." data-en="I design tools to help you organize files, follow technology and discover learning opportunities.">أصمّم أدوات تساعدك على تنظيم ملفاتك، ومتابعة التقنية، واكتشاف فرص التعلّم.</p>
+   <button class="scroll-entry" type="button" data-go="entrance"><span class="scroll-mouse" aria-hidden="true"></span><span data-ar="مرّر لاستكشاف الحصن" data-en="Scroll to explore the fort">مرّر لاستكشاف الحصن</span></button>
+  </div>
   <div class="wayfinding" id="wayfinding">
    <button id="back" type="button" class="way-button"><span class="step-icon previous" aria-hidden="true"></span><span data-ar="السابق" data-en="Back">السابق</span></button>
    <div class="route-navigation"><span id="step-name">بوابة الحصن</span><span id="station-index" class="station-index">1 / 7</span></div>
    <button id="next" type="button" class="way-button next-button"><span id="next-label">افتح البوابة</span><span class="step-icon" aria-hidden="true"></span></button>
   </div>
-  <div class="scroll-tip" id="scroll-tip"><span class="scroll-mouse" aria-hidden="true"></span><span data-ar="مرّر لتكمل الرحلة" data-en="Scroll to continue the journey">مرّر لتكمل الرحلة</span></div>
  </div>
 </main>
 <section id="reader" class="reader" aria-label="دليل الحصن" hidden></section>

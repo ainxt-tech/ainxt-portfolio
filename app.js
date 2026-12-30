@@ -3,10 +3,10 @@
 const stations=[
  {id:'gate',s:0,short:t('أمام الحصن','Outside the fort'),title:t('من الفكرة إلى الإبداع','From idea to creation'),lead:t('أصمّم أدوات تساعدك على تنظيم ملفاتك، ومتابعة التقنية، واكتشاف فرص التعلّم.','I design tools to help you organize files, follow technology and discover learning opportunities.'),image:'facade',note:'sarooj',px:50,py:90},
  {id:'entrance',s:25,short:t('دهليز البوابة','Entrance passage'),title:t('عبور العتبة','Across the threshold'),lead:t('عبر الباب الخشبي الضخم والدهليز المسقوف نصل إلى قلب الحصن. اكتشف لماذا يغيّر الممر الضيق إحساسك بالمكان.','The timber gate and sheltered passage lead to the heart of the fort. Discover why a narrow passage changes your perception of space.'),image:'gate-open',note:'door',px:50,py:55},
- {id:'courtyard',s:36,short:t('فناء الحصن','Courtyard'),title:t('ثلاثة مشاريع، رؤية واحدة','Three projects, one vision'),lead:t('أنا مسعود العبدلي، مدرب معتمد بوزارة التعليم. اختر عملًا أو واصل السير إلى قاعة المعرفة.','I am Masoud Al Abdali, an accredited Ministry of Education trainer. Choose a project or continue to the knowledge hall.'),image:'courtyard',note:'court',px:50,py:40},
+ {id:'courtyard',s:36,short:t('فناء الحصن','Courtyard'),title:t('ثلاثة مشاريع، رؤية واحدة','Three projects, one vision'),lead:t('أنا مسعود العبدلي، مدرب معتمد بوزارة التعليم. اختر الحل الذي يناسب احتياجك، أو واصل الجولة.','I am Masoud Al Abdali, an accredited Ministry of Education trainer. Choose a solution that suits your needs, or continue the tour.'),image:'courtyard',note:'court',px:50,py:40},
  {id:'knowledge',s:62,short:t('قاعة المعرفة','Knowledge hall'),title:t('مرصدان لعالمٍ متجدد','Two gateways to discovery'),lead:t('من أخبار التقنية إلى العلوم والفرص التعليمية. اختر المرصد الذي تحتاجه.','From technology news to science and educational opportunities. Choose your observatory.'),image:'knowledge',projects:['madar','afaaq'],note:'sources',px:82,py:40},
  {id:'innovation',s:101,short:t('معمل الابتكار','Innovation workshop'),title:t('بيت القفل','Lock House'),lead:t('حل برمجي لتنظيم الملفات في خزائن مستقلة وإدارة صلاحيات الوصول.','A software project for organizing files into separate vaults and managing access roles.'),image:'workshop',projects:['lock'],note:'problem',px:17,py:40},
- {id:'majlis',s:145,short:t('مجلس ai.nxt','ai.nxt majlis'),title:t('المعرفة للجميع','Knowledge for everyone'),lead:t('ai.nxt حساب تعليمي لنشر الثقافة والعلوم والتقنية والذكاء الاصطناعي. تابع المعرفة خارج أسوار الحصن.','ai.nxt is an educational account sharing culture, science, technology and AI. Keep learning beyond these walls.'),image:'majlis',note:'learn',px:50,py:22},
+ {id:'majlis',s:145,short:t('مجلس ai.nxt','ai.nxt majlis'),title:t('المعرفة للجميع','Knowledge for everyone'),lead:t('تعلّم أفكارًا عملية في التقنية والذكاء الاصطناعي، واكتشف مفاهيم علمية وثقافية عبر حساب ai.nxt التعليمي.','Learn practical technology and AI ideas, and discover science and cultural concepts on the ai.nxt educational account.'),image:'majlis',note:'learn',px:50,py:22},
  {id:'tower',s:200,short:t('سطح الحصن','Fort terrace'),title:t('لكل فكرة أفق جديد','Every idea has a new horizon'),lead:t('رحلتك لا تنتهي هنا؛ اختر ما تريد استكشافه من أعمالي أو تابع ai.nxt لمواصلة التعلّم.','Your journey continues here: explore my projects or follow ai.nxt to keep learning.'),image:'terrace',note:'future',px:68,py:11}
 ];
 const notes={
@@ -55,15 +55,15 @@ const whatsappUrl='https://wa.me/96894050877';
 const instagramUrl='https://www.instagram.com/ai.nxt/';
 const projectOrder=['lock','afaaq','madar'];
 const shortValue={
- lock:t('خزائن رقمية لتنظيم الملفات','Digital vaults for organizing files'),
- afaaq:t('أخبار التقنية والذكاء الاصطناعي','Technology and AI news'),
- madar:t('العلوم والأبحاث والفرص التعليمية','Science, research and learning opportunities')
+ lock:t('نظّم ملفاتك في خزائن رقمية','Organize files in digital vaults'),
+ afaaq:t('تابع جديد التقنية والذكاء الاصطناعي','Follow the latest technology and AI news'),
+ madar:t('اكتشف العلوم والأبحاث والفرص التعليمية','Discover science, research and learning opportunities')
 };
 function projectButton(id){const p=projects.find(x=>x.id===id);if(!p)return '';return '<button class="project-pill" data-project="'+id+'" type="button"><span class="project-emblem '+id+'" aria-hidden="true"></span><span>'+esc(L(p.name))+'</span></button>'}
 function noteButton(id){return '<button type="button" data-note="'+id+'" class="secondary note-action">'+esc(saved.has(id)?tr('saved'):tr('note'))+'</button>'}
 function igLink(label,cls='primary'){return '<a class="'+cls+'" href="'+instagramUrl+'" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer"><span class="instagram-icon" aria-hidden="true"></span>'+esc(label)+'</a>'}
-// Immediate, equal access to the three projects; no changes to the camera route.
-function heroProjects(){
+// Reveal the three destinations together only after the visitor reaches the courtyard.
+function courtyardProjects(){
  return '<section class="hero-projects" aria-label="'+esc(L(t('اختر مشروعك','Choose your project'))) +'"><h2>'+esc(L(t('اختر مشروعك','Choose your project')))+'</h2><div class="hero-project-list">'+projectOrder.map(id=>{
   const p=projects.find(x=>x.id===id);
   return '<button type="button" class="hero-project" data-project="'+id+'"><span class="project-emblem '+id+'" aria-hidden="true"></span><span class="hero-project-copy"><strong>'+esc(L(p.name))+'</strong><small>'+esc(L(shortValue[id]))+'</small></span></button>';
@@ -79,23 +79,25 @@ function projectCard(id,expanded=false){
 }
 function productGrid(ids,expanded=false){return '<div class="product-grid '+(ids.length===1?'single':'')+(expanded?' catalog-grid':'')+'">'+ids.map(id=>projectCard(id,expanded)).join('')+'</div>'}
 function igFeature(){return '<div class="instagram-feature"><div class="ig-avatar" aria-hidden="true"><span class="instagram-icon"></span></div><div class="ig-copy"><strong dir="ltr">@ai.nxt</strong><p>'+esc(L(t('علوم · ثقافة · تقنية · ذكاء اصطناعي','Science · Culture · Tech · AI')))+'</p></div>'+igLink(L(t('تابع الحساب','Follow account')),'ig-action')+'</div>'}
-function renderPanel(st){document.body.classList.toggle('at-gate',st?.id==='gate');const key=st?st.id+'|'+lang+'|'+saved.has(st.note):'transit|'+transit(s).id+'|'+lang;if(key===panelKey)return;panelKey=key;
+function renderPanel(st){document.body.classList.toggle('at-gate',st?.id==='gate');document.body.classList.toggle('at-courtyard',st?.id==='courtyard');const key=st?st.id+'|'+lang+'|'+saved.has(st.note):'transit|'+transit(s).id+'|'+lang;if(key===panelKey)return;panelKey=key;
  if(!st){const z=transit(s);panel.className='station-panel transit';panel.innerHTML='<h2>'+esc(L(z.title))+'</h2>';return}
  panel.className='station-panel '+st.id+(st.id==='gate'?' hero':'')+(st.projects?' product-station':'');
  let html='<p class="panel-kicker">'+esc(st.id==='gate'?L(t('مسعود العبدلي','Masoud Al Abdali')):L(st.short))+'</p><'+(st.id==='gate'?'h1':'h2')+'>'+esc(L(st.title))+'</'+(st.id==='gate'?'h1':'h2')+'>';
  html+='<p class="panel-desc">'+esc(L(st.lead))+'</p>';
- if(st.id==='gate')html+=heroProjects();
+ if(st.id==='gate'){
+  html+='<button class="scroll-entry" type="button" data-go="entrance"><span class="scroll-mouse" aria-hidden="true"></span><span>'+esc(L(t('مرّر لاستكشاف الحصن','Scroll to explore the fort')))+'</span></button>';
+  panel.innerHTML=html;return;
+ }
+ if(st.id==='courtyard')html+=courtyardProjects();
  if(st.projects)html+=productGrid(st.projects);
  if(st.id==='majlis')html+=igFeature();
  html+='<div class="panel-actions">';
- if(st.id==='gate')html+='<button class="primary" data-go="entrance" type="button">'+esc(L(t('تجوّل في الحصن','Tour the fort')))+'</button>';
- else if(st.id==='tower')html+='<button class="primary" data-open="catalog">'+esc(L(t('استعرض المنتجات','Explore the products')))+'</button>'+igLink(L(t('تابع ai.nxt التعليمي','Follow ai.nxt')),'secondary');
+ if(st.id==='tower')html+='<button class="primary" data-open="catalog">'+esc(L(t('استعرض المنتجات','Explore the products')))+'</button>'+igLink(L(t('تابع ai.nxt التعليمي','Follow ai.nxt')),'secondary');
  else if(st.id==='knowledge')html+='<button class="secondary note-action" data-note="sources">'+esc(L(t('مهارة التحقق من المصادر','Verify your sources')))+'</button>';
  else if(st.id==='innovation')html+='<button class="secondary note-action" data-note="problem">'+esc(L(t('فكرة الحل الرقمي','The digital solution')))+'</button>';
  else if(st.id==='majlis')html+='<button class="secondary" data-open="instagram">'+esc(L(t('اكتشف محتوى الحساب','Discover the account')))+'</button>';
- else if(st.id==='courtyard')html+='<button class="primary" data-open="catalog">'+esc(L(t('شاهد الأعمال الثلاثة','See all three projects')))+'</button><button class="secondary" data-go="knowledge">'+esc(L(t('إلى قاعة المعرفة','To the knowledge hall')))+'</button>';
+ else if(st.id==='courtyard')html+='<button class="primary" data-go="knowledge">'+esc(L(t('واصل الجولة','Continue the tour')))+'</button>'+noteButton(st.note);
  else if(st.id==='entrance')html+=noteButton(st.note);
- if(st.id==='gate')html+='<button class="secondary note-action gate-about" data-open="about">'+esc(L(t('عن الحصن','About the fort')))+'</button>';
  if(st.id==='tower')html+='<button class="secondary note-action" data-open="book">'+esc(tr('book'))+'</button>';
  html+='</div>';if(st.id==='tower')html+=contactBlock();panel.innerHTML=html;
 }
@@ -131,15 +133,24 @@ function renderHotspots(st){
  const bw=btn.offsetWidth,bh=btn.offsetHeight;
  btn.hidden=px<bw/2+10||px>innerWidth-bw/2-10||py<bh/2+8||py>innerHeight-bh/2-8||(px>=r.left-bw/2&&px<=r.right+bw/2&&py>=r.top-bh/2&&py<=r.bottom+bh/2);
 }
+// The introduction is a clean vista. Controls follow the tour, and the
+// project index is revealed after the first project-selection scene.
+function syncTourChrome(position){
+ const cinematic=mode==='3d';
+ document.body.classList.toggle('opening',cinematic&&position<=5.8);
+ document.body.classList.toggle('before-discovery',cinematic&&position<41.4);
+ panel.style.setProperty('--intro-opacity',String(Math.max(0,1-position/5.8)));
+}
 function updateTour(){
  if(mode!=='3d'||!world)return;
  const target=currentS();s=Math.abs(target-s)<.10?target:s+(target-s)*.38;const st=stationAt(s),prev=lastStation(s),next=nextStation(s);
+ syncTourChrome(s);
  if(st&&!visited.has(st.id)){visited.add(st.id);persist()}
  if(st&&Math.abs(s-st.s)<1.5&&!dialog.open&&!location.hash.startsWith('#project-'))history.replaceState(null,'','#'+st.id);
  const where=st?L(st.short):L(transit(s).kicker);
  $('#location-name').textContent=where;$('#step-name').textContent=where;$('#station-index').textContent=(stations.indexOf(prev)+1)+' / '+stations.length;$('#route-progress').style.transform='scaleX('+(s/maxS).toFixed(4)+')';$('#wayfinding').style.setProperty('--travel-progress',(s/maxS*100).toFixed(2)+'%');
  $('#back').disabled=s<3;$('#next-label').textContent=s<4?tr('start'):s>=maxS-3?tr('revisit'):L(t('إلى '+L(next.short),'To '+L(next.short)));
- $('#scroll-tip').hidden=s>7;$('#recenter').hidden=true;
+ $('#recenter').hidden=true;
  renderPanel(st);$$('.product-nav-item').forEach(b=>b.classList.toggle('current-room',!!(st?.projects?.includes(b.dataset.project)||(st?.id==='majlis'&&b.dataset.open==='instagram'))));world.render(s,lookYaw,lookPitch,warm?.8:.14);renderHotspots(st);if(Math.abs(target-s)>.10)schedule();
 }
 function schedule(){if(raf)return;raf=requestAnimationFrame(()=>{raf=0;updateTour()})}
@@ -191,7 +202,7 @@ function renderReader(){let body='<header><p class="dialog-kicker">'+esc(L(t('م
  for(let st of stations){if(st.id==='gate')continue;body+='<article class="reader-stop" id="reader-'+st.id+'"><img src="assets/film/'+st.image+'.webp" loading="lazy" alt="'+esc(L(st.short))+'"><div><p class="dialog-kicker">'+esc(L(st.short))+'</p><h2>'+esc(L(st.title))+'</h2><p>'+esc(L(st.lead))+'</p>'+(st.projects?productGrid(st.projects):'')+(st.id==='majlis'?igFeature():'')+'<div class="panel-actions">'+noteButton(st.note)+(st.id==='tower'?'<button class="primary" data-open="catalog">'+esc(L(t('عرض المنتجات','Explore products')))+'</button>':'')+'</div>'+(st.id==='tower'?contactBlock():'')+'</div></article>'}
  $('#reader').innerHTML=body;
 }
-function changeMode(m,keep=true){stopWalking();closeDialog(false);let old=lastStation(),pos=s;mode=m;if(m==='3d'&&!initWorld())mode='reader';document.body.classList.toggle('reader-mode',mode==='reader');$('#reader').hidden=mode!=='reader';
+function changeMode(m,keep=true){stopWalking();closeDialog(false);let old=lastStation(),pos=s;mode=m;if(m==='3d'&&!initWorld())mode='reader';document.body.classList.toggle('reader-mode',mode==='reader');$('#reader').hidden=mode!=='reader';syncTourChrome(keep?pos:0);
  if(mode==='reader'){renderReader();if(keep)requestAnimationFrame(()=>old.id==='gate'?scrollTo(0,0):document.getElementById('reader-'+old.id)?.scrollIntoView());else scrollTo(0,0)}
  else {requestAnimationFrame(()=>{scrollToS(keep?pos:0);schedule()})}persist();updateLabels()}
 function saveNote(id){if(!notes[id])return;saved.add(id);persist();$('#book-count').textContent=saved.size+'/'+Object.keys(notes).length;panelKey='';if(dialogKind)renderDialog(dialogKind,dialogId);if(mode==='reader')renderReader();else schedule()}
