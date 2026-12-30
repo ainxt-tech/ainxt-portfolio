@@ -601,3 +601,130 @@ body.opening .station-panel.hero .panel-desc{
  .station-panel.courtyard>h2{font-size:clamp(32px,3.25vw,46px);line-height:1.25}
  .station-panel.courtyard .panel-desc{font-size:16px;line-height:1.6;margin:7px 0 11px}
 }
+
+/* Editorial tour: the architecture is the subject, not the interface. */
+body:not(.reader-mode){--header:56px;--dock:52px}
+body:not(.reader-mode) #route-spacer{height:970vh;height:970svh}
+body:not(.reader-mode) .product-nav,body:not(.reader-mode) .route-indicator{display:none!important}
+body:not(.reader-mode) .topbar{
+ min-height:calc(56px + var(--safe-top));padding:var(--safe-top) clamp(16px,3.5vw,50px) 0;
+ background:linear-gradient(180deg,#231a1299,transparent);gap:8px;
+}
+body:not(.reader-mode) .brand{min-height:44px;gap:7px;text-shadow:0 1px 8px #24160c}
+body:not(.reader-mode) .brand-type{font-size:26px}
+body:not(.reader-mode) .fort-mark{width:24px;height:27px}
+body:not(.reader-mode) .fort-mark b{height:15px;width:10px}
+body:not(.reader-mode) .brand-name{display:none}
+body:not(.reader-mode) .top-actions>.top-button:not(.menu-open),body:not(.reader-mode) .top-actions>.square{display:none}
+body:not(.reader-mode) .top-actions .menu-open{display:inline-flex;min-height:44px;min-width:44px;border:0;background:transparent;backdrop-filter:none;font-size:13px;text-shadow:0 1px 9px #23190c}
+body:not(.reader-mode) .menu-icon{width:19px}
+body:not(.reader-mode) .vignette,body:not(.reader-mode).at-courtyard .vignette{
+ background:linear-gradient(0deg,#24170fe0 0%,#291c1477 17%,#24170f08 37%,transparent 47%),linear-gradient(180deg,#231a1245,transparent 15%);box-shadow:none
+}
+body:not(.reader-mode)[data-stop="transit"] .vignette,body:not(.reader-mode)[data-stop="entrance"] .vignette{
+ background:linear-gradient(0deg,#23180f8a,transparent 16%),linear-gradient(180deg,#231a1245,transparent 15%);
+}
+body:not(.reader-mode) .film-grain{display:none}
+body:not(.reader-mode) .station-panel:not(.hero),body:not(.reader-mode) .station-panel.courtyard{
+ position:absolute;inset-inline-start:clamp(22px,4.4vw,72px);inset-inline-end:auto;bottom:calc(68px + var(--safe-bottom));
+ width:min(415px,37vw);max-width:100%;overflow:visible;max-height:none;text-align:start;
+ pointer-events:none;text-shadow:0 2px 12px #1c140de6;transition:opacity .18s;
+}
+body:not(.reader-mode) .station-panel:not(.hero) h2{
+ font-size:clamp(30px,3.3vw,49px);line-height:1.25;margin:0 0 6px;letter-spacing:-.025em;
+}
+body:not(.reader-mode) .station-panel:not(.hero) .panel-desc{
+ font-size:clamp(14px,1.25vw,17px);line-height:1.6;margin:0 0 3px;max-width:390px;color:#fff7e8;
+}
+body:not(.reader-mode) .station-panel.innovation{left:auto;right:clamp(22px,4.4vw,72px);text-align:right}
+body:not(.reader-mode) .station-panel.knowledge{left:clamp(22px,4.4vw,72px);right:auto}
+body:not(.reader-mode) .station-panel.majlis{left:clamp(22px,4.4vw,72px);right:auto}
+body:not(.reader-mode) .station-panel.tower{right:clamp(22px,4.4vw,72px);left:auto}
+.scene-link,.destination-list button{
+ pointer-events:auto;display:inline-flex;align-items:center;gap:9px;min-height:44px;min-width:44px;
+ padding:6px 0;color:#fff4db;font-size:14px;font-weight:700;text-decoration:underline;text-underline-offset:6px;text-decoration-color:#d9b184;text-decoration-thickness:1px;
+ background:none;border:0;border-radius:0;text-shadow:0 2px 7px #22170f;
+}
+.scene-link:hover,.destination-list button:hover{color:#ffdb9d}
+.scene-link span:not(.instagram-icon),.destination-list span{font:17px/1 Arial;color:#edc68d}
+.destination-list{display:flex;align-items:center;flex-wrap:wrap;gap:0 17px;margin-top:5px}
+.destination-list button{white-space:nowrap}
+.terrace-links{display:flex;gap:0 20px;flex-wrap:wrap;pointer-events:auto}
+body:not(.reader-mode) .wayfinding{
+ inset:auto clamp(14px,3vw,45px) calc(7px + var(--safe-bottom));height:52px;width:auto;max-width:420px;
+ padding:2px 0;gap:6px;border:0;background:transparent;border-radius:0;backdrop-filter:none;box-shadow:none;
+}
+body:not(.reader-mode) .wayfinding:before{
+ content:"";position:absolute;left:0;right:0;top:0;height:1px;background:#f9e8c64d
+}
+body:not(.reader-mode) .wayfinding:after{
+ content:"";position:absolute;right:0;top:0;height:1px;width:var(--travel-progress,0%);background:#edc68d
+}
+[dir=ltr] body:not(.reader-mode) .wayfinding:after{left:0;right:auto}
+body:not(.reader-mode) .way-button{
+ min-height:44px;min-width:44px;border:0;background:transparent;color:#fff4db;font-size:13px;padding:0 7px;
+ text-shadow:0 1px 8px #1f160e;
+}
+body:not(.reader-mode) .way-button .step-icon{display:none}
+body:not(.reader-mode) .way-button:hover:not(:disabled){color:#f5d2a4;background:transparent}
+body:not(.reader-mode) .route-navigation{font-size:12px;text-shadow:0 1px 9px #24190d}
+body:not(.reader-mode) .station-index{font-size:10px;letter-spacing:1px;color:#efcf9e}
+body:not(.reader-mode).opening .vignette{
+ background:linear-gradient(0deg,#22170fee,#22170f9c 15%,#22170f18 39%,transparent 55%);
+}
+body:not(.reader-mode).opening .station-panel.hero{
+ width:min(790px,calc(100% - 40px));inset-inline:0;bottom:calc(18px + var(--safe-bottom));margin-inline:auto;max-height:none;
+}
+body:not(.reader-mode).opening .station-panel.hero h1{font-size:clamp(32px,4.5vw,64px);line-height:1.23}
+body:not(.reader-mode).opening .station-panel.hero .panel-kicker{font-size:clamp(15px,1.35vw,19px);margin-bottom:5px}
+body:not(.reader-mode).opening .station-panel.hero .panel-desc{font-size:clamp(14px,1.25vw,17px);line-height:1.55;margin-bottom:8px}
+body:not(.reader-mode) .scroll-entry{background:none;border:0;padding:0 8px;min-height:44px;font-size:13px;text-decoration:underline;text-underline-offset:5px}
+body:not(.reader-mode) .scroll-entry:hover{color:#f5d2a4;background:none}
+.menu-destinations{margin-bottom:20px;padding-bottom:16px;border-bottom:1px solid #cdb79a}
+@media(min-width:761px) and (min-height:551px){
+ body:not(.reader-mode)[data-stop="innovation"] .vignette,body:not(.reader-mode)[data-stop="tower"] .vignette{
+  background:linear-gradient(305deg,#20160ee0,transparent 39%),linear-gradient(0deg,#251a118c,transparent 25%),linear-gradient(180deg,#251b1245,transparent 15%)
+ }
+ body:not(.reader-mode)[data-stop="knowledge"] .vignette,body:not(.reader-mode)[data-stop="majlis"] .vignette{
+  background:linear-gradient(55deg,#20160ee0,transparent 39%),linear-gradient(0deg,#251a118c,transparent 25%),linear-gradient(180deg,#251b1245,transparent 15%)
+ }
+}
+@media(max-width:760px){
+ body:not(.reader-mode) .topbar{padding-inline:15px}
+ body:not(.reader-mode) .station-panel:not(.hero),body:not(.reader-mode) .station-panel.courtyard{
+  inset-inline:18px;width:auto;bottom:calc(64px + var(--safe-bottom));text-align:start;
+ }
+ body:not(.reader-mode) .station-panel:not(.hero) h2{font-size:clamp(26px,7.2vw,38px);margin-bottom:6px}
+ body:not(.reader-mode) .station-panel:not(.hero) .panel-desc{font-size:14px;line-height:1.6;margin-bottom:4px}
+ .destination-list{gap:0 11px;margin-top:2px}.destination-list button{font-size:13px;gap:3px}
+ .destination-list button span{font-size:12px}
+ .terrace-links{gap:0 16px}.scene-link{font-size:13px}
+ body:not(.reader-mode) .wayfinding{inset-inline:16px;max-width:none}
+ body:not(.reader-mode) .vignette,body:not(.reader-mode).at-courtyard .vignette{
+  background:linear-gradient(0deg,#23170fe8,#23170fa9 19%,#23170f18 37%,transparent 47%),linear-gradient(180deg,#231a1245,transparent 13%)
+ }
+ body:not(.reader-mode).opening .station-panel.hero{inset-inline:14px;width:auto;bottom:calc(15px + var(--safe-bottom))}
+ body:not(.reader-mode).opening .station-panel.hero h1{font-size:clamp(29px,8.5vw,45px);line-height:1.28}
+ body:not(.reader-mode).opening .station-panel.hero .panel-desc{font-size:15px;line-height:1.6;max-width:360px}
+}
+@media(max-height:550px) and (orientation:landscape){
+ body:not(.reader-mode) .topbar{min-height:48px}
+ body:not(.reader-mode) .station-panel:not(.hero){bottom:calc(54px + var(--safe-bottom));width:min(45vw,370px)}
+ body:not(.reader-mode) .station-panel:not(.hero) h2{font-size:clamp(23px,3.5vw,32px);margin-bottom:1px}
+ body:not(.reader-mode) .station-panel:not(.hero) .panel-desc{font-size:13px;line-height:1.35}
+ body:not(.reader-mode) .station-panel:not(.hero) .scene-link{font-size:12px}
+ body:not(.reader-mode) .wayfinding{height:46px;bottom:calc(2px + var(--safe-bottom))}
+ body:not(.reader-mode).opening .station-panel.hero{bottom:calc(5px + var(--safe-bottom))}
+ body:not(.reader-mode).opening .station-panel.hero h1{font-size:clamp(26px,4vw,43px);margin-bottom:3px}
+ body:not(.reader-mode).opening .station-panel.hero .panel-desc{font-size:13px;line-height:1.45;margin-bottom:2px}
+}
+
+body:not(.reader-mode) .station-panel:not(.hero){opacity:var(--scene-opacity,1);transition:none}
+body:not(.reader-mode) .way-button,body:not(.reader-mode) .top-actions .menu-open{font-size:14px}
+@media(max-width:760px){
+ body:not(.reader-mode) .station-panel:not(.hero) .panel-desc{font-size:16px;line-height:1.55}
+ body:not(.reader-mode) .scene-link,.destination-list button{font-size:14px}
+}
+@media(max-height:550px) and (orientation:landscape){
+ body:not(.reader-mode) .station-panel:not(.hero) .panel-desc{font-size:14px;line-height:1.35}
+}
