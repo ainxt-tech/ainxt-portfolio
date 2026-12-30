@@ -396,3 +396,109 @@ dialog{background:#f8f1e4;color:#2c271f;border-radius:5px;border-color:#c8ab83;m
 .product-card.madar .product-identity img{object-position:88% center}
 [dir=rtl] .ig-copy strong{text-align:right}
 [dir=ltr] .ig-copy strong{text-align:left}
+
+/* Phase 1 — clear destinations, compact mobile controls and direct collaboration. */
+.menu-open{display:none}
+.menu-icon{width:17px;height:13px;display:inline-block;border-block:1.6px solid currentColor;position:relative}
+.menu-icon:after{content:"";height:1.6px;background:currentColor;position:absolute;inset-inline:0;top:5px}
+.menu-list{display:grid;gap:8px;margin-top:20px}
+.menu-list>.secondary{width:100%;justify-content:space-between;text-align:start;min-height:48px;padding:12px 16px}
+.hero-projects{pointer-events:auto;margin:12px 0 14px;text-shadow:none}
+.hero-projects h2{font-size:14px!important;font-weight:700;letter-spacing:0;margin:0 0 7px;color:#f7e2bf;text-shadow:0 1px 5px #21180f}
+.hero-project-list{display:grid;gap:5px;grid-template-columns:1fr}
+.hero-project{display:flex;align-items:center;gap:13px;min-height:56px;width:100%;text-align:start;background:#f3e7d2;color:#30271e;border:1px solid #c9a77b;border-radius:4px;padding:8px 13px;box-shadow:0 2px 9px #211a1336}
+.hero-project:hover,.hero-project:focus-visible{background:#fffaee;border-color:#f0d1a1}
+.hero-project>.project-emblem{color:#85623e;margin-inline:3px}
+.hero-project-copy{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 12px;min-width:0;flex:1}
+.hero-project-copy strong{font-size:17px;line-height:1.4}
+.hero-project-copy small{font-size:14px;line-height:1.45;color:#62513d}
+.station-panel.hero h1{font-size:clamp(36px,4.1vw,61px);line-height:1.21}
+.station-panel.hero .panel-desc{margin:7px 0 10px;line-height:1.55}
+.contact-block{margin-top:13px;padding:13px 16px;background:#f4e9d7;color:#31271e;border:1px solid #c5a477;border-radius:5px;text-shadow:none;pointer-events:auto;max-width:560px}
+.contact-block h3{font-size:23px;line-height:1.35;margin:0 0 3px;color:#392d20}
+.contact-block p{font-size:14px;line-height:1.55;margin:0 0 9px;color:#5e4e3b}
+.contact-block .contact-whatsapp{background:#3b5549;color:#fff9ee;border-color:#3b5549;min-height:44px}
+.contact-block .contact-whatsapp:hover{background:#29483a}
+.reader-stop .contact-block{max-width:none}
+.station-panel.tower .panel-actions{gap:5px}
+.station-panel .note-action,.station-panel.product-station .note-action{min-height:44px}
+@media(min-width:761px) and (min-height:550px){
+ .station-panel.hero{width:min(540px,43vw)}
+ .station-panel.hero .hero-project-copy{display:grid;grid-template-columns:minmax(120px,.85fr) minmax(0,1.4fr);gap:5px 14px}
+}
+@media(max-width:760px){
+ :root{--header:48px;--product-bar:48px;--dock:52px}
+ .topbar{min-height:calc(var(--header) + var(--safe-top));background:#24211be8;padding-inline:10px}
+ .top-actions>.top-button:not(.menu-open),.top-actions>.square{display:none}
+ .top-actions .menu-open{display:inline-flex;min-height:44px;min-width:44px;padding:5px 10px;gap:8px;font-size:13px}
+ .brand{min-height:44px;gap:6px}
+ .brand-name{display:block;padding-inline-start:7px;line-height:1.3;font-size:12px;max-width:125px;white-space:normal;color:#fff5e5}
+ .product-nav{top:calc(var(--header) + var(--safe-top));width:calc(100% - 20px);grid-template-columns:repeat(4,minmax(0,1fr));border-radius:4px}
+ .product-nav-item{min-height:46px;padding:3px 2px;gap:2px;font-size:12px;line-height:1.2;white-space:normal;overflow-wrap:normal}
+ .product-nav-item.social-nav{font-size:12px}
+ .route-indicator{display:none}
+ .wayfinding{bottom:calc(2px + var(--safe-bottom));height:50px;padding:2px 5px;gap:5px;max-width:100%;inset-inline:8px;overflow:hidden}
+ .wayfinding:after{content:"";position:absolute;bottom:0;inset-inline-start:0;width:var(--travel-progress,0%);height:2px;background:#e9c48d;pointer-events:none}
+ .way-button{min-height:44px;min-width:44px;max-width:45%;font-size:12px;padding:5px 8px;line-height:1.2}
+ .route-navigation{gap:2px;font-size:12px}
+ .station-index{font-size:11px}
+ .station-panel,.station-panel.hero,.station-panel.knowledge,.station-panel.innovation,.station-panel.majlis,.station-panel.tower{bottom:calc(var(--dock) + var(--safe-bottom) + 10px)}
+ .station-panel.hero h1{font-size:clamp(29px,8.2vw,43px);line-height:1.2}
+ .station-panel.hero .panel-kicker{font-size:14px}
+ .station-panel.hero .panel-desc{font-size:15px;margin:5px 0 8px;line-height:1.45}
+ .hero-projects{margin:7px 0 10px}
+ .hero-projects h2{font-size:14px!important;margin-bottom:5px}
+ .hero-project{min-height:49px;padding:6px 9px;gap:8px}
+ .hero-project-copy{gap:2px 8px}
+ .hero-project-copy strong{font-size:15px;line-height:1.3}
+ .hero-project-copy small{font-size:12px;line-height:1.35}
+ .station-panel.hero .panel-actions .primary{min-width:100%;min-height:44px;font-size:15px}
+ .station-panel.hero .gate-about{display:none}
+ .contact-block{margin-top:8px;padding:10px 12px}
+ .contact-block h3{font-size:21px}.contact-block p{font-size:13px;margin-bottom:7px}
+ .contact-block .contact-whatsapp{width:100%}
+ .station-panel.tower h2{font-size:clamp(25px,7vw,34px)}
+ .station-panel.tower .panel-desc{margin-bottom:7px}
+ .station-panel.tower .note-action{display:none}
+ .reader .reader-stop{scroll-margin-top:calc(var(--header) + var(--product-bar) + var(--safe-top) + 8px)}
+ .primary,.secondary,.project-pill,.resource-button,.plan-node,.hotspot,.demo-choice,.vault-choice,.ig-action,.close-dialog,.note-action,.product-nav-item,.product-card-actions>*,.map-list button,.work-links button{min-height:44px;min-width:44px}
+ .station-panel.product-station .note-action,.station-panel .note-action{min-height:44px}
+ .skip{min-height:44px}
+}
+/* Smaller portrait displays preserve project names and allow the panel to scroll if necessary. */
+@media(max-height:660px) and (max-width:760px) and (orientation:portrait){
+ .station-panel.hero .panel-desc{font-size:13px}
+ .station-panel.hero .panel-kicker{margin-bottom:2px}
+ .hero-project-copy{display:block}
+ .hero-project-copy strong,.hero-project-copy small{display:block}
+ .hero-project{min-height:44px;padding:4px 8px}
+ .hero-project-list{gap:4px}
+ .hero-projects{margin:4px 0 6px}
+ .station-panel.hero h1{font-size:28px}
+ .station-panel.tower .panel-desc{font-size:13px}
+}
+@media(max-height:550px){
+ .station-panel:not(.transit){max-height:calc(100dvh - var(--header) - var(--product-bar) - var(--dock) - var(--safe-top) - var(--safe-bottom) - 26px);overflow-y:auto;overscroll-behavior:contain;pointer-events:auto}
+}
+@media(max-height:500px) and (orientation:landscape){
+ :root{--header:48px;--product-bar:48px;--dock:52px}
+ .topbar{min-height:48px}
+ .top-actions>.top-button:not(.menu-open),.top-actions>.square{display:none}
+ .top-actions .menu-open{display:inline-flex;min-height:44px}
+ .product-nav-item,.way-button,.product-card-actions>*,.primary,.secondary,.hotspot,.plan-node,.note-action,.product-identity{min-height:44px;min-width:44px}
+ .product-nav-item{min-height:46px}
+ .route-indicator{display:none}
+ .wayfinding{height:50px;bottom:2px;padding:2px 5px}
+ .station-panel.hero h1{font-size:28px}
+ .hero-project-copy strong{font-size:15px}.hero-project-copy small{font-size:12px}
+ .hero-project{min-height:44px;padding:4px 8px}
+ .hero-projects{margin:5px 0}
+}
+html:not(.js) #world,html:not(.js) .topbar,html:not(.js) #product-nav,html:not(.js) #scroll-tour{display:none}
+html:not(.js) .nojs a{text-decoration:underline;display:inline-flex;align-items:center;min-height:44px;color:#29483a;font-weight:700}
+/* The story image remains unaltered; a directional scrim keeps the gate copy readable. */
+@media(min-width:761px) and (min-height:550px){
+ [dir=rtl] body.at-gate .vignette{background:linear-gradient(270deg,#17140fc9 0%,#17140f87 22%,#17140f12 48%,transparent 66%),linear-gradient(0deg,#14120fe8 0%,#18150f7d 17%,transparent 60%),linear-gradient(180deg,#1a1710a0 0%,transparent 20%)}
+ [dir=ltr] body.at-gate .vignette{background:linear-gradient(90deg,#17140fc9 0%,#17140f87 22%,#17140f12 48%,transparent 66%),linear-gradient(0deg,#14120fe8 0%,#18150f7d 17%,transparent 60%),linear-gradient(180deg,#1a1710a0 0%,transparent 20%)}
+ .station-panel.hero{inset-inline-start:clamp(24px,4.4vw,72px);width:min(520px,41vw)}
+}
