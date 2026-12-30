@@ -2,88 +2,109 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'; worker-src 'none'; manifest-src 'self'">
-<meta name="referrer" content="no-referrer">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#3d2c20">
-<meta name="description" content="رحلة سينمائية فوتوغرافية داخل حصن عُماني ساحلي مستلهم من جبرين والميراني والجلالي، لاستكشاف بيت القفل، مدار المعرفة، آفاق التقنية وحساب ai.nxt التعليمي.">
-<meta property="og:type" content="website">
-<meta property="og:title" content="من الفكرة إلى الإبداع | مسعود العبدلي">
-<meta property="og:description" content="حصنٌ عُماني واحد وثلاثة مشروعات: بيت القفل، آفاق التقنية، مدار المعرفة.">
-<meta property="og:url" content="https://ainxt-tech.github.io/ainxt-portfolio/">
-<meta property="og:image" content="https://ainxt-tech.github.io/ainxt-portfolio/assets/social-share.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:type" content="image/jpeg">
-<meta property="og:image:alt" content="واجهة حصن عُماني ساحلي مستلهمة من العمارة العُمانية">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f3efe5">
+<meta name="description" content="مسعود العبدلي — من الفكرة إلى الإبداع. بيت القفل، مدار المعرفة، آفاق التقنية وحساب ai.nxt.">
+<meta property="og:title" content="مسعود العبدلي | من الفكرة إلى الإبداع">
+<meta property="og:description" content="رحلة من نقطة صغيرة إلى حلول رقمية حقيقية.">
+<meta property="og:image" content="https://ainxt-tech.github.io/ainxt-portfolio/assets/room-ainxt.webp">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="من الفكرة إلى الإبداع | مسعود العبدلي">
-<meta name="twitter:description" content="استكشف مشروعات مسعود العبدلي في رحلة داخل حصن عُماني.">
-<meta name="twitter:image" content="https://ainxt-tech.github.io/ainxt-portfolio/assets/social-share.jpg">
-<meta name="twitter:image:alt" content="واجهة حصن عُماني ساحلي">
-<title>من الفكرة إلى الإبداع | ai.nxt — مسعود العبدلي</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self';script-src 'self';style-src 'self' 'unsafe-inline';img-src 'self';font-src 'self';connect-src 'none';object-src 'none';base-uri 'none';form-action 'none';worker-src 'none';frame-src 'none'">
+<title>مسعود العبدلي | من الفكرة إلى الإبداع</title>
 <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-<link rel="preload" href="assets/arabic-regular.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="preload" href="assets/film/facade.webp" as="image" media="(min-aspect-ratio: 3/4)">
-<link rel="preload" href="assets/film/facade-mobile.webp" as="image" media="(max-aspect-ratio: 3/4)">
+<link rel="preload" href="assets/hero.webp" as="image">
+<link rel="preload" href="assets/room-ainxt.webp" as="image">
 <link rel="stylesheet" href="style.css">
-<script src="projects.js" defer></script>
-<script src="film-world.js" defer></script>
-<script src="experiences.js" defer></script>
-<script src="app.js" defer></script>
+<script defer src="projects.js"></script>
+<script defer src="world.js"></script>
+<link rel="stylesheet" href="story.css">
+<link rel="stylesheet" href="live.css">
+<script defer src="live-data.js"></script>
+<script defer src="live.js"></script>
+<script defer src="story.js"></script>
+<script defer src="app.js"></script>
 </head>
-<body class="opening before-discovery">
-<a class="skip" id="skip" href="#reader" data-ar="تخطّ الجولة إلى الدليل" data-en="Skip the tour to the guide">تخطّ الجولة إلى الدليل</a>
-<div id="world" aria-hidden="true">
- <canvas id="fort-canvas" aria-label="مشاهد فوتوغرافية متتابعة لحصن عُماني"></canvas>
- <div class="vignette"></div>
- <div class="daylight"></div>
- <div class="film-grain"></div>
-</div>
-<header class="topbar">
- <a class="brand" id="brand" href="#gate" aria-label="ai.nxt">
-   <span class="fort-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><b></b></span>
-   <span class="brand-type" dir="ltr">ai<span>.</span>nxt</span>
-   <span class="brand-name" data-ar="مسعود العبدلي" data-en="Masoud Al Abdali">مسعود العبدلي</span>
- </a>
- <nav class="top-actions" aria-label="الجولة">
-  <button id="menu-open" type="button" class="top-button menu-open" data-open="menu" aria-haspopup="dialog"><span class="menu-icon" aria-hidden="true"></span><span data-ar="القائمة" data-en="Menu">القائمة</span></button>
-  <button id="map-open" class="top-button" type="button" aria-haspopup="dialog"><span class="ui-icon map-icon" aria-hidden="true"></span><span data-ar="خريطة الحصن" data-en="Fort map">خريطة الحصن</span></button>
-  <button id="book-open" class="top-button" type="button" aria-haspopup="dialog"><span class="ui-icon book-icon" aria-hidden="true"></span><span data-ar="دفتر الرحلة" data-en="Field notebook">دفتر الرحلة</span><span class="book-count" id="book-count">0</span></button>
-  <button id="language" class="square" type="button" aria-label="Switch to English">EN</button>
-  <button id="mode-open" class="square mode-open" type="button" aria-label="خيارات العرض" title="خيارات العرض"><span class="ui-icon settings-icon" aria-hidden="true"></span></button>
- </nav>
-</header>
-<nav id="product-nav" class="product-nav" aria-label="المنتجات والحساب التعليمي">
- <button type="button" class="product-nav-item" data-project="lock"><span class="project-emblem lock" aria-hidden="true"></span><span data-ar="بيت القفل" data-en="Lock House">بيت القفل</span></button>
- <button type="button" class="product-nav-item" data-project="afaaq"><span class="project-emblem afaaq" aria-hidden="true"></span><span data-ar="آفاق التقنية" data-en="Afaaq Tech">آفاق التقنية</span></button>
- <button type="button" class="product-nav-item" data-project="madar"><span class="project-emblem madar" aria-hidden="true"></span><span data-ar="مدار المعرفة" data-en="Madar">مدار المعرفة</span></button>
- <button type="button" class="product-nav-item social-nav" data-open="instagram"><span class="instagram-icon" aria-hidden="true"></span><span dir="ltr">ai.nxt</span><span class="social-nav-label" data-ar="ثقافة وعلوم" data-en="Science & culture">ثقافة وعلوم</span></button>
-</nav>
-<main id="scroll-tour">
- <div id="route-spacer" aria-hidden="true"></div>
- <div class="tour-interface">
-  <div class="route-indicator">
-   <span class="path-dot"></span><span id="location-name">أمام الحصن</span><div class="route-depth"><i id="route-progress"></i></div>
-   <button id="recenter" type="button" class="recenter" hidden data-ar="إعادة توجيه النظر" data-en="Recenter view">إعادة توجيه النظر</button>
+<body>
+<a class="skip" href="#guide" data-jump="lock" data-ar="تخطّ إلى المشاريع" data-en="Skip to projects">تخطّ إلى المشاريع</a>
+<main>
+ <section class="film" id="film" aria-label="رحلة من النقطة إلى المستقبل">
+  <div class="stage" id="stage">
+   <div class="still" aria-hidden="true"></div>
+   <canvas id="view" aria-hidden="true"></canvas>
+   <header>
+    <a href="#home" id="brand" aria-label="ai.nxt — مسعود العبدلي"><b dir="ltr">ai.nxt<span></span></b></a>
+    <nav class="nav" aria-label="التنقل">
+     <button data-jump="lock" data-ar="بيت القفل" data-en="Lock House">بيت القفل</button>
+     <button data-jump="madar" data-ar="مدار المعرفة" data-en="Madar Knowledge">مدار المعرفة</button>
+     <button data-jump="afaaq" data-ar="آفاق التقنية" data-en="Afaaq Tech">آفاق التقنية</button>
+     <button data-jump="social" dir="ltr">@ai.nxt</button>
+     <button class="lang" data-language aria-label="English">EN</button>
+    </nav>
+    <button class="menu-toggle" id="menu" aria-label="القائمة"><span></span><span></span></button>
+   </header>
+   <div class="message opening" id="opening">
+    <p class="byline" data-ar="مسعود العبدلي" data-en="Masoud Al Abdali">مسعود العبدلي</p>
+    <h1><span class="plain" data-ar="كل إبداع" data-en="Every idea">كل إبداع</span><span data-ar="يبدأ بنقطة." data-en="starts with a point.">يبدأ بنقطة.</span></h1>
+    <p class="scroll-cue" data-ar="مرّر لاستكشاف الرحلة" data-en="Scroll to explore">مرّر لاستكشاف الرحلة</p>
+   </div>
+   <div class="message ending" id="ending">
+    <p class="byline" data-ar="من الفكرة إلى الإبداع" data-en="From idea to creation">من الفكرة إلى الإبداع</p>
+    <h2><span class="plain" data-ar="بالفكرة" data-en="With an idea">بالفكرة</span><span data-ar="نصنع المستقبل." data-en="we create the future.">نصنع المستقبل.</span></h2>
+   </div>
+   <section id="tour" aria-label="جولة داخل المشاريع" inert>
+    <div id="tour-visual" class="tour-visual" aria-label="تجربة المشروع التفاعلية">
+      <div id="tour-layers" aria-hidden="true"></div>
+      <div id="tour-example" aria-hidden="true"></div>
+      <div id="live-demo" hidden></div>
+    </div>
+    <div id="tour-copy" class="tour-copy">
+      <div class="tour-context"><span id="tour-chapter"></span><span id="tour-step"></span></div>
+      <h2 id="tour-title"></h2>
+      <p id="tour-description"></p>
+      <div id="tour-actions" class="tour-actions"></div>
+      <div class="tour-navigation" aria-label="التنقل بين مراحل الرحلة" data-ar-label="التنقل بين مراحل الرحلة" data-en-label="Journey steps">
+       <button id="tour-prev" class="tour-prev" type="button"></button>
+       <button id="tour-info" class="tour-info" type="button" data-tour-info data-ar="عن المرحلة" data-en="About this step">عن المرحلة</button>
+       <button id="tour-next" class="tour-next" type="button"></button>
+      </div>
+    </div>
+    <div id="tour-bridge" class="tour-bridge" aria-hidden="true"><div><span id="bridge-pre"></span><strong id="bridge-word"></strong><span id="bridge-post"></span></div></div>
+   </section>
+   <aside class="project-panel" id="project-panel" aria-label="المشروع الحالي" inert>
+    <div class="panel-contents" id="panel-contents"></div>
+   </aside>
+   <div class="controls" aria-label="التحكم في الحركة" hidden inert aria-hidden="true">
+    <div class="control-line">
+     <button id="play" aria-label="تشغيل الرحلة" type="button"><span class="play-symbol" aria-hidden="true"></span><span id="play-text">تشغيل</span></button>
+     <div class="scrub"><input type="range" id="scrub" min="0" max="1000" value="0" step="1" aria-label="موضع الرحلة" dir="ltr"></div>
+     <button id="restart" aria-label="إعادة من البداية" type="button"><span class="restart-symbol" aria-hidden="true">↻</span><span class="restart-text" data-ar="إعادة" data-en="Replay">إعادة</span></button>
+    </div>
+    <p class="scroll-text" id="instruction">مرّر لاكتشاف الرحلة</p>
+   </div>
   </div>
-  <div id="hotspots" aria-label="نقاط الاستكشاف"></div>
-  <div id="station-panel" class="station-panel gate hero" aria-live="polite">
-   <p class="panel-kicker" data-ar="مسعود العبدلي" data-en="Masoud Al Abdali">مسعود العبدلي</p>
-   <h1 data-ar="من الفكرة إلى الإبداع" data-en="From idea to creation">من الفكرة إلى الإبداع</h1>
-   <p class="panel-desc" data-ar="أصمّم أدوات تساعدك على تنظيم ملفاتك، ومتابعة التقنية، واكتشاف فرص التعلّم." data-en="I design tools to help you organize files, follow technology and discover learning opportunities.">أصمّم أدوات تساعدك على تنظيم ملفاتك، ومتابعة التقنية، واكتشاف فرص التعلّم.</p>
-   <button class="scroll-entry" type="button" data-go="entrance"><span class="scroll-mouse" aria-hidden="true"></span><span data-ar="مرّر لاستكشاف الحصن" data-en="Scroll to explore the fort">مرّر لاستكشاف الحصن</span></button>
+ </section>
+ <section id="guide" class="static-guide" aria-label="دليل الأعمال">
+  <picture class="guide-lab"><img src="assets/room-ainxt.webp" alt="طفل عُماني مبتسم داخل المختبر التقني يحمل كرة فيروزية تحمل هوية ai.nxt ومشاريعه الثلاثة"></picture>
+  <div class="guide-inner">
+   <h2 data-ar="من الفكرة إلى الإبداع" data-en="From idea to creation">من الفكرة إلى الإبداع</h2>
+   <article id="guide-lock" class="guide-project">
+    <img src="assets/lock.jpg" alt="لقطة أصلية من بيت القفل">
+    <div><h3 data-ar="بيت القفل" data-en="Lock House">بيت القفل</h3><p data-ar="خزائن رقمية مستقلة لتنظيم الملفات وإدارة صلاحيات الوصول." data-en="Independent digital vaults for organizing files and access roles.">خزائن رقمية مستقلة لتنظيم الملفات وإدارة صلاحيات الوصول.</p><button class="solid-button js-only" data-project="lock" data-ar="استكشف البرنامج" data-en="Explore application">استكشف البرنامج</button><p data-ar="مشروع مشترك: مسعود العبدلي ويونس العامري." data-en="Joint project: Masoud Al Abdali and Younis Al Amri.">مشروع مشترك: مسعود العبدلي ويونس العامري.</p></div>
+   </article>
+   <article id="guide-madar" class="guide-project">
+    <img src="assets/madar.webp" alt="لقطة حقيقية من مدار المعرفة">
+    <div><h3 data-ar="مدار المعرفة" data-en="Madar Knowledge">مدار المعرفة</h3><p data-ar="اكتشف العلوم والأبحاث والفرص التعليمية." data-en="Discover science, research and learning opportunities.">اكتشف العلوم والأبحاث والفرص التعليمية.</p><a class="solid-button" href="https://ainxt-tech.github.io/madar-knowledge/" target="_blank" rel="noopener noreferrer" data-ar="زيارة المنصة" data-en="Visit platform">زيارة المنصة</a></div>
+   </article>
+   <article id="guide-afaaq" class="guide-project">
+    <img src="assets/afaaq.webp" alt="لقطة حقيقية من آفاق التقنية">
+    <div><h3 data-ar="آفاق التقنية" data-en="Afaaq Tech">آفاق التقنية</h3><p data-ar="تابع أخبار التقنية والذكاء الاصطناعي والابتكار." data-en="Follow technology, AI and innovation news.">تابع أخبار التقنية والذكاء الاصطناعي والابتكار.</p><a class="solid-button" href="https://ainxt-tech.github.io/radar/" target="_blank" rel="noopener noreferrer" data-ar="زيارة المنصة" data-en="Visit platform">زيارة المنصة</a></div>
+   </article>
+   <article id="guide-social" class="guide-social">
+    <h2 data-ar="المعرفة للجميع" data-en="Knowledge for everyone">المعرفة للجميع</h2><p data-ar="حساب تعليمي وثقافي أشارك فيه تبسيط مفاهيم الذكاء الاصطناعي والتقنية والعلوم، وأفكارًا وتجارب تساعد على التعلّم." data-en="An educational and cultural account for accessible explanations of AI, technology, science, ideas and experiments.">حساب تعليمي وثقافي أشارك فيه تبسيط مفاهيم الذكاء الاصطناعي والتقنية والعلوم، وأفكارًا وتجارب تساعد على التعلّم.</p><a class="solid-button" href="https://www.instagram.com/ai.nxt/" target="_blank" rel="noopener noreferrer">Instagram · ai.nxt</a> <a class="outline-button" href="https://wa.me/96894050877" target="_blank" rel="noopener noreferrer" data-ar="تواصل عبر واتساب" data-en="Contact on WhatsApp">تواصل عبر واتساب</a>
+   </article>
   </div>
-  <div class="wayfinding" id="wayfinding">
-   <button id="back" type="button" class="way-button"><span class="step-icon previous" aria-hidden="true"></span><span data-ar="السابق" data-en="Back">السابق</span></button>
-   <div class="route-navigation"><span id="step-name">بوابة الحصن</span><span id="station-index" class="station-index">1 / 7</span></div>
-   <button id="next" type="button" class="way-button next-button"><span id="next-label">افتح البوابة</span><span class="step-icon" aria-hidden="true"></span></button>
-  </div>
- </div>
+ </section>
 </main>
-<section id="reader" class="reader" aria-label="دليل الحصن" hidden></section>
-<dialog id="overlay" aria-modal="true" aria-labelledby="dialog-title">
- <div class="dialog-wrap"><button type="button" id="close-dialog" class="close-dialog" aria-label="إغلاق">×</button><div id="dialog-body"></div></div>
-</dialog>
-<noscript><section class="nojs"><h1>من الفكرة إلى الإبداع</h1><p>معرض أعمال مسعود العبدلي. لتجربة الجولة السينمائية، شغّل JavaScript في المتصفح.</p><ul><li><strong>بيت القفل</strong> — خزائن رقمية لتنظيم الملفات (المحاكاة متاحة عند تفعيل JavaScript).</li><li><a href="https://ainxt-tech.github.io/radar/">آفاق التقنية</a> — أخبار التقنية والذكاء الاصطناعي.</li><li><a href="https://ainxt-tech.github.io/madar-knowledge/">مدار المعرفة</a> — العلوم والأبحاث والفرص التعليمية.</li><li><a href="https://www.instagram.com/ai.nxt/">ai.nxt</a> — محتوى تعليمي.</li></ul><h2>تعاون معي</h2><a href="https://wa.me/96894050877" target="_blank" rel="noopener noreferrer">تواصل عبر واتساب</a></section></noscript>
-</body></html>
+<dialog id="dialog" aria-labelledby="dialog-title"><div class="dialog-wrap"><button id="close-dialog" class="dialog-close" type="button" aria-label="إغلاق">×</button><div id="dialog-body"></div></div></dialog>
+</body>
+</html>

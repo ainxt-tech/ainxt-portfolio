@@ -1,220 +1,283 @@
 'use strict';
-/* The visitor owns the scroll: camera position is sampled from one physical route. */
-const stations=[
- {id:'gate',s:0,hold:[0,5.8],short:t('أمام الحصن','Outside the fort'),title:t('من الفكرة إلى الإبداع','From idea to creation'),lead:t('أصمّم أدوات تساعدك على تنظيم ملفاتك، ومتابعة التقنية، واكتشاف فرص التعلّم.','I design tools to help you organize files, follow technology and discover learning opportunities.'),image:'facade',note:'sarooj',px:50,py:90},
- {id:'entrance',s:25,hold:[21.15,26.6],short:t('دهليز البوابة','Entrance passage'),title:t('عبور العتبة','Across the threshold'),lead:t('عبر الباب الخشبي إلى قلب الحصن.','Through the timber gate, into the heart of the fort.'),image:'gate-open',note:'door',px:50,py:55},
- {id:'courtyard',s:36,hold:[30.3,39],short:t('فناء الحصن','Courtyard'),title:t('ثلاثة مشاريع، رؤية واحدة','Three projects, one vision'),lead:t('اختر وجهتك أو واصل الجولة.','Choose your destination or continue the tour.'),image:'courtyard',note:'court',px:50,py:40},
- {id:'innovation',s:62,hold:[56.4,64.1],short:t('معمل الابتكار','Innovation workshop'),title:t('بيت القفل','Lock House'),lead:t('نظّم ملفاتك في خزائن رقمية مستقلة.','Organize your files in independent digital vaults.'),image:'workshop',projects:['lock'],note:'problem',px:17,py:40},
- {id:'knowledge',s:101,hold:[90,103],short:t('قاعة الرصد','Observation hall'),title:t('آفاق التقنية','Afaaq Tech'),lead:t('تابع جديد التقنية والذكاء الاصطناعي من مصادر عالمية.','Follow technology and AI news from global sources.'),image:'knowledge',projects:['afaaq'],note:'sources',px:82,py:40},
- {id:'majlis',s:145,hold:[138.5,148],short:t('مجلس المعرفة','Knowledge majlis'),title:t('مدار المعرفة','Madar Knowledge'),lead:t('اكتشف العلوم والأبحاث والفرص التعليمية.','Discover science, research and learning opportunities.'),image:'majlis',projects:['madar'],note:'learn',px:50,py:22},
- {id:'tower',s:200,hold:[194.2,200],short:t('سطح الحصن','Fort terrace'),title:t('لكل فكرة أفق جديد','Every idea has a new horizon'),lead:t('علوم، تقنية وثقافة. المعرفة تستمر عبر ai.nxt.','Science, technology and culture. Keep learning with ai.nxt.'),image:'terrace',note:'future',px:68,py:11}
-];
-const notes={
- sarooj:{title:t('سرّ الصاروج','The story of sarooj'),text:t('الصاروج مادة تقليدية عُمانية تُحضَّر من طين محروق، ويخلط عادة بالجير والماء لتكوين ملاط متين. استُخدم في ربط البناء وكسوة الجدران والأفلاج؛ لذلك نراه بملمس مطفأ وترابي تختلف درجاته باختلاف الخامات المحلية.','Sarooj is a traditional Omani material made from fired clay, often mixed with lime and water. Used for masonry, plaster and aflaj, its matte earthy appearance varies with local materials.'),action:t('راقب اختلاف اللون والظل على الجدار بدل الاعتماد على لون واحد في التصميم.','Observe how material, variation and shadow change a surface rather than relying on one flat colour.'),source:'https://squ.elsevierpure.com/en/publications/the-omani-artificial-pozzolans-sarooj/'},
- door:{title:t('حرفة الباب العُماني','Omani door craftsmanship'),text:t('تميزت بوابة حصن جبرين بالزخارف النباتية والمسامير المخروطية. في هذا الحصن الرقمي استلهمنا المصراعين من ألواح الخشب والعوارض البارزة والمسامير المعدنية، والدهليز المظلل وراء البوابة.','Jabreen’s entrance is known for floral ornament and conical studs. The photographic concept evokes two carved timber leaves, raised crossbars, metal studs and a sheltered passage.'),action:t('تجربة المستخدم مثل المدخل: اجعل أول خطوة واضحة وذات معنى، ثم اكشف المعلومات تدريجيًا.','A first interaction is like an entrance: make the initial step clear and reveal information progressively.'),source:'https://experienceoman.om/ar/وجهات/محافظة-الداخلية/حصن-جبرين'},
- court:{title:t('الفناء قلب العمارة','The courtyard as the architectural heart'),text:t('في جبرين تتوزع مرافق عديدة حول فنائين داخليين، مع آبار وشرفات خشبية ونوافذ. الفناء يوصل بين الغرف ويتيح الضوء؛ والسكيك الضيقة في نسيج حارة البلاد تُبرز الانتقال بين الظل والفراغ.','Jabreen’s rooms surround two inner courtyards with wells, wooden galleries and windows. The courtyard links spaces and brings light; the narrow sikka lanes of Harat Al Bilad emphasize the transition between shade and openness.'),action:t('رتّب محتوى أي موقع حول مركز واضح يربط المستخدم بالأقسام بدل إغراقه بالروابط.','Organize a site around a clear central place rather than a flood of links.'),source:'https://jabreencastle.com/about-us-en/'},
- sources:{title:t('مهارة التحقق من المعرفة','Verify what you learn'),text:t('عندما تجد خبرًا أو فرصة، تحقق من المصدر الأصلي وتاريخ النشر، واقرأ التفاصيل قبل مشاركتها أو تطبيقها في التعليم.','When you discover a story or opportunity, check its primary source and publication date, and read the details before sharing or applying it.'),action:t('جرّب ذلك اليوم في مدار المعرفة أو آفاق التقنية: اختر خبرًا وافتح المصدر الأصلي.','Try it today in Madar or Afaaq: choose a story and open its original source.')},
- problem:{title:t('ابدأ بالمشكلة لا بالأداة','Start with the problem, not the tool'),text:t('الحل الرقمي الجيد يبدأ بفهم احتياج محدد: من المستخدم؟ ما العائق؟ وما النتيجة التي نريدها؟ ثم نختار الأداة ونختبر المخرج.','Good digital solutions begin with a concrete need: who is the user, what is the obstacle, and what result matters? Then select a tool and test its output.'),action:t('جرّب محاكاة بيت القفل لفهم الفرق بين صلاحية الموظف والمدير.','Try the Lock House simulation to understand employee and administrator access.')},
- learn:{title:t('التعلّم بالممارسة','Learning by doing'),text:t('التجربة التعليمية الهادفة تبدأ بهدف قابل للملاحظة، ثم نشاط يرتبط بالهدف، وتغذية راجعة تساعد المتعلم على التحسين.','Purposeful learning starts with an observable objective, an aligned activity, and feedback that helps the learner improve.'),action:t('تابع ai.nxt واختر موضوعًا علميًا أو تقنيًا لتتعلم عنه، ثم تحقّق من مصدر المعلومة.','Follow ai.nxt, choose a science or technology topic, and verify its source.')},
- future:{title:t('من الفكرة إلى الإنجاز','From idea to achievement'),text:t('الفكرة تكتسب قيمتها بالتجربة والمراجعة. ابدأ بنموذج صغير، جرّبه مع مستخدمين، ثم حسّنه وفق ما تتعلمه.','An idea gains value through testing and revision. Start with a small prototype, try it with users, then improve it based on what you learn.'),action:t('اختر فكرة واحدة من دفتر الرحلة وحوّلها إلى خطوة يمكنك تنفيذها هذا الأسبوع.','Choose one notebook insight and turn it into something you can do this week.')}
-};
-const strings={
- map:t('خريطة الحصن','Fort map'),book:t('دفتر الرحلة','Field notebook'),options:t('خيارات الجولة','Tour settings'),read:t('دليل القراءة','Reading guide'),close:t('إغلاق','Close'),start:t('افتح البوابة','Open the gate'),continue:t('واصل المسير','Keep walking'),revisit:t('ابدأ جولة جديدة','Begin again'),discover:t('اكتشف','Discover'),view:t('اعرف أكثر','Learn more'),note:t('اكتشف معرفة','Discover an insight'),saved:t('محفوظ في الدفتر','Saved to notebook'),save:t('احفظ في دفتر الرحلة','Save to notebook'),visit:t('انتقل إلى المكان','Visit location'),prompt:t('جرّب مختبر التوجيه','Try the prompt lab'),quiz:t('اختبر فكرتك','Test your idea'),visitProject:t('زيارة المشروع','Visit the project'),about:t('حول التصميم وعمارة الحصن','About the architecture'),back:t('العودة إلى الجولة','Return to the tour'),readmode:t('عرض دليل قراءة خفيف','Open lightweight reading guide'),'3d':t('العودة إلى الجولة السينمائية','Return to the cinematic tour')
-};
-let lang='ar',mode='3d',warm=false,visited=new Set(),saved=new Set(),world=null,webglFailed=false,s=0,lookYaw=0,lookPitch=0,raf=0,walking=0,dialogKind=null,dialogId=null,lastFocus=null,panelKey='',resizeTimer=0;
-const L=x=>typeof x==='string'?x:(x&&x[lang])||'';
-const tr=k=>L(strings[k]);const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const motion=window.matchMedia('(prefers-reduced-motion: reduce)');
-try{lang=localStorage.getItem('ainxt-lang')==='en'?'en':'ar';warm=localStorage.getItem('fort-warm')==='1';const n=JSON.parse(localStorage.getItem('fort-notes-v3')||'[]'),v=JSON.parse(localStorage.getItem('fort-visits-v3')||'[]');saved=new Set(Array.isArray(n)?n.filter(x=>typeof x==='string'&&Object.prototype.hasOwnProperty.call(notes,x)):[]);visited=new Set(Array.isArray(v)?v.filter(x=>stations.some(st=>st.id===x)):[]);const pref=localStorage.getItem('fort-mode-v3');mode=['reader','3d'].includes(pref)?pref:(motion.matches?'reader':'3d')}catch(_){mode=motion.matches?'reader':'3d'}
-const dialog=$('#overlay'),panel=$('#station-panel'),hot=$('#hotspots');let canvas=$('#fort-canvas');
-function persist(){try{localStorage.setItem('fort-notes-v3',JSON.stringify([...saved]));localStorage.setItem('fort-visits-v3',JSON.stringify([...visited]));localStorage.setItem('ainxt-lang',lang);localStorage.setItem('fort-mode-v3',mode);localStorage.setItem('fort-warm',warm?'1':'0')}catch(_){}}
-function updateLabels(){document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';document.title=lang==='ar'?'من الفكرة إلى الإبداع | ai.nxt — مسعود العبدلي':'From idea to creation | ai.nxt — Masoud Al Abdali';$$('[data-ar][data-en]').forEach(el=>el.textContent=el.dataset[lang]);$('#language').textContent=lang==='ar'?'EN':'ع';$('#language').setAttribute('aria-label',lang==='ar'?'Switch to English':'الانتقال إلى العربية');$('#map-open').setAttribute('aria-label',tr('map'));$('#book-open').setAttribute('aria-label',tr('book'));$('.top-actions').setAttribute('aria-label',L(t('الجولة','Tour')));$('#hotspots').setAttribute('aria-label',L(t('نقاط الاستكشاف','Discovery points')));$('#product-nav').setAttribute('aria-label',L(t('المنتجات والحساب التعليمي','Products and educational account')));$('.social-nav').setAttribute('aria-label',L(t('إنستغرام ai.nxt — حساب تعليمي للثقافة والعلوم','Instagram ai.nxt — science and culture')));$('#mode-open').setAttribute('aria-label',tr('options'));$('#mode-open').title=tr('options');$('#close-dialog').setAttribute('aria-label',tr('close'));$('#book-count').textContent=saved.size+'/'+Object.keys(notes).length;document.body.classList.toggle('warm',warm);panelKey='';if(mode==='reader')renderReader();else schedule();if(dialogKind)renderDialog(dialogKind,dialogId)}
-function initWorld(){
- if(world)return true;if(webglFailed)return false;
- try{world=FortWorld.create(canvas,{onAsset:()=>schedule()});return true}
- catch(e){console.warn('Film rendering unavailable; using reading guide.',e);webglFailed=true;return false}
-}
-const maxS=FortWorld.max;
-function maxScroll(){return Math.max(1,document.documentElement.scrollHeight-innerHeight)}
-function currentS(){return Math.max(0,Math.min(maxS,scrollY/maxScroll()*maxS))}
-function stationAt(x=s){return stations.find(st=>x>=st.hold[0]&&x<=st.hold[1])||null}
-function lastStation(x=s){return [...stations].reverse().find(a=>a.s<=x+2.6)||stations[0]}
-function nextStation(x=s){return stations.find(a=>a.s>x+3.0)||stations[stations.length-1]}
-function priorStation(x=s){return [...stations].reverse().find(a=>a.s<x-3)||stations[0]}
-function scrollToS(x){window.scrollTo(0,x/maxS*maxScroll())}
-function stopWalking(){if(walking){cancelAnimationFrame(walking);walking=0}}
-function walkTo(x){if(mode==='reader'){let st=stations.find(a=>a.s===x);if(st)document.getElementById('reader-'+st.id)?.scrollIntoView({behavior:'auto'});return}
- stopWalking();const start=currentS(),delta=x-start;lookYaw=lookPitch=0;
- if(motion.matches||Math.abs(delta)<.3){scrollToS(x);schedule();return}
- const now=performance.now(),duration=Math.min(10000,Math.max(1100,Math.abs(delta)*137));
- function step(time){let u=Math.min(1,(time-now)/duration);const e=u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2;scrollToS(start+delta*e);schedule();if(u<1)walking=requestAnimationFrame(step);else walking=0}
- walking=requestAnimationFrame(step)
-}
-function go(id){const st=stations.find(a=>a.id===id);if(!st)return;closeDialog(false);if(mode==='reader'){if(id==='gate')window.scrollTo(0,0);else document.getElementById('reader-'+id)?.scrollIntoView({behavior:'auto'});visited.add(id);persist();return}walkTo(st.s)}
-const whatsappUrl='https://wa.me/96894050877';
-const instagramUrl='https://www.instagram.com/ai.nxt/';
-const projectOrder=['lock','afaaq','madar'];
-const shortValue={
- lock:t('نظّم ملفاتك في خزائن رقمية','Organize files in digital vaults'),
- afaaq:t('تابع جديد التقنية والذكاء الاصطناعي','Follow the latest technology and AI news'),
- madar:t('اكتشف العلوم والأبحاث والفرص التعليمية','Discover science, research and learning opportunities')
-};
-function projectButton(id){const p=projects.find(x=>x.id===id);if(!p)return '';return '<button class="project-pill" data-project="'+id+'" type="button"><span class="project-emblem '+id+'" aria-hidden="true"></span><span>'+esc(L(p.name))+'</span></button>'}
-function noteButton(id){return '<button type="button" data-note="'+id+'" class="secondary note-action">'+esc(saved.has(id)?tr('saved'):tr('note'))+'</button>'}
-function igLink(label,cls='primary'){return '<a class="'+cls+'" href="'+instagramUrl+'" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer"><span class="instagram-icon" aria-hidden="true"></span>'+esc(label)+'</a>'}
-// Reveal the three destinations together only after the visitor reaches the courtyard.
-function courtyardProjects(){
- return '<section class="hero-projects" aria-label="'+esc(L(t('اختر مشروعك','Choose your project'))) +'"><h2>'+esc(L(t('اختر مشروعك','Choose your project')))+'</h2><div class="hero-project-list">'+projectOrder.map(id=>{
-  const p=projects.find(x=>x.id===id);
-  return '<button type="button" class="hero-project" data-project="'+id+'"><span class="project-emblem '+id+'" aria-hidden="true"></span><span class="hero-project-copy"><strong>'+esc(L(p.name))+'</strong><small>'+esc(L(shortValue[id]))+'</small></span></button>';
- }).join('')+'</div></section>';
-}
-function contactBlock(){
- return '<section class="contact-block"><h3>'+esc(L(t('تعاون معي','Work with me')))+'</h3><p>'+esc(L(t('لنتبادل الأفكار ونبني فرصًا جديدة للتعلّم والابتكار.','Let’s exchange ideas and build new opportunities for learning and innovation.')))+'</p><div class="panel-actions"><a class="contact-whatsapp primary" href="'+whatsappUrl+'" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">'+esc(L(t('تواصل عبر واتساب','Contact via WhatsApp')))+'</a></div></section>';
-}
-function projectCard(id,expanded=false){
- const p=projects.find(x=>x.id===id);if(!p)return '';
- const action=p.link?'<a class="product-action" href="'+esc(p.link)+'" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">'+esc(L(t('زيارة المنصة','Visit platform')))+'</a>':'<button type="button" class="product-action" data-open="vault">'+esc(L(t('جرّب المحاكاة','Try simulation')))+'</button>';
- return '<article class="product-card '+id+(expanded?' expanded':'')+'"><button type="button" class="product-identity" data-project="'+id+'" aria-label="'+esc(L(t('تعرّف على ','About '))+L(p.name))+'"><img src="assets/'+esc(p.image)+'" alt="" loading="lazy" decoding="async"><span><strong>'+esc(L(p.name))+'</strong><small>'+esc(L(shortValue[id]))+'</small></span></button><div class="product-card-actions">'+action+'<button type="button" class="product-details" data-project="'+id+'">'+esc(L(t('التفاصيل','Details')))+'</button></div></article>';
-}
-function productGrid(ids,expanded=false){return '<div class="product-grid '+(ids.length===1?'single':'')+(expanded?' catalog-grid':'')+'">'+ids.map(id=>projectCard(id,expanded)).join('')+'</div>'}
-function igFeature(){return '<div class="instagram-feature"><div class="ig-avatar" aria-hidden="true"><span class="instagram-icon"></span></div><div class="ig-copy"><strong dir="ltr">@ai.nxt</strong><p>'+esc(L(t('علوم · ثقافة · تقنية · ذكاء اصطناعي','Science · Culture · Tech · AI')))+'</p></div>'+igLink(L(t('تابع الحساب','Follow account')),'ig-action')+'</div>'}
-function renderPanel(st){
- document.body.classList.toggle('at-gate',st?.id==='gate');
- document.body.classList.toggle('at-courtyard',st?.id==='courtyard');
- document.body.dataset.stop=st?.id||'transit';
- const key=(st?.id||'transit')+'|'+lang;
- if(key===panelKey)return;panelKey=key;
- if(!st||st.id==='entrance'){panel.className='station-panel transit';panel.innerHTML='';return}
- panel.className='station-panel '+st.id+(st.id==='gate'?' hero':'')+(st.projects?' product-station':'');
- if(st.id==='gate'){
-  panel.innerHTML='<p class="panel-kicker">'+esc(L(t('مسعود العبدلي','Masoud Al Abdali')))+'</p><h1>'+esc(L(st.title))+'</h1><p class="panel-desc">'+esc(L(st.lead))+'</p><button class="scroll-entry" type="button" data-go="entrance"><span class="scroll-mouse" aria-hidden="true"></span>'+esc(L(t('مرّر لاستكشاف الحصن','Scroll to explore the fort')))+'</button>';
-  return;
+(() => {
+ const root=document.documentElement, stage=document.getElementById('stage'), film=document.getElementById('film'), canvas=document.getElementById('view');
+ const c=canvas.getContext('2d',{alpha:false}), opening=document.getElementById('opening'), ending=document.getElementById('ending'), play=document.getElementById('play'), playText=document.getElementById('play-text'), range=document.getElementById('scrub'), restart=document.getElementById('restart'), instruction=document.getElementById('instruction'), brand=document.getElementById('brand');
+ const mq=matchMedia('(prefers-reduced-motion:reduce)');
+ const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)), lerp=(a,b,t)=>a+(b-a)*t;
+ const ease=(a,b,v)=>{const x=clamp((v-a)/(b-a));return x*x*(3-2*x)};
+ const logLerp=(a,b,t)=>Math.exp(lerp(Math.log(a),Math.log(b),t));
+ const hero=new Image(), lab=new Image(), orb=new Image();
+ hero.src='assets/hero.webp';lab.src='assets/room-ainxt.webp';orb.src='assets/orb.webp';
+ let W=0,H=0,D=1,shown=0,target=0,raf=0,playing=false,autoStart=0,autoFrom=0,animated=false,isReady=false;
+ let mobile=false,labImage,labSpec,chapterMove=0,moveState=null,drawnTour=false;
+ // Registration landmarks are the measured source pixels of the real photographed glass sphere.
+ const heroDot={x:.629,y:.644};
+ const desktopSpec={x:1278/1672,y:662/941,r:141/1672};
+ const MATCH=.535, INTRO_END=.143, DURATION=110000;
+ const panel=document.getElementById('project-panel'),panelContents=document.getElementById('panel-contents'),dialog=document.getElementById('dialog'),dialogBody=document.getElementById('dialog-body');
+ const stops={home:0,lock:.285,madar:.490,afaaq:.716,social:.932};
+ let lang='ar',currentPanel=null,panelW=0,panelH=0,dialogState=null,lastFocus=null;
+ try{if(localStorage.getItem('ainxt-language')==='en')lang='en'}catch{}
+ const L=(ar,en)=>lang==='ar'?ar:en;
+ const esc=v=>String(v).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+ function cover(im,px=.5,py=.5){
+   const s=Math.max(W/im.naturalWidth,H/im.naturalHeight), w=im.naturalWidth*s,h=im.naturalHeight*s;
+   return {s,w,h,x:(W-w)*px,y:(H-h)*py}
  }
- let html='<h2>'+esc(L(st.title))+'</h2>';
- if(st.id==='courtyard'){
-  html+='<div class="destination-list" aria-label="'+esc(L(t('اختر وجهتك','Choose your destination'))) +'">'+projectOrder.map((id,i)=>'<button type="button" data-go="'+['innovation','knowledge','majlis'][i]+'">'+esc(L(projects.find(p=>p.id===id).name))+'</button>').join('')+'</div>';
- }else if(st.projects){
-  const id=st.projects[0];
-  html+='<p class="panel-desc">'+esc(L(st.lead))+'</p><button type="button" class="scene-link" data-project="'+id+'">'+esc(L(t('استكشف المشروع','Explore the project')))+'</button>';
- }else if(st.id==='tower'){
-  html+='<p class="panel-desc">'+esc(L(st.lead))+'</p><div class="terrace-links">'+igLink(L(t('تابع ai.nxt','Follow ai.nxt')),'scene-link')+'<a class="scene-link" href="'+whatsappUrl+'" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">'+esc(L(t('تعاون معي عبر واتساب','Work with me on WhatsApp')))+'</a></div>';
+ function photoAt(im,x,y,s){c.drawImage(im,x,y,im.naturalWidth*s,im.naturalHeight*s)}
+ function details(){
+   const base=cover(labImage,mobile?.86:.5,.5);base.vw=W;base.vh=H;
+   const sx=labImage.naturalWidth*labSpec.x,sy=labImage.naturalHeight*labSpec.y,sr=labImage.naturalWidth*labSpec.r;
+   const finX=base.x+sx*base.s,finY=base.y+sy*base.s;
+   // The matching shot fills the view with the sphere's interior. The switch uses identical source pixels.
+   const R=Math.hypot(W/2,H/2)*1.13;
+   return {base,sx,sy,sr,finX,finY,R,matchScale:R/sr}
  }
- panel.innerHTML=html;
-}
-function transit(x){
- const values=[
- [19,'approach',t('المسار الخارجي','Approach'),t('تقترب من بوابة الحصن','Approaching the gate')],
- [34,'gate',t('الدهليز','Gate passage'),t('اعبر الظل نحو الضوء','Step from shade into light')],
- [46,'court',t('الفناء','Courtyard'),t('إلى معمل الابتكار','Toward the innovation workshop')],
- [62,'west',t('الممر الغربي','West passage'),t('اعبر إلى معمل الابتكار','Enter the workshop')],
- [79,'return-west',t('ممر العودة','Return passage'),t('من القاعة إلى الفناء','Back into the courtyard')],
- [101,'east',t('الممر الشرقي','East passage'),t('إلى قاعة الرصد','Toward the observation hall')],
- [123,'return-east',t('ممر العودة','Return passage'),t('عد إلى الفناء','Return to the courtyard')],
- [145,'north',t('الممر الشمالي','North passage'),t('اعبر نحو مجلس التعلّم','Enter the learning majlis')],
- [172,'turn',t('إلى الدرج','Toward the stair'),t('عد عبر الفناء نحو الصعود','Return to the courtyard stair')],
- [201,'stairs',t('درج الحصن','Fort stairs'),t('اصعد إلى السطح','Climb to the terrace')]
- ];const z=values.find(v=>x<v[0])||values[values.length-1];return {id:z[1],kicker:z[2],title:z[3]}
-}
-// Product details now live behind a single deliberate action. No labels float over the objects.
-function renderHotspots(){if(hot.firstChild)hot.replaceChildren()}
-// The introduction is a clean vista. Controls follow the tour, and the
-// project index is revealed after the first project-selection scene.
-function syncTourChrome(position){
- const cinematic=mode==='3d';
- document.body.classList.toggle('opening',cinematic&&position<=5.8);
- document.body.classList.toggle('before-discovery',cinematic&&position<41.4);
- panel.style.setProperty('--intro-opacity',String(Math.max(0,1-Math.max(0,position-1.1)/4.7)));
-}
-function updateTour(){
- if(mode!=='3d'||!world)return;
- const target=currentS();s=Math.abs(target-s)<.10?target:s+(target-s)*.38;const st=stationAt(s),prev=lastStation(s),next=nextStation(s);
- syncTourChrome(s);
- if(st&&!visited.has(st.id)){visited.add(st.id);persist()}
- if(st&&Math.abs(s-st.s)<1.5&&!dialog.open&&!location.hash.startsWith('#project-'))history.replaceState(null,'','#'+st.id);
- const where=st?L(st.short):L(transit(s).kicker);
- $('#location-name').textContent=where;$('#step-name').textContent=where;$('#station-index').textContent=(stations.indexOf(prev)+1)+' / '+stations.length;$('#route-progress').style.transform='scaleX('+(s/maxS).toFixed(4)+')';$('#wayfinding').style.setProperty('--travel-progress',(s/maxS*100).toFixed(2)+'%');
- $('#back').disabled=s<3;$('#next-label').textContent=s>=maxS-3?L(t('البداية','Start')):L(t('التالي','Next'));$('#next').setAttribute('aria-label',s>=maxS-3?tr('revisit'):L(t('إلى '+L(next.short),'To '+L(next.short))));
- $('#recenter').hidden=true;
- renderPanel(st);panel.style.setProperty('--scene-opacity',st&&st.id!=='gate'?String(Math.min(1,Math.max(0,(s-st.hold[0])/.75),st.id==='tower'?1:Math.max(0,(st.hold[1]-s)/1.25))):'1');$$('.product-nav-item').forEach(b=>b.classList.toggle('current-room',!!(st?.projects?.includes(b.dataset.project)||(st?.id==='majlis'&&b.dataset.open==='instagram'))));const frameReady=world.render(s,lookYaw,lookPitch,warm?.8:.14);panel.style.visibility=st?.id==='gate'||frameReady?'':'hidden';renderHotspots(st);if(Math.abs(target-s)>.10)schedule();
-}
-function schedule(){if(raf)return;raf=requestAnimationFrame(()=>{raf=0;updateTour()})}
-function isOpen(){return dialog.hasAttribute('open')}
-function closeDialog(restore=true){if(!isOpen())return;if(typeof dialog.close==='function'&&!dialog.classList.contains('fallback-dialog'))dialog.close();else{dialog.removeAttribute('open');dialog.classList.remove('fallback-dialog');onClose()}if(restore&&lastFocus?.isConnected)try{lastFocus.focus({preventScroll:true})}catch(_){lastFocus.focus()}}
-function onClose(){document.body.classList.remove('dialog-fallback');document.body.style.overflow='';dialogKind=null;dialogId=null;if(location.hash.startsWith('#project-'))history.replaceState(null,'','#'+lastStation().id);schedule()}
-dialog.addEventListener('close',onClose);dialog.addEventListener('click',e=>{if(e.target===dialog)closeDialog()});$('#close-dialog').addEventListener('click',()=>closeDialog());
-function openDialog(kind,id){stopWalking();if(typeof demoReset==='function')demoReset(kind,id);if(!isOpen())lastFocus=document.activeElement;dialogKind=kind;dialogId=id;renderDialog(kind,id);if(!isOpen()){if(typeof dialog.showModal==='function'){try{dialog.showModal()}catch(_){dialog.setAttribute('open','');dialog.classList.add('fallback-dialog');document.body.classList.add('dialog-fallback')}}else{dialog.setAttribute('open','');dialog.classList.add('fallback-dialog');document.body.classList.add('dialog-fallback')}}document.body.style.overflow='hidden';dialog.scrollTop=0;$('#close-dialog').focus({preventScroll:true})}
-function dialogHead(title,kicker=''){return '<div class="dialog-padded">'+(kicker?'<p class="dialog-kicker">'+esc(kicker)+'</p>':'')+'<h2 id="dialog-title">'+esc(title)+'</h2>'}
-function renderMap(){const p=world?world.camera(s):FortWorld.camera(s);let x=Math.max(5,Math.min(95,(p.x+20)/40*100)),y=Math.max(5,Math.min(94,90-(p.z+36)/71*83));
- let body=dialogHead(tr('map'),L(t('اختر مكانًا أو واصل الجولة','Choose a location or continue walking')))+'<p>'+esc(L(t('خريطة إرشادية لمسار الحكاية: ابدأ بالبوابة، ثم الفناء والقاعات والدرج حتى السطح. اختيار محطة يشغّل بقية المشاهد المؤدية إليها.','An itinerary from the gate through the courtyard, halls and stairs to the terrace. Selecting a stop plays the intervening shots.')))+'</p>';
- body+='<div class="map-layout"><div><div class="floorplan" aria-label="'+esc(tr('map'))+'"><div class="plan-fort"></div><div class="plan-room plan-court"></div><div class="plan-room plan-knowledge"></div><div class="plan-room plan-innovation"></div><div class="plan-room plan-majlis"></div><div class="plan-room plan-stairs"></div><div class="plan-room plan-tower"></div><div class="plan-room plan-entry"></div><div class="plan-turret one"></div><div class="plan-turret two"></div><div class="route-line"></div>';
- body+=stations.map(st=>'<button type="button" class="plan-node '+(visited.has(st.id)?'visited ':'')+(lastStation().id===st.id?'current':'')+'" style="left:'+st.px+'%;top:'+st.py+'%" data-go="'+st.id+'">'+esc(L(st.short))+'</button>').join('')+'<span class="plan-position" aria-hidden="true" style="left:'+x+'%;top:'+y+'%"></span></div><p class="map-caption">'+esc(L(t('مخطط تصميم أصلي، وليس مخططًا أثريًا مطابقًا.','Original design plan; not a surveyed historic floor plan.')))+'</p></div><div class="map-list">'+stations.map(st=>'<button type="button" data-go="'+st.id+'">'+esc(L(st.short))+' <small>'+esc(visited.has(st.id)?L(t('زرت','Visited')):'')+'</small></button>').join('')+'</div></div><button class="secondary" data-open="about">'+esc(tr('about'))+'</button></div>';
- return body;
-}
-function renderBook(){let body=dialogHead(tr('book'),L(t('حصيلتك المعرفية','Your discoveries')))+'<p>'+esc(L(t('اجمع الملاحظات عبر نقاط الاستكشاف في الحصن، واحتفظ بخطوات عملية تستخدمها في أفكارك ومشاريعك.','Collect notes from discovery points and keep practical steps to use in your own ideas and projects.')))+'</p><div class="notebook-list">';
- for(let st of stations){let n=notes[st.note],ok=saved.has(st.note);body+='<article class="notebook-card '+(ok?'':'locked')+'"><h3>'+esc(ok?L(n.title):L(st.short))+'</h3><p>'+esc(ok?L(n.action):L(t('لم تكتشف هذه المعرفة بعد.','Not yet discovered.')))+'</p><button class="secondary" data-'+(ok?'note':'go')+'="'+(ok?st.note:st.id)+'">'+esc(ok?tr('view'):tr('visit'))+'</button></article>'}
- body+='</div><div class="panel-actions"><button class="primary" id="download-notes" '+(!saved.size?'disabled':'')+'>'+esc(L(t('حفظ ملاحظاتي في ملف','Save my notes to a file')))+'</button><button class="secondary" data-close>'+esc(tr('back'))+'</button></div></div>';return body}
-function renderNote(id){let n=notes[id];if(!n)return '';return dialogHead(L(n.title),L(t('معلومة من الرحلة','An insight from the journey')))+'<p>'+esc(L(n.text))+'</p><article class="notebook-card"><h3>'+esc(L(t('طبّق الفكرة','Apply the idea')))+'</h3><p>'+esc(L(n.action))+'</p></article><div class="panel-actions" style="margin-top:17px"><button class="primary" data-save="'+id+'" '+(saved.has(id)?'disabled':'')+'>'+esc(saved.has(id)?tr('saved'):tr('save'))+'</button><button class="secondary" data-open="book">'+esc(tr('book'))+'</button>'+(n.source?'<a class="secondary" href="'+esc(n.source)+'" target="_blank" rel="noopener noreferrer">'+esc(L(t('المرجع','Source')))+'</a>':'')+'</div></div>'}
-function renderProject(id){let p=projects.find(x=>x.id===id);if(!p)return '';const parts=[[t('التحدي','The challenge'),p.problem],[t('الحل','The solution'),p.solution],[t('المساهمة','Contribution'),p.role],[t('القيمة','Value'),p.value]];
- let action=p.id==='lock'?'<button class="primary" data-open="vault">'+esc(L(t('جرّب المحاكاة التعليمية','Try the educational simulation')))+'</button>':'<a class="primary" href="'+esc(p.link)+'" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">'+esc(L(t('زيارة المنصة','Visit platform')))+'</a><button class="secondary" data-open="radar" data-radar="'+p.id+'">'+esc(L(t('حدد مسار بحثك','Choose your research path')))+'</button>';
- return dialogHead(L(p.name),L(categories[p.cat]))+'<p>'+esc(L(p.desc))+'</p><div class="panel-actions project-top">'+action+'</div><figure class="project-photo"><img class="case-image '+p.id+'" src="assets/'+esc(p.image.replace('.webp','.jpg'))+'" alt="'+esc(L(p.imageNote))+'"><figcaption>'+esc(L(p.imageNote))+'</figcaption></figure><div class="case-grid">'+parts.map(([title,desc])=>'<section><h3>'+esc(L(title))+'</h3><p>'+esc(L(desc))+'</p></section>').join('')+'</div><div class="tags">'+p.tags.map(a=>'<span>'+esc(a)+'</span>').join('')+'</div><button class="secondary" data-close>'+esc(tr('back'))+'</button></div>'
-}
-function renderCatalog(){return dialogHead(L(t('الأعمال الرقمية','Digital products')))+
- '<p>'+esc(L(t('ثلاثة حلول صممت لتسهيل الوصول إلى المعرفة وتنظيم العمل. اختر منتجًا للتعرّف عليه أو الانتقال إليه مباشرة.','Three digital solutions designed to improve access to knowledge and organize work. Choose a product to explore or visit directly.')))+'</p>'+productGrid(projectOrder,true)+
- '<div class="catalog-social"><h3>'+esc(L(t('المعرفة تستمر مع ai.nxt','Keep learning with ai.nxt')))+'</h3>'+igFeature()+'<button class="secondary" data-open="instagram">'+esc(L(t('عن الحساب التعليمي','About the educational account')))+'</button></div><div class="panel-actions"><button class="secondary" data-close>'+esc(tr('back'))+'</button></div></div>'}
-function renderInstagram(){
- const topics=[[t('الثقافة العلمية','Scientific culture'),t('تبسيط المفاهيم العلمية وتوسيع آفاق المعرفة','Making scientific concepts accessible')],[t('التقنية والذكاء الاصطناعي','Technology and AI'),t('فهم التقنيات واستخدامها بشكل واعٍ وعملي','Understanding and applying technology thoughtfully')],[t('التعلّم الرقمي','Digital learning'),t('أفكار معرفية تساعد المتعلم والمعلم على الاستكشاف','Ideas to help learners and educators explore')]];
- return dialogHead(L(t('مجلس المعرفة · ai.nxt','Knowledge majlis · ai.nxt')))+
- '<p>'+esc(L(t('حساب تعليمي يهدف إلى نشر الثقافة والعلوم والمعرفة التقنية، وليس مجرد وسيلة للتواصل.','An educational account devoted to culture, science and technology, not merely a contact channel.')))+'</p>'+igFeature()+'<div class="ig-topic-grid">'+topics.map(([a,b])=>'<article><h3>'+esc(L(a))+'</h3><p>'+esc(L(b))+'</p></article>').join('')+'</div><p class="dialog-note">'+esc(L(t('يتم فتح الحساب على إنستغرام في تبويب منفصل؛ لا يحمّل الموقع منشورات أو أدوات تتبع من إنستغرام.','The account opens in a separate Instagram tab. This site does not load Instagram posts or tracking tools.')))+'</p><button class="secondary" data-close>'+esc(tr('back'))+'</button></div>'
-}
-function renderPrivacy(){return dialogHead(L(t('الخصوصية والأمان','Privacy and safety')))+
- '<p>'+esc(L(t('معرض أعمال ثابت، لا يطلب الموقع نفسه تسجيل حساب أو إرسال بيانات أو رفع ملفات. النسخة المنشورة على GitHub Pages عامة.','The portfolio itself does not request registrations, data submissions or uploads. The GitHub Pages edition is public.')))+'</p><div class="notebook-list">'+
- [[t('بيانات الجولة','Tour data'),t('تُحفظ اللغة ونمط العرض والمحطات والملاحظات المختارة في متصفحك فقط. يمكنك مسحها أدناه.','Language, display mode, visited stations and chosen notes are stored only in your browser. You can clear them below.')],[t('الروابط الخارجية','External links'),t('لا تُضمّن منصات التواصل داخل الصفحة. عند فتح رابط منصة خارجية، تطبق سياسة خصوصيتها الخاصة.','Social platforms are not embedded. When you open a third-party link, its own privacy policy applies.')],[t('بيت القفل','Lock House'),t('المحاكاة توضيحية فقط: لا تستخدم كلمة مرور حقيقية، ولا تتعامل مع الملفات أو تشفّرها.','The simulation is illustrative only; it uses no real passwords, files or encryption.')]].map(([a,b])=>'<article class="notebook-card"><h3>'+esc(L(a))+'</h3><p>'+esc(L(b))+'</p></article>').join('')+
- '</div><div class="panel-actions"><button class="primary" data-clear-tour>'+esc(L(t('امسح بيانات الجولة المحلية','Clear local tour data')))+'</button><button class="secondary" data-close>'+esc(tr('back'))+'</button></div><p role="status" id="privacy-status"></p></div>'}
-function renderMenu(){
- const links=[['map',tr('map')],['book',tr('book')+' · '+saved.size+'/'+Object.keys(notes).length],['options',tr('options')],['instagram',L(t('الحساب التعليمي ai.nxt','ai.nxt educational account'))],['privacy',L(t('الخصوصية والأمان','Privacy and safety'))]];
- return dialogHead(L(t('قائمة الجولة','Tour menu')))+'<div class="menu-list menu-destinations">'+projectOrder.map(id=>'<button class="secondary" data-project="'+id+'">'+esc(L(projects.find(p=>p.id===id).name))+'</button>').join('')+'</div><div class="menu-list">'+links.map(([id,label])=>'<button type="button" class="secondary" data-open="'+id+'">'+esc(label)+'</button>').join('')+'<button class="secondary" data-note="'+lastStation().note+'">'+esc(tr('note'))+'</button><a class="secondary" href="'+whatsappUrl+'" target="_blank" rel="noopener noreferrer">'+esc(L(t('تعاون معي عبر واتساب','Work with me on WhatsApp')))+'</a><button type="button" class="secondary" data-language>'+esc(lang==='ar'?'English — Change language':'العربية — تغيير اللغة')+'</button><button type="button" class="secondary" data-mode="'+(mode==='reader'?'3d':'reader')+'" '+(mode==='reader'&&webglFailed?'disabled':'')+'>'+esc(mode==='reader'?tr('3d'):tr('readmode'))+'</button></div></div>';
-
-}
-function renderOptions(){return dialogHead(tr('options'))+'<p>'+esc(L(t('اختر طريقة الجولة التي تناسب جهازك. تعمل الجولة من صور محلية، ويتيح الدليل قراءة المحتوى دون حركة.','Choose the tour mode that suits your device. The tour uses local images; the reading guide gives motion-free access to the content.')))+'</p><div class="notebook-list"><article class="notebook-card"><h3>'+esc(L(t('وضع الزيارة','Visit mode')))+'</h3><p>'+esc(mode==='reader'?tr('read'):L(t('جولة سينمائية فوتوغرافية','Photographic cinematic tour')))+'</p><button class="primary" data-mode="'+(mode==='reader'?'3d':'reader')+'" '+(webglFailed?'disabled':'')+'>'+esc(mode==='reader'?tr('3d'):tr('readmode'))+'</button>'+(webglFailed?'<p>'+esc(L(t('تعذر عرض المشاهد في هذا المتصفح.','This browser could not render the film.')))+'</p>':'')+'</article><article class="notebook-card"><h3>'+esc(L(t('إضاءة المشهد','Scene light')))+'</h3><p>'+esc(L(t('إضاءة دافئة تستلهم درجات الصاروج عند الغروب.','Warm light inspired by sarooj at sunset.')))+'</p><button class="secondary" data-warm>'+esc(warm?L(t('العودة إلى النهار','Return to daylight')):L(t('إضاءة دافئة','Warm light')))+'</button></article><article class="notebook-card"><h3>'+esc(L(t('الخصوصية والأمان','Privacy and safety')))+'</h3><button class="secondary" data-open="privacy">'+esc(L(t('اطّلع على سياسة الخصوصية','View privacy information')))+'</button></article><article class="notebook-card"><h3>'+esc(tr('about'))+'</h3><button class="secondary" data-open="about">'+esc(tr('view'))+'</button></article></div></div>'}
-function renderAbout(){return dialogHead(L(t('من عمارة عُمان إلى تجربة رقمية','From Omani architecture to a digital journey')),L(t('مرجع التصميم','Design references')))+'<p>'+esc(L(t('هذه حكاية بصرية داخل حصن ساحلي عُماني متخيّل. المشاهد صور مولّدة بواقعية فوتوغرافية، وليست تسجيلًا لقلعة محددة. استُلهمت العمارة من الميراني والجلالي وجبرين ونخل وحارة البلاد، مع انتقالات تصويرية مرتبطة بتمرير الصفحة.','This visual story unfolds inside an imagined Omani coastal fort. The scenes are generated photographic concepts, not footage of a specific fort. Architecture draws on Al Mirani, Al Jalali, Jabreen, Nakhal and Harat Al Bilad, with scroll-driven camera transitions.')))+'</p><div class="notebook-list">'+[
- [t('حصن جبرين','Jabreen Castle'),t('الساحات الداخلية والغرف المنظمة حولها، البوابة المزخرفة، والسقوف والنوافذ الخشبية.','Inner courtyards, rooms around them, a decorated gate and timber ceilings and windows.'),'https://experienceoman.om/en/destinations/al-dakhiliyah/jabreen-castle'],
- [t('قلعة نخل','Nakhl Fort'),t('الكتل المتينة المتصلة بالتضاريس، والأبراج والإطلالة على الجبال والنخيل.','Robust masses tied to terrain, towers, and mountain and palm-grove views.'),'https://experienceoman.om/en/destinations/al-batinah-south/nakhl-fort'],
- [t('حارة البلاد، منح','Harat Al Bilad, Manah'),t('الممرات الساترة والسكيك الضيقة وملمس البناء الترابي.','Sheltered passages, narrow sikka lanes and earthen building texture.'),'https://www.atheer.om/archive/466713/'],
- [t('الصاروج العُماني','Omani sarooj'),t('مادة بناء وترميم تقليدية. حاكى النموذج درجاتها الترابية غير المتجانسة، وليس وصفة تصنيع محددة.','A traditional construction and restoration material. The model evokes its varied earthen tones, not a specific manufacturing recipe.'),'https://squ.elsevierpure.com/en/publications/the-omani-artificial-pozzolans-sarooj/']
- ].map(([ttl,d,url])=>'<article class="notebook-card"><h3>'+esc(L(ttl))+'</h3><p>'+esc(L(d))+'</p><a class="secondary" href="'+url+'" target="_blank" rel="noopener noreferrer">'+esc(L(t('قراءة المرجع','Read source')))+'</a></article>').join('')+'</div><button class="primary" data-close>'+esc(tr('back'))+'</button></div>'}
-function renderDialog(kind,id){let b='';switch(kind){case 'menu':b=renderMenu();break;case 'map':b=renderMap();break;case 'book':b=renderBook();break;case 'note':b=renderNote(id);break;case 'project':b=renderProject(id);break;case 'catalog':b=renderCatalog();break;case 'instagram':b=renderInstagram();break;case 'privacy':b=renderPrivacy();break;case 'options':b=renderOptions();break;case 'about':b=renderAbout();break;case 'vault':b=renderVault();break;case 'radar':b=renderRadar(id||'madar');break;}$('#dialog-body').innerHTML=b}
-function renderReader(){let body='<header><p class="dialog-kicker">'+esc(L(t('مسعود العبدلي','Masoud Al Abdali')))+'</p><h1 class="reader-title">'+esc(L(stations[0].title))+'</h1><p class="reader-intro">'+esc(L(t('استكشف المنتجات الثلاثة والحساب التعليمي، أو اقرأ مسار الجولة دون حركة.','Explore the three products and the educational account, or read the tour without motion.')))+'</p>'+productGrid(projectOrder,true)+igFeature()+'<div class="panel-actions"><button type="button" class="primary" data-mode="3d" '+(webglFailed?'disabled':'')+'>'+esc(tr('3d'))+'</button><button type="button" class="secondary" data-open="privacy">'+esc(L(t('الخصوصية والأمان','Privacy and safety')))+'</button></div></header>';
- for(let st of stations){if(st.id==='gate')continue;body+='<article class="reader-stop" id="reader-'+st.id+'"><img src="assets/film/'+st.image+'.webp" loading="lazy" alt="'+esc(L(st.short))+'"><div><p class="dialog-kicker">'+esc(L(st.short))+'</p><h2>'+esc(L(st.title))+'</h2><p>'+esc(L(st.lead))+'</p>'+(st.projects?productGrid(st.projects):'')+(st.id==='tower'?igFeature():'')+'<div class="panel-actions">'+noteButton(st.note)+(st.id==='tower'?'<button class="primary" data-open="catalog">'+esc(L(t('عرض المنتجات','Explore products')))+'</button>':'')+'</div>'+(st.id==='tower'?contactBlock():'')+'</div></article>'}
- $('#reader').innerHTML=body;
-}
-function changeMode(m,keep=true){stopWalking();closeDialog(false);let old=lastStation(),pos=s;mode=m;if(m==='3d'&&!initWorld())mode='reader';document.body.classList.toggle('reader-mode',mode==='reader');$('#reader').hidden=mode!=='reader';syncTourChrome(keep?pos:0);
- if(mode==='reader'){renderReader();if(keep)requestAnimationFrame(()=>old.id==='gate'?scrollTo(0,0):document.getElementById('reader-'+old.id)?.scrollIntoView());else scrollTo(0,0)}
- else {requestAnimationFrame(()=>{scrollToS(keep?pos:0);schedule()})}persist();updateLabels()}
-function saveNote(id){if(!notes[id])return;saved.add(id);persist();$('#book-count').textContent=saved.size+'/'+Object.keys(notes).length;panelKey='';if(dialogKind)renderDialog(dialogKind,dialogId);if(mode==='reader')renderReader();else schedule()}
-function downloadNotes(){const txt=[L(t('دفتر رحلة ai.nxt — مسعود العبدلي','ai.nxt field notebook — Masoud Al Abdali')),'',...Object.keys(notes).filter(id=>saved.has(id)).flatMap(id=>[L(notes[id].title),L(notes[id].text),L(notes[id].action),''])].join('\n');let blob=new Blob([txt],{type:'text/plain;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='ainxt-journey-notes.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),1500)}
-document.addEventListener('click',e=>{
- const b=e.target.closest('button,a');if(!b)return;if(typeof demoClick==='function'&&demoClick(b))return;
- if(b.hasAttribute('data-go')){e.preventDefault();go(b.dataset.go);return}
- if(b.dataset.project&&projects.some(p=>p.id===b.dataset.project)){e.preventDefault();history.replaceState(null,'','#project-'+b.dataset.project);openDialog('project',b.dataset.project);return}
- if(b.hasAttribute('data-language')){lang=lang==='ar'?'en':'ar';persist();updateLabels();document.querySelector('[data-language]')?.focus({preventScroll:true});return}
- if(b.dataset.note){openDialog('note',b.dataset.note);return}
- if(b.dataset.open){openDialog(b.dataset.open,b.dataset.radar);return}
- if(b.hasAttribute('data-close')){closeDialog();return}
- if(b.dataset.save){saveNote(b.dataset.save);return}
- if(b.dataset.mode){changeMode(b.dataset.mode);return}
- if(b.hasAttribute('data-warm')){warm=!warm;persist();updateLabels();return}
- if(b.hasAttribute('data-clear-tour')){saved.clear();visited.clear();try{['fort-notes-v3','fort-visits-v3','ainxt-lang','fort-mode-v3','fort-warm'].forEach(k=>localStorage.removeItem(k))}catch(_){}$('#book-count').textContent='0/'+Object.keys(notes).length;panelKey='';$('#privacy-status').textContent=L(t('مُسحت بيانات الجولة المحفوظة.','Saved tour data cleared.'));return}
- if(b.id==='download-notes')downloadNotes();
-});
-$('#map-open').addEventListener('click',()=>openDialog('map'));$('#book-open').addEventListener('click',()=>openDialog('book'));$('#mode-open').addEventListener('click',()=>openDialog('options'));
-$('#language').addEventListener('click',()=>{lang=lang==='ar'?'en':'ar';persist();updateLabels()});$('#brand').addEventListener('click',e=>{e.preventDefault();go('gate')});
-$('#skip').addEventListener('click',e=>{e.preventDefault();changeMode('reader',false);$('#reader').setAttribute('tabindex','-1');$('#reader').focus()});
-$('#next').addEventListener('click',()=>walkTo(s>=maxS-3?0:nextStation().s));$('#back').addEventListener('click',()=>walkTo(priorStation().s));$('#recenter').addEventListener('click',()=>{lookYaw=lookPitch=0;schedule()});
-window.addEventListener('scroll',()=>{if(mode==='3d'){if(!walking&&Math.abs(currentS()-s)>1.2){lookYaw*=.75;lookPitch*=.75}schedule()}},{passive:true});
-window.addEventListener('wheel',stopWalking,{passive:true});window.addEventListener('touchstart',stopWalking,{passive:true});window.addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(schedule,60)},{passive:true});
-document.addEventListener('keydown',e=>{if(isOpen()){if(e.key==='Escape'){closeDialog();return}if(e.key==='Tab'&&dialog.classList.contains('fallback-dialog')){let els=$$('button:not([disabled]),a[href],textarea,select,input',dialog),a=els[0],b=els[els.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();b.focus()}else if(!e.shiftKey&&document.activeElement===b){e.preventDefault();a.focus()}}return}if(mode==='3d'&&['ArrowDown','ArrowUp','PageDown','PageUp','Home','End',' '].includes(e.key))stopWalking();});
-window.addEventListener('hashchange',()=>{let id=location.hash.slice(1);if(id.startsWith('project-')&&projects.some(p=>p.id===id.slice(8)))openDialog('project',id.slice(8));else if(stations.some(a=>a.id===id))go(id)});
-const initial=location.hash.slice(1);try{history.scrollRestoration='manual'}catch(_){}changeMode(mode,false);updateLabels();
-if(stations.some(st=>st.id===initial)&&initial!=='gate')requestAnimationFrame(()=>{if(mode==='3d'){s=stations.find(st=>st.id===initial).s;scrollToS(s);schedule()}else go(initial)});
-else if(initial.startsWith('project-')&&projects.some(p=>p.id===initial.slice(8)))requestAnimationFrame(()=>openDialog('project',initial.slice(8)));
+ function inkFrame(p,d){
+   const b=cover(hero,mobile?.67:.5,.5);
+   const hx=hero.naturalWidth*heroDot.x,hy=hero.naturalHeight*heroDot.y;
+   const ax=b.x+b.s*hx,ay=b.y+b.s*hy;
+   const movement=ease(.075,.51,p), zoom=logLerp(1,4.9,ease(.07,.50,p)), s=b.s*zoom;
+   let x=lerp(ax,W/2,movement), y=lerp(ay,H/2,movement);
+   const iw=hero.naturalWidth*s,ih=hero.naturalHeight*s;
+   const ox=clamp(x-hx*s,W-iw,0),oy=clamp(y-hy*s,H-ih,0);
+   x=ox+hx*s;y=oy+hy*s;
+   photoAt(hero,ox,oy,s);
+   if(p<.13)return;
+   const f=ease(.13,MATCH,p),r=logLerp(Math.max(2.65,2.5*b.s),d.R,f);
+   // First fill the original ink point, then introduce only the actual sphere texture into that point.
+   // The photographic ball and the pullback share the exact same coordinate and image scale at MATCH.
+   c.save();
+   const shadowFade=1-ease(.36,.50,p); if(shadowFade>.01){c.shadowColor='rgba(27,45,36,'+(shadowFade*.22)+')';c.shadowBlur=Math.min(28,r*.23);c.shadowOffsetX=Math.min(17,r*.12);c.shadowOffsetY=Math.min(25,r*.17)}
+   c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fillStyle='#17645c';c.fill();
+   c.shadowColor='transparent';c.shadowBlur=0;c.shadowOffsetY=0;c.shadowOffsetX=0;
+   c.clip();
+   const tint=ease(.18,.32,p);
+   const merge=orb.naturalWidth?ease(.455,.530,p):1;
+   if(merge<1){
+     c.globalAlpha=tint;
+     const os=r/(orb.naturalWidth*(431/1536));
+     photoAt(orb,x-orb.naturalWidth*(765/1536)*os,y-orb.naturalHeight*(518/1024)*os,os);
+   }
+   // Only the texture inside the sphere is matched to the final photograph; the surrounding shot never dissolves.
+   c.globalAlpha=tint*merge;
+   const ts=r/d.sr;photoAt(labImage,x-d.sx*ts,y-d.sy*ts,ts);
+   c.restore();
+ }
+ function pullback(p,d){
+   const f=ease(MATCH,.94,p),s=logLerp(d.matchScale,d.base.s,f);
+   const x=lerp(W/2,d.finX,f),y=lerp(H/2,d.finY,f);
+   // At MATCH, these coordinates are IDENTICAL to the last fully expanded ink-frame texture.
+   const ox=clamp(x-d.sx*s,W-labImage.naturalWidth*s,0),oy=clamp(y-d.sy*s,H-labImage.naturalHeight*s,0);
+   photoAt(labImage,ox,oy,s);
+ }
+ function opacity(el,v){el.style.opacity=String(v);el.style.visibility=v<.012?'hidden':'visible'}
+ function panelState(p){
+   if(p<.302)return {id:null,a:0,text:0};
+   // Keep the physical editorial column in place once the tour enters the workspace.
+   // Only its text changes while the single camera moves.
+   const a=ease(.302,.345,p);
+   const intervals=[['lock',.302,.455],['madar',.455,.637],['afaaq',.637,.813],['social',.813,1.05]];
+   for(const [id,from,to] of intervals)if(p<to){
+      const text=(id==='lock'?ease(.328,.35,p):ease(from,from+.035,p))*(id==='social'?1:1-ease(to-.022,to,p));
+      return {id,a,text}
+   }
+   return {id:'social',a:1,text:1}
+ }
+ const summaries={
+  lock:{
+   label:['تنظيم الملفات','File organization'],name:['بيت القفل','Lock House'],
+   desc:['برنامج مكتبي لتنظيم ملفات المؤسسة في خزائن رقمية مستقلة.','A desktop application for organizing institutional files in separate digital vaults.'],
+   benefits:[['كلمة مرور خاصة لكل خزنة.','A separate password for each vault.'],['صلاحيات مستقلة للمدير والموظف.','Separate administrator and staff access.']]
+  },
+  madar:{
+   label:['العلوم والتعليم','Science & education'],name:['مدار المعرفة','Madar Knowledge'],
+   desc:['مرصد مفتوح يقرّب العلوم والأبحاث والابتكار من المعلم والطالب.','An open observatory connecting teachers and students with science, research and innovation.'],
+   benefits:[['مسابقات وفرص وأخبار علمية في مكان واحد.','Competitions, opportunities and science news in one place.'],['أفكار وتجارب يمكن توظيفها في التعليم.','Ideas and experiments to use in teaching.']]
+  },
+  afaaq:{
+   label:['متابعة التقنية','Technology intelligence'],name:['آفاق التقنية','Afaaq Tech'],
+   desc:['مرصد يجمع جديد التقنية والذكاء الاصطناعي والروبوتات من مصادر عالمية.','A radar for technology, AI and robotics news from international sources.'],
+   benefits:[['أخبار مصنّفة تسهّل متابعة المستجدات.','Categorized news for easier discovery.'],['اختصر وقت التنقل بين مواقع الأخبار.','Spend less time switching between news sites.']]
+  },
+  social:{
+   label:['حساب تعليمي وثقافي','Educational & cultural account'],name:['المعرفة للجميع','Knowledge for everyone'],
+   desc:['عبر حساب ai.nxt أشارك أفكارًا وتجارب تجعل التقنية والعلوم أقرب إلى حياتنا.','Through ai.nxt I share ideas and experiments that bring science and technology closer to everyday life.'],
+   benefits:[['تبسيط مفاهيم الذكاء الاصطناعي والتقنية.','Accessible explanations of AI and technology.'],['معارف علمية وأفكار وتجارب للاستفادة والتعلّم.','Science insights, ideas and experiments to learn from.']]
+  }
+ };
+ function renderPanel(id){
+   if(!id){panelContents.innerHTML='';return}
+   const info=summaries[id],p=projects.find(x=>x.id===id);
+   const pair=a=>esc(L(...a));
+   const benefits='<ul class="panel-benefits">'+info.benefits.map(b=>'<li>'+pair(b)+'</li>').join('')+'</ul>';
+   let actions;
+   if(id==='social'){
+     actions='<a class="solid-button" href="https://www.instagram.com/ai.nxt/" target="_blank" rel="noopener noreferrer">'+L('تابع ai.nxt على إنستغرام','Follow ai.nxt on Instagram')+'</a><a class="outline-button" href="https://wa.me/96894050877" target="_blank" rel="noopener noreferrer">'+L('تواصل عبر واتساب','Contact on WhatsApp')+'</a>';
+   }else if(p.link){
+     actions='<a class="solid-button" href="'+esc(p.link)+'" target="_blank" rel="noopener noreferrer">'+L('زيارة المنصة','Visit platform')+'</a><button class="text-button" data-project="'+id+'">'+L('التفاصيل والواجهة','Details & preview')+'</button>';
+   }else{
+     actions='<button class="solid-button" data-project="lock">'+L('استكشف البرنامج','Explore application')+'</button>';
+   }
+   panelContents.innerHTML='<p class="kicker">'+pair(info.label)+'</p><h2>'+pair(info.name)+'</h2><p class="panel-desc">'+pair(info.desc)+'</p>'+benefits+'<div class="panel-actions">'+actions+'</div>'+(id==='lock'?'<p class="credit">'+L('مشروع مشترك بين مسعود العبدلي ويونس العامري.','Joint project by Masoud Al Abdali and Younis Al Amri.')+'</p>':'');
+ }
+ function updatePanel(id,a,ta){
+   if(id!==currentPanel){currentPanel=id;renderPanel(id)}
+   panel.style.setProperty('--panel',a);
+   panel.style.setProperty('--content-alpha',ta);
+   panel.classList.toggle('visible',a>.004);panel.classList.toggle('ready',a>.90&&ta>.80);panel.inert=a<.90||ta<.80;
+   document.querySelectorAll('.nav [data-jump]').forEach(el=>el.classList.toggle('active',id===el.dataset.jump&&a>.5))
+ }
+ function frame(p){
+   if(!animated||!labImage||!W)return;
+   c.setTransform(D,0,0,D,0,0);c.imageSmoothingEnabled=true;c.imageSmoothingQuality='high';const tourNow=p>=.266;
+   if(!tourNow||!drawnTour){c.fillStyle='#f3efe5';c.fillRect(0,0,W,H)}
+   drawnTour=tourNow;
+   const d=details(),ip=clamp(p/INTRO_END);
+   if(p<.143){
+    if(ip<MATCH)inkFrame(ip,d);else pullback(ip,d);
+   }else if(p<.266){
+    LabWorld.enter(c,p,W,H,d.base,StoryTour.entryRect());
+   }
+   opacity(opening,p<INTRO_END?1-ease(.015,.115,ip):0);
+   opacity(ending,ease(.88,.99,ip)*(1-ease(.160,.181,p)));
+   updatePanel(null,0,0);
+   StoryTour.render(p,lang);
+   document.querySelectorAll('.nav [data-jump]').forEach(el=>el.classList.toggle('active',StoryTour.chapter(p)===el.dataset.jump));
+   stage.classList.toggle('inside',ip>.39&&ip<.72&&p<INTRO_END);
+   range.value=String(Math.round(p*1000));
+   range.style.setProperty('--progress',(p*100)+'%');
+   range.setAttribute('aria-valuetext',Math.round(p*100)+'٪');
+   const label=p>=.995?L('اكتملت الرحلة · أعد التجربة متى شئت','Journey complete · replay whenever you like'):L('مرّر لاكتشاف الرحلة · أو اختر مشروعًا','Scroll to explore · or select a project');
+   if(instruction.textContent!==label)instruction.textContent=label;
+ }
+ function readProgress(){return clamp(-film.getBoundingClientRect().top/Math.max(1,film.offsetHeight-stage.offsetHeight))}
+ function go(p){window.scrollTo({top:film.offsetTop+clamp(p)*(film.offsetHeight-stage.offsetHeight),behavior:'auto'})}
+ function schedule(){if(!raf)raf=requestAnimationFrame(tick)}
+ function tick(now){
+   raf=0;
+   if(!animated)return;
+   if(moveState){
+     const m=moveState,f=ease(0,m.duration,now-m.t0);
+     shown=target=lerp(m.start,m.end,f);
+     go(shown);
+     frame(shown);
+     if(f>=1){moveState=null}else schedule();
+     return;
+   }
+   if(playing){
+     const q=clamp(autoFrom+(now-autoStart)/DURATION);
+     go(q);target=q;shown=q;
+     if(q>=1)stop();
+   }else{
+     target=readProgress();
+     shown=Math.abs(target-shown)<.00065?target:lerp(shown,target,target>=.266&&shown>=.266?.24:.13);
+   }
+   frame(shown);
+   if(playing||Math.abs(target-shown)>.0006)schedule();
+ }
+ function resize(){
+   const rect=stage.getBoundingClientRect(),nw=Math.max(1,rect.width),nh=Math.max(1,rect.height),nd=Math.min(devicePixelRatio||1,1.5);
+   if(W===nw&&H===nh&&D===nd&&canvas.width===Math.round(nw*nd)&&canvas.height===Math.round(nh*nd))return;
+   const previousProgress=W&&H&&animated?target:null;
+   W=nw;H=nh;mobile=W<760&&H>W;
+   labImage=lab;labSpec=desktopSpec;
+   panelW=panel.offsetWidth;panelH=panel.offsetHeight;
+   D=nd;canvas.width=Math.round(W*D);canvas.height=Math.round(H*D);drawnTour=false;
+   if(animated&&previousProgress!==null){shown=target=previousProgress;go(previousProgress)}
+   else shown=target=readProgress();
+   if(animated)frame(shown)
+ }
+ function setup(){
+   isReady=hero.complete&&hero.naturalWidth&&lab.complete&&lab.naturalWidth&&LabWorld.isReady();
+   animated=!!(c&&isReady&&!mq.matches);
+   root.classList.toggle('motion',animated);root.classList.toggle('reduce',mq.matches);
+   if(animated){resize();schedule()}
+   else{stop();opacity(opening,1);opacity(ending,0);StoryTour.render(0,lang)}
+ }
+ function stop(){chapterMove++;moveState=null;playing=false;play.classList.remove('playing');playText.textContent=L('تشغيل','Play');play.setAttribute('aria-label',L('تشغيل الرحلة','Play journey'))}
+ function playSequence(){
+   if(!animated)return;
+   if(playing){stop();return;}
+   let from=readProgress();
+   if(from>.99){go(0);from=0;shown=0;frame(0)}
+   playing=true;autoFrom=from;autoStart=performance.now();play.classList.add('playing');playText.textContent=L('إيقاف','Pause');play.setAttribute('aria-label',L('إيقاف الرحلة','Pause journey'));schedule();
+ }
+ function reset(){stop();LiveWorks.resumeGuidance();if(animated){go(0);shown=0;frame(0)}else window.scrollTo({top:0,behavior:'auto'})}
+ function jump(where,updateHash=true){
+   stop();LiveWorks.resumeGuidance();if(dialog.open)dialog.close();
+   if(animated){const p=stops[where]??0;shown=target=p;frame(p);go(p)}
+   else if(where==='home'){window.scrollTo({top:0,behavior:'auto'})}
+   else{document.getElementById('guide-'+where)?.scrollIntoView({behavior:'auto'})}
+   if(updateHash)history.replaceState(null,'','#'+where)
+ }
+ function translate(){
+   root.lang=lang;root.dir=lang==='ar'?'rtl':'ltr';
+   document.querySelectorAll('[data-ar][data-en]').forEach(el=>el.textContent=el.dataset[lang]);
+   document.querySelectorAll('[data-ar-label][data-en-label]').forEach(el=>el.setAttribute('aria-label',el.dataset[lang+'Label']));
+   document.querySelectorAll('[data-language]').forEach(el=>{el.textContent=L('EN','AR');el.setAttribute('aria-label',L('English','العربية'))});
+   document.getElementById('menu').setAttribute('aria-label',L('القائمة','Menu'));
+   document.getElementById('close-dialog').setAttribute('aria-label',L('إغلاق','Close'));
+   renderPanel(currentPanel);if(dialogState)renderDialog();if(animated)frame(shown)
+ }
+ function toggleLang(){lang=L('en','ar');try{localStorage.setItem('ainxt-language',lang)}catch{}translate()}
+ function demoHtml(s){
+   const adm=s.role==='admin',v=s.vault;
+   return '<div class="demo-box"><h3>'+L('محاكاة صلاحيات الخزائن','Vault role simulation')+'</h3><p>'+L('تجربة توضيحية فقط؛ لا تطلب كلمة مرور ولا تصل إلى ملفات جهازك.','Illustrative only; no passwords or access to device files.')+'</p><div class="demo-roles"><button data-role="employee" aria-pressed="'+(!adm)+'">'+L('موظف','Employee')+'</button><button data-role="admin" aria-pressed="'+adm+'">'+L('مدير','Administrator')+'</button></div><div class="demo-vaults"><button data-vault="a" aria-pressed="'+(v==='a')+'">'+L('خزنة الموظف','Employee vault')+'</button><button data-vault="b" aria-pressed="'+(v==='b')+'">'+L('خزنة أخرى','Other vault')+'</button></div><button class="solid-button" data-test-access>'+L('اختبر الوصول','Test access')+'</button><div class="demo-result" aria-live="polite">'+(s.tested?(adm||v==='a'?L('الدور يسمح بالوصول. في البرنامج الفعلي تُطلب كلمة مرور الخزنة.','Role allows access. The real application requires the vault password.'):L('الوصول غير مسموح لهذه الخزنة.','Access to this vault is not allowed.')):L('اختر الدور والخزنة.','Select the role and vault.'))+'</div></div>'
+ }
+ function renderDialog(){
+   if(!dialogState)return;
+   const s=dialogState;
+   if(s.kind==='menu'){
+    dialogBody.innerHTML='<div class="dialog-content"><h2 id="dialog-title">'+L('القائمة','Menu')+'</h2><div class="dialog-menu">'+[['home','البداية','Home'],['lock','بيت القفل','Lock House'],['madar','مدار المعرفة','Madar Knowledge'],['afaaq','آفاق التقنية','Afaaq Tech'],['social','ai.nxt والتواصل','ai.nxt & contact']].map(([k,a,b])=>'<button data-jump="'+k+'">'+L(a,b)+'</button>').join('')+'<button data-language>'+L('English','العربية')+'</button><button data-privacy>'+L('الخصوصية','Privacy')+'</button></div></div>';
+   }else if(s.kind==='tour'){
+    const d=StoryTour.detail();
+    dialogBody.innerHTML='<div class="dialog-content"><h2 id="dialog-title">'+esc(d.title)+'</h2><p>'+esc(d.description)+'</p><div class="dialog-actions">'+d.actions+'</div></div>';
+   }else if(s.kind==='privacy'){
+    dialogBody.innerHTML='<div class="dialog-content"><h2 id="dialog-title">'+L('الخصوصية','Privacy')+'</h2><p>'+L('الموقع ثابت، لا يطلب تسجيل الدخول ولا يجمع بيانات من نموذج. يحفظ اختيار اللغة على جهازك فقط. روابط المنصات وإنستغرام وواتساب تفتح خدمات خارجية وفق سياساتها.','This static portfolio does not collect form data. Your language preference is stored on this device only. Platform, Instagram and WhatsApp links open external services governed by their own policies.')+'</p></div>';
+   }else{
+    const p=projects.find(p=>p.id===s.id);if(!p)return;
+    const T=o=>esc(o[lang]);
+    const entries=[[L('التحدي','Challenge'),p.problem],[L('الحل','Solution'),p.solution],[L('دوري','My role'),p.role],[L('القيمة','Value'),p.value]];
+    dialogBody.innerHTML='<div class="dialog-content"><p class="dialog-kicker">'+T(categories[p.cat])+'</p><h2 id="dialog-title">'+T(p.name)+'</h2><p>'+T(p.desc)+'</p>'+(p.link?'<div class="dialog-actions"><a class="solid-button" href="'+esc(p.link)+'" target="_blank" rel="noopener noreferrer">'+L('زيارة المنصة','Visit platform')+'</a></div>':'')+'<figure class="project-photo"><img src="assets/'+esc(p.image)+'" alt="'+T(p.imageNote)+'"><figcaption>'+T(p.imageNote)+'</figcaption></figure><div class="case-grid">'+entries.map(([h,b])=>'<section><h3>'+esc(h)+'</h3><p>'+T(b)+'</p></section>').join('')+'</div>'+(p.id==='lock'?demoHtml(s):'')+'</div>'
+   }
+ }
+ function openDialog(kind,id){stop();if(!dialog.open)lastFocus=document.activeElement;dialogState={kind,id,role:'employee',vault:'a',tested:false};renderDialog();if(!dialog.open)dialog.showModal();document.getElementById('close-dialog').focus()}
+ document.addEventListener('click',e=>{
+   const el=e.target.closest('button,a');if(!el)return;
+   if(el.dataset.tourgo){
+    e.preventDefault();stop();LiveWorks.resumeGuidance();
+    const start=el.dataset.bridgeStart?Math.max(shown,Number(el.dataset.bridgeStart)):shown,end=Number(el.dataset.tourgo),duration=el.dataset.tourbridge==='yes'?1500:650;
+    // One animation loop owns scroll progress. This prevents two RAF loops fighting during navigation.
+    moveState={start,end,duration,t0:performance.now()};schedule();
+   }
+   else if(el.dataset.jump){e.preventDefault();jump(el.dataset.jump)}
+   else if(el.hasAttribute('data-tour-info'))openDialog('tour');
+   else if(el.dataset.project)openDialog('project',el.dataset.project);
+   else if(el.id==='menu')openDialog('menu');
+   else if(el.hasAttribute('data-language'))toggleLang();
+   else if(el.hasAttribute('data-privacy'))openDialog('privacy');
+   else if(el.id==='close-dialog')dialog.close();
+   else if(dialogState?.kind==='project'){
+    if(el.dataset.role){dialogState.role=el.dataset.role;dialogState.tested=false;renderDialog();document.querySelector('[data-role="'+dialogState.role+'"]').focus()}
+    if(el.dataset.vault){dialogState.vault=el.dataset.vault;dialogState.tested=false;renderDialog();document.querySelector('[data-vault="'+dialogState.vault+'"]').focus()}
+    if(el.hasAttribute('data-test-access')){dialogState.tested=true;renderDialog();document.querySelector('[data-test-access]').focus()}
+   }
+ });
+ dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});
+ dialog.addEventListener('close',()=>{dialogState=null;if(lastFocus?.isConnected&&!lastFocus.closest('[inert]'))lastFocus.focus({preventScroll:true})});
+ play.addEventListener('click',playSequence);restart.addEventListener('click',reset);brand.addEventListener('click',e=>{e.preventDefault();reset()});
+ range.addEventListener('input',()=>{stop();shown=target=Number(range.value)/1000;go(shown);frame(shown)});
+ document.addEventListener('tour-interact',()=>{stop();});
+ window.addEventListener('scroll',schedule,{passive:true});window.addEventListener('resize',resize,{passive:true});
+ // Legacy browsers with overflow:hidden may scroll sticky layers when a form gets focus.
+ // The demo's own .live-scroll remains the only nested scrollable region.
+ [stage,document.getElementById('tour'),document.getElementById('tour-visual')].forEach(box=>box.addEventListener('scroll',()=>{if(box.scrollTop||box.scrollLeft){box.scrollTop=0;box.scrollLeft=0}},{passive:true}));
+ window.addEventListener('hashchange',()=>{const key=location.hash.slice(1);if(Object.prototype.hasOwnProperty.call(stops,key))jump(key,false)});
+ ['wheel','touchstart'].forEach(k=>window.addEventListener(k,e=>{if(!e.target.closest('.controls'))stop()},{passive:true}));
+ window.addEventListener('keydown',e=>{if(['ArrowDown','ArrowUp','PageDown','PageUp','Home','End',' '].includes(e.key)&&(playing||moveState)&&e.target!==play)stop()});
+ mq.addEventListener?mq.addEventListener('change',setup):mq.addListener(setup);
+ hero.addEventListener('load',setup);lab.addEventListener('load',setup);orb.addEventListener('load',()=>{if(animated)resize()});
+ Promise.all([hero.decode().catch(()=>{}),lab.decode().catch(()=>{}),orb.decode().catch(()=>{}),LabWorld.ready,StoryTour.ready]).then(()=>{setup();const hash=location.hash.slice(1);if(stops[hash]!==undefined&&hash!=='home')jump(hash,false)});
+ translate();setup();
+})();
