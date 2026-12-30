@@ -11,7 +11,7 @@ const categories={
 };
 const projects=[
 {
- id:'madar',cat:'platforms',image:'madar.webp',featured:true,
+ id:'madar',cat:'platforms',image:'madar.webp?v=20261230-r2',featured:true,
  name:t('مدار المعرفة','Madar Al-Ma’rifa'),
  desc:t('مرصد علمي وتربوي يجمع العلوم والأبحاث والفرص والابتكار في مكان واحد.','A science and education observatory bringing research, opportunities and innovation together.'),
  imageNote:t('لقطة من الواجهة الأصلية للمنصة','Original platform screenshot'),
@@ -23,7 +23,7 @@ const projects=[
  link:'https://ainxt-tech.github.io/madar-knowledge/'
 },
 {
- id:'afaaq',cat:'platforms',image:'afaaq.webp',
+ id:'afaaq',cat:'platforms',image:'afaaq.webp?v=20261230-r2',
  name:t('آفاق التقنية','Afaaq Tech Radar'),
  desc:t('بوابة يومية مفتوحة لمتابعة مستجدات التقنية والذكاء الاصطناعي.','An open daily gateway to technology and AI developments.'),
  imageNote:t('لقطة من الواجهة الأصلية للمنصة','Original platform screenshot'),

@@ -3,7 +3,7 @@ const StoryTour=(()=>{
  const el=id=>document.getElementById(id),root=el('tour'),visual=el('tour-visual'),layerBox=el('tour-layers'),example=el('tour-example'),bridge=el('tour-bridge'),copy=el('tour-copy');
  const title=el('tour-title'),description=el('tour-description'),chapterLabel=el('tour-chapter'),step=el('tour-step'),actions=el('tour-actions'),next=el('tour-next'),previous=el('tour-prev');
  const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),mix=(a,b,t)=>a+(b-a)*t,ease=(a,b,v)=>{const f=clamp((v-a)/(b-a));return f*f*(3-2*f)};
- const captures={lock:['lock.jpg',722,791],madar:['madar.webp',1332,926],teacher:['madar-teacher.jpg',1348,926],opportunity:['madar-opportunity.jpg',1348,926],afaaq:['afaaq.webp',1332,926],news:['afaaq-news.jpg',1348,926],tools:['afaaq-tools.jpg',1348,926]};
+ const captures={lock:['lock.jpg',722,791],madar:['madar.webp?v=20261230-r2',1332,926],teacher:['madar-teacher.jpg',1348,926],opportunity:['madar-opportunity.jpg',1348,926],afaaq:['afaaq.webp?v=20261230-r2',1332,926],news:['afaaq-news.jpg',1348,926],tools:['afaaq-tools.jpg',1348,926]};
  const layers={};
  for(const [id,[src,w,h]] of Object.entries(captures)){
    const div=document.createElement('div');div.className='tour-capture';div.style.display='none';
