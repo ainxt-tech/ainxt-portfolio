@@ -38,8 +38,10 @@ function create(canvas,opt={}){
  const images=new Map();let width=0,height=0,lastS=0,lastName='',lastQ=null,readyCount=0,lastLoaded=null,lastRendered=null;
  const all=[...new Set(frames.map(f=>f.name))];
  const poster=canvas.parentElement;
- const load=name=>{if(images.has(name))return images.get(name);let im=new Image();im.decoding='async';im.onload=()=>{readyCount++;lastLoaded=im;opt.onAsset?.()};im.onerror=()=>{console.warn('Film shot could not load:',name);opt.onAsset?.()};im.src=asset(name);images.set(name,im);return im};
+ const load=name=>{if(images.has(name))return images.get(name);let im=new Image();im.decoding='async';im.onload=()=>{readyCount++;lastLoaded=im;opt.onAsset?.()};im.onerror=()=>{im.failed=true;console.warn('Film shot could not load:',name);opt.onAsset?.()};im.src=asset(name);images.set(name,im);return im};
  const ready=im=>im&&im.complete&&im.naturalWidth>0;
+ const directPhoto={entrance:'gate-open',courtyard:'courtyard',innovation:'workshop',knowledge:'knowledge',majlis:'majlis',tower:'terrace'}[location.hash.slice(1)];
+ if(directPhoto)load(directPhoto);
  load('facade');if(innerWidth/innerHeight<.75)load('facade-mobile');load('gate-closed');load('gate-open');load('courtyard');load('wall');
  // Stagger preloading after the gateway; rapidly scrolling still initiates the current shot immediately.
  all.filter(n=>!images.has(n)).forEach((name,i)=>setTimeout(()=>load(name),300+i*145));
@@ -137,8 +139,11 @@ function create(canvas,opt={}){
   const q=shot(f,u,yaw,pitch),im=q.im;
   if(!ready(im)){
    // Never flash a blank canvas on a slower connection.
-   if(lastRendered&&ready(lastRendered.im))drawShot(lastRendered);else if(ready(lastLoaded))draw(lastLoaded,1,.5,.5);else{ctx.fillStyle='#38291d';ctx.fillRect(0,0,width,height)}
-   return
+   if(lastRendered&&ready(lastRendered.im))drawShot(lastRendered);
+   else{const front=images.get(width/height<.75?'facade-mobile':'facade');if(ready(front))draw(front,1,.5,.5);else{ctx.fillStyle='#38291d';ctx.fillRect(0,0,width,height)}}
+   // Keep links accessible even if a photograph has genuinely failed,
+   // but avoid presenting a room title over an unrelated loading image.
+   return !!im.failed
   }
   const transition=next&&ready(load(next.name))?clamp((u-.70)/.30):0;
   ctx.fillStyle='#2b2018';ctx.fillRect(0,0,width,height);
@@ -148,6 +153,7 @@ function create(canvas,opt={}){
   lastName=transition>.05?'':f.name;lastQ=q;lastRendered=q;
   if(poster)poster.dataset.shot=f.name;
   if(warm>.4){ctx.fillStyle='rgba(223,153,72,.075)';ctx.fillRect(0,0,width,height)}
+  return true;
  }
  function projectPhoto(name,x,y){
   if(lastName!==name||!lastQ||!ready(lastQ.im))return null;

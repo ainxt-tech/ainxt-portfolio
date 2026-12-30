@@ -136,7 +136,7 @@ function updateTour(){
  $('#location-name').textContent=where;$('#step-name').textContent=where;$('#station-index').textContent=(stations.indexOf(prev)+1)+' / '+stations.length;$('#route-progress').style.transform='scaleX('+(s/maxS).toFixed(4)+')';$('#wayfinding').style.setProperty('--travel-progress',(s/maxS*100).toFixed(2)+'%');
  $('#back').disabled=s<3;$('#next-label').textContent=s>=maxS-3?L(t('البداية','Start')):L(t('التالي','Next'));$('#next').setAttribute('aria-label',s>=maxS-3?tr('revisit'):L(t('إلى '+L(next.short),'To '+L(next.short))));
  $('#recenter').hidden=true;
- renderPanel(st);panel.style.setProperty('--scene-opacity',st&&st.id!=='gate'?String(Math.min(1,Math.max(0,(s-st.hold[0])/.75),st.id==='tower'?1:Math.max(0,(st.hold[1]-s)/1.25))):'1');$$('.product-nav-item').forEach(b=>b.classList.toggle('current-room',!!(st?.projects?.includes(b.dataset.project)||(st?.id==='majlis'&&b.dataset.open==='instagram'))));world.render(s,lookYaw,lookPitch,warm?.8:.14);renderHotspots(st);if(Math.abs(target-s)>.10)schedule();
+ renderPanel(st);panel.style.setProperty('--scene-opacity',st&&st.id!=='gate'?String(Math.min(1,Math.max(0,(s-st.hold[0])/.75),st.id==='tower'?1:Math.max(0,(st.hold[1]-s)/1.25))):'1');$$('.product-nav-item').forEach(b=>b.classList.toggle('current-room',!!(st?.projects?.includes(b.dataset.project)||(st?.id==='majlis'&&b.dataset.open==='instagram'))));const frameReady=world.render(s,lookYaw,lookPitch,warm?.8:.14);panel.style.visibility=st?.id==='gate'||frameReady?'':'hidden';renderHotspots(st);if(Math.abs(target-s)>.10)schedule();
 }
 function schedule(){if(raf)return;raf=requestAnimationFrame(()=>{raf=0;updateTour()})}
 function isOpen(){return dialog.hasAttribute('open')}
