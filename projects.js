@@ -37,12 +37,12 @@ const projects=[
 {
  id:'lock',cat:'software',image:'lock.jpg',
  name:t('بيت القفل','Lock House'),
- desc:t('برنامج خزائن رقمية لتنظيم الملفات وفصل صلاحيات الوصول.','A digital vault application for organizing files and separating access roles.'),
+ desc:t('برنامج لإنشاء خزائن رقمية لملفاتك الخاصة، لكل خزنة كلمة مرور مستقلة.','Create digital vaults for private files, each with its own password.'),
  imageNote:t('لقطة من واجهة البرنامج','Application interface capture'),
- problem:t('الحاجة إلى تنظيم الملفات داخل خزائن مستقلة، مع إدارة صلاحيات المدير والموظف.','Organizing files into separate vaults with distinct administrator and employee roles.'),
+ problem:t('الحاجة إلى تنظيم الملفات الشخصية وملفات العمل، وتقييد الوصول إلى كل خزنة بكلمة مرور خاصة.','Organizing personal and work files in separate password-protected vaults.'),
  solution:t('برنامج مكتبي يتيح إدارة الخزائن بكلمات مرور مستقلة، وإنشاءها وحذفها بصلاحية المدير.','A desktop application with individual vault passwords and administrator-controlled creation and deletion.'),
  role:t('مشروع مشترك بين مسعود العبدلي ويونس العامري: تصميم وتطوير البرنامج وتحسين تجربة الاستخدام.','A joint project by Masoud Al Abdali and Younis Al Amri: design, development and user experience improvements.'),
- value:t('تقديم طريقة منظمة لإدارة ملفات المؤسسة وحسابات الوصول. لا يُعد ذلك شهادة تدقيق أمني مستقلة.','A structured way to manage institutional files and access roles. This is not an independent security audit.'),
+ value:t('تقديم طريقة منظمة لحفظ الملفات الخاصة وإدارة الوصول إليها. لا يُعد ذلك شهادة تدقيق أمني مستقلة.','A structured way to store private files and manage access. This is not an independent security audit.'),
  tags:['Python','Desktop application','Access management']
 }
 ];

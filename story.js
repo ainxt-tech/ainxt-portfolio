@@ -1,5 +1,5 @@
 'use strict';
-/* A single reversible scroll timeline: the safe opens, the teacher's file
+/* A single reversible scroll timeline: the safe opens, a protected file
    releases a page, an illustrated book opens and closes, knowledge forms a network, then the technological story becomes a phone. */
 const StoryTour=(()=>{
  const $=id=>document.getElementById(id),root=$('tour'),visual=$('tour-visual'),layer=$('tour-layers'),title=$('tour-title'),description=$('tour-description'),chapterLabel=$('tour-chapter'),actions=$('tour-actions'),next=$('tour-next'),previous=$('tour-prev');
@@ -7,13 +7,13 @@ const StoryTour=(()=>{
  const tr=(a,b)=>[a,b],labels={lock:tr('بيت القفل','Lock House'),madar:tr('مدار المعرفة','Madar Knowledge'),afaaq:tr('آفاق التقنية','Afaaq Tech'),social:tr('ai.nxt','ai.nxt')};
  const instagram='https://www.instagram.com/ai.nxt/',whatsapp='https://wa.me/96894050877',madar='https://ainxt-tech.github.io/madar-knowledge/',afaaq='https://ainxt-tech.github.io/radar/';
  const scenes=[
-  {at:.266,hold:.288,id:'lock',demo:0,h:tr('لكل ملف مكان آمن.','A place for every file.'),d:tr('نظّم مستندات المؤسسة في خزائن رقمية مستقلة، لكل خزنة كلمة مرور خاصة بها.','Organize institutional documents in separate digital vaults, each with its own password.'),n:tr('افتح الخزنة','Open the vault')},
-  {at:.310,hold:.347,id:'lock',demo:2,h:tr('تنظيمٌ وصلاحيات.','Keep access organized.'),d:tr('خصّص خزائن للإدارة والموظفين والمراسلات. المدير يدير الإنشاء والحذف، والموظف يفتح خزنته فقط.','Create vaults for administration, employees and correspondence. Administrators manage creation and deletion; employees access their own vault.'),n:tr('افتح ملفات المعلّم','Open teacher files')},
-  {at:.375,hold:.415,id:'lock',demo:3,h:tr('من الملف إلى الدرس.','From a file to a lesson.'),d:tr('خزنة المعلم تجمع خطط الدروس وأوراق العمل والتقويم. لكن أين يجد موارد وأفكارًا جديدة؟','A teacher’s vault organizes lesson plans, worksheets and assessments. But where can teachers find new ideas and resources?'),n:tr('افتح مدار المعرفة','Open Madar Knowledge')},
-  {at:.462,hold:.510,id:'madar',demo:4,h:tr('موقع مدار المعرفة','Madar Knowledge website'),d:tr('مرصد عالمي للعلوم والتعليم والأبحاث والابتكار. امسح الرمز لزيارة الموقع، أو افتح الكتاب لتكتشف ما يقدّمه.','A global observatory of science, education, research and innovation. Scan the QR code or open the book to discover it.'),n:tr('افتح كتاب المعرفة','Open the knowledge book')},
+  {at:.266,hold:.288,id:'lock',demo:0,h:tr('برنامج لصنع خزنة للملفات.','Create digital file vaults.'),d:tr('أنشئ خزنة لملفاتك الخاصة، واحمِها بكلمة مرور مستقلة.','Create a vault for your private files and protect it with its own password.'),n:tr('افتح الخزنة','Open the vault')},
+  {at:.310,hold:.347,id:'lock',demo:2,h:tr('احمِ ملفاتك الخاصة بأرقام سرية.','Protect your private files.'),d:tr('أنشئ خزائن لصورك ومستنداتك وملفات العمل، واجعل لكل خزنة كلمة مرور خاصة لا يفتحها إلا من يملكها.','Create vaults for photos, documents and work files, each requiring its own password.'),n:tr('استكشف الملفات الخاصة','Explore private files')},
+  {at:.375,hold:.415,id:'lock',demo:3,h:tr('ملفاتك تحت سيطرتك.','Your files, your control.'),d:tr('احتفظ بملفاتك في خزائن منفصلة، وافتح كل خزنة بكلمة مرورها. ومن تنظيم الملفات ننتقل إلى اكتشاف المعرفة.','Keep files in separate vaults, each with its own password. From organizing files, we move to discovering knowledge.'),n:tr('افتح مدار المعرفة','Open Madar Knowledge')},
+  {at:.462,hold:.510,id:'madar',demo:4,h:tr('نافذتك على العلوم والتعلّم.','Your window into science and learning.'),d:tr('مرصد عالمي للعلوم والتعليم والأبحاث والابتكار. امسح الرمز لزيارة الموقع، أو افتح الكتاب لتكتشف ما يقدّمه.','A global observatory of science, education, research and innovation. Scan the QR code or open the book to discover it.'),n:tr('افتح كتاب المعرفة','Open the knowledge book')},
   {at:.533,hold:.581,id:'madar',demo:6,h:tr('من الفضول إلى الاكتشاف.','From curiosity to discovery.'),d:tr('يجد المعلم تجارب وأفكارًا للدرس، ويكتشف الطالب الأبحاث والمسابقات والفرص التعليمية من مصادرها الأصلية.','Teachers find experiments and lesson ideas, while learners discover research, competitions and opportunities from original sources.'),n:tr('أغلق الكتاب واستكشف الشبكة','Close the book and explore the network')},
   {at:.607,hold:.669,id:'madar',demo:7,h:tr('المعرفة شبكة مترابطة.','Knowledge is a connected network.'),d:tr('تتصل العلوم والتعليم والابتكار بالتقنية؛ ومن هذه الشبكة ننتقل إلى مرصد آفاق التقنية.','Science, education and innovation connect through technology; follow the network into Afaaq Tech.'),n:tr('اكتشف آفاق التقنية','Discover Afaaq Tech')},
-  {at:.685,hold:.713,id:'afaaq',demo:8,h:tr('موقع آفاق التقنية','Afaaq Tech website'),d:tr('بوابتك اليومية إلى أخبار التقنية والذكاء الاصطناعي والروبوتات والابتكار، من مصادر عالمية في مكان واحد.','Your daily gateway to global technology, artificial intelligence, robotics and innovation news.'),n:tr('اكتشف التقنيات الذكية','Explore smart technologies')},
+  {at:.685,hold:.713,id:'afaaq',demo:8,h:tr('بوابتك اليومية إلى عالم التقنية.','Your daily gateway to technology.'),d:tr('تابع أخبار التقنية والذكاء الاصطناعي والروبوتات والابتكار من مصادر عالمية. امسح رمز QR لزيارة الموقع.','Follow global technology, AI, robotics and innovation news. Scan the QR code to visit the website.'),n:tr('اكتشف التقنيات الذكية','Explore smart technologies')},
   {at:.737,hold:.770,id:'afaaq',demo:9,h:tr('التقنية من الفكرة إلى الواقع.','Technology from idea to reality.'),d:tr('تعرّف إلى تطبيقات الذكاء الاصطناعي وإنترنت الأشياء، واستكشف الأدوات والابتكارات التي تغيّر حياتنا.','Explore AI, the Internet of Things, new tools and innovations changing our daily lives.'),n:tr('من الأرض إلى الفضاء','From Earth to space')},
   {at:.794,hold:.825,id:'afaaq',demo:10,h:tr('عالم يتصل كل يوم.','A world growing more connected.'),d:tr('تابع مستجدات التقنية والاتصالات والأمن السيبراني والأبحاث، وصفّ الأخبار حسب المجال والمصدر وافتح المصدر الأصلي.','Follow technology, communications, cybersecurity and research, filter news by topic and source, and open original sources.'),n:tr('شارك المعرفة','Share knowledge')},
   {at:.889,hold:.969,id:'social',demo:12,h:tr('المعرفة تصل إليك.','Knowledge reaches you.'),d:tr('ai.nxt حساب تعليمي وثقافي على إنستغرام. أشارك مفاهيم الذكاء الاصطناعي، الثقافة العلمية، التقنية وأفكارًا قابلة للتطبيق.','ai.nxt is an educational and cultural Instagram account sharing AI concepts, science, technology and practical ideas.'),n:tr('لنتعاون','Let’s collaborate')},
@@ -21,7 +21,7 @@ const StoryTour=(()=>{
  ];
  layer.innerHTML=`<div id="photo-stage" class="photo-stage" aria-hidden="true">
   <div class="photo-scene" id="photo-open"><img src="assets/motion/open-v2.webp" alt=""><span class="photo-label open-label" data-photo-label></span><div id="vault-labels"></div></div>
-  <div class="photo-scene" id="photo-closed"><img src="assets/motion/closed.webp" alt=""></div><div class="photo-scene" id="photo-left"><img src="assets/motion/closed.webp" alt=""></div><div class="door-photo" id="photo-door"></div>
+  <div class="photo-scene" id="photo-closed"><img src="assets/motion/closed.webp" alt=""><div class="safe-name"><span data-t="safeProgram"></span><strong data-t="safeName"></strong><small data-t="safeTag"></small></div></div><div class="photo-scene" id="photo-left"><img src="assets/motion/closed.webp" alt=""></div><div class="door-photo" id="photo-door"><div class="safe-name"><span data-t="safeProgram"></span><strong data-t="safeName"></strong><small data-t="safeTag"></small></div></div>
   <div class="photo-scene" id="photo-macro"><img src="assets/motion/macro-v2.webp" alt=""><span class="photo-label macro-label" data-photo-label></span></div>
   <div id="folder-cavity"></div><div id="folder-flap"><span data-photo-label></span></div>
   <div id="folder-documents"><div class="folder-document back" id="doc-back"><small data-t="docB"></small><b data-t="docB2"></b><i></i><i></i></div><div class="folder-document middle" id="doc-mid"><small data-t="docM"></small><b data-t="docM2"></b><i></i><i></i></div><div class="folder-document front" id="doc-front"><small data-t="docF"></small><b data-t="docF2"></b><div class="document-lines"><i></i><i></i><i></i></div><span data-t="docF3"></span></div></div>
@@ -34,7 +34,7 @@ const StoryTour=(()=>{
   </div>
   <div id="cover-swing"><div class="swing-face swing-front"><div class="cover-typography"><strong data-t="madarName"></strong><span data-t="madarTag"></span><img class="madar-qr" src="assets/motion/madar-qr.png" alt=""><small data-t="scanQR"></small></div></div><div class="swing-face swing-back"><div class="page-title" data-t="bookHeadingLeft"></div><div class="illustrated-page"><h3 data-t="scienceHead"></h3><p data-t="scienceBody"></p><span data-t="scienceTopics"></span></div></div></div>
   <div id="information-network" class="information-network"><div id="network-lines"></div><div id="network-nodes"></div><div class="network-hub"><i></i><strong data-t="networkHub"></strong></div></div>
-  <div class="photo-scene tech-photo" id="afaaq-robot"><img src="assets/motion/afaaq-robot.webp" alt=""><div class="tech-photo-copy robot-caption"><h3 data-t="afaaqName"></h3><p data-t="afaaqIntro"></p><span data-t="robotTopics"></span></div><div id="robot-pulse" class="object-pulse"></div></div>
+  <div class="photo-scene tech-photo" id="afaaq-robot"><img src="assets/motion/afaaq-robot.webp" alt=""><div class="tech-photo-copy robot-caption"><h3 data-t="afaaqName"></h3><p data-t="afaaqIntro"></p><span data-t="robotTopics"></span></div><div class="afaaq-qr-plate"><img src="assets/motion/afaaq-qr.png" alt=""><small data-t="scanQR"></small></div><div id="robot-pulse" class="object-pulse"></div></div>
   <div class="photo-scene tech-photo" id="afaaq-car"><img src="assets/motion/afaaq-car.webp" alt=""><div class="tech-photo-copy car-caption"><small data-t="afaaqName"></small><h3 data-t="carTitle"></h3><p data-t="carBody"></p><span data-t="carTopics"></span></div><div id="car-pulse" class="object-pulse"></div></div>
   <div class="photo-scene tech-photo" id="afaaq-satellite"><img src="assets/motion/afaaq-satellite.webp" alt=""><div class="tech-photo-copy satellite-caption"><small data-t="afaaqName"></small><h3 data-t="satTitle"></h3><p data-t="satBody"></p><span data-t="satTopics"></span></div></div>
   <div id="signal-particles"></div>
@@ -58,7 +58,8 @@ const StoryTour=(()=>{
  const phoneCards=Array.from(phoneGrid.children);
  // Actual source examples are drawn from the local snapshot already used in the interactive preview.
  const strings={
-  docB:tr('ملفات المعلم','Teacher files'),docB2:tr('التقويم','Assessment'),docM:tr('ملفات المعلم','Teacher files'),docM2:tr('أوراق العمل','Worksheets'),docF:tr('خطة درس','Lesson plan'),docF2:tr('مصادر التعلّم','Learning resources'),docF3:tr('أبحاث · تجارب · فرص','Research · Labs · Opportunities'),
+  safeProgram:tr('برنامج','Application'),safeName:tr('بيت القفل','Lock House'),safeTag:tr('لصنع خزنة للملفات','Create secure file vaults'),
+  docB:tr('ملفات خاصة','Private files'),docB2:tr('صور شخصية','Personal photos'),docM:tr('ملفات خاصة','Private files'),docM2:tr('مستندات خاصة','Private documents'),docF:tr('بيت القفل','Lock House'),docF2:tr('احمِ ملفاتك الخاصة','Protect your private files'),docF3:tr('بأرقام سرية · خزائن مستقلة','Passwords · Separate vaults'),
   madarName:tr('موقع مدار المعرفة','Madar Knowledge'),madarTag:tr('علوم · تعليم · أبحاث · ابتكار','Science · Education · Research · Innovation'),scanQR:tr('امسح الرمز لزيارة الموقع','Scan to visit the website'),
   bookHeadingLeft:tr('مرصد العلوم والأبحاث','Science and research'),bookHeadingRight:tr('التعلّم والابتكار','Learning and innovation'),
   scienceHead:tr('اكتشف العالم من حولك','Discover the world around you'),scienceBody:tr('معارف علمية وأبحاث وتجارب تساعدك على طرح الأسئلة والاستكشاف.','Science, research and experiments help you ask questions and explore.'),scienceTopics:tr('علوم · أبحاث · مختبرات','Science · Research · Labs'),
@@ -79,21 +80,21 @@ const StoryTour=(()=>{
  const exit=document.createElement('button');exit.id='photo-close';exit.type='button';exit.hidden=true;exit.setAttribute('data-photo-exit','');visual.append(exit);
  // Physical label positions are aligned to the new photographed storage objects.
  const vaultLabels=[
- {x:31.4,y:16.4,w:4.5,h:8.7,label:tr('إدارة','Admin')},
- {x:39.6,y:16.4,w:4.5,h:8.7,label:tr('موظفون','Staff')},
- {x:47.7,y:16.4,w:4.3,h:8.7,label:tr('مراسلات','Mail')},
+ {x:31.4,y:16.4,w:4.5,h:8.7,label:tr('خاص','Private')},
+ {x:39.6,y:16.4,w:4.5,h:8.7,label:tr('العمل','Work')},
+ {x:47.7,y:16.4,w:4.3,h:8.7,label:tr('صور','Photos')},
  {x:64.0,y:29.5,w:5.6,h:2.4,label:tr('مستندات','Records')},
  {x:31.7,y:39.9,w:4.1,h:9.0,label:tr('تقارير','Reports')},
  {x:72.5,y:39.9,w:4.1,h:9.0,label:tr('سجلات','Records')},
- {x:36.3,y:66.9,w:7.1,h:2.1,label:tr('خطط','Plans')},
- {x:36.3,y:72.7,w:7.1,h:2.1,label:tr('تقويم','Assessment')},
+ {x:36.3,y:66.9,w:7.1,h:2.1,label:tr('صور','Photos')},
+ {x:36.3,y:72.7,w:7.1,h:2.1,label:tr('خاص','Private')},
  {x:36.3,y:78.7,w:7.1,h:2.1,label:tr('وثائق','Documents')},
  {x:55.0,y:70.8,w:5.7,h:2.1,label:tr('أرشيف','Archive')},
- {x:68.9,y:70.8,w:5.8,h:2.1,label:tr('ميزانية','Budget')}
+ {x:68.9,y:70.8,w:5.8,h:2.1,label:tr('شخصي','Personal')}
  ];
  for(const item of vaultLabels){const tag=document.createElement('span');tag.className='vault-label';rect(tag,item.x,item.y,item.w,item.h);$('vault-labels').append(tag);item.el=tag}
  function copyLanguage(){
-  photo.querySelectorAll('[data-photo-label]').forEach(el=>el.textContent=T(tr('ملفات المعلّم','Teacher files')));
+  photo.querySelectorAll('[data-photo-label]').forEach(el=>el.textContent=T(tr('ملفات خاصة','Private files')));
   photo.querySelectorAll('[data-t]').forEach(el=>{el.textContent=T(strings[el.dataset.t])});
   vaultLabels.forEach(x=>x.el.textContent=T(x.label));networkNodes.forEach(x=>x.el.textContent=T(x.label));phoneCards.forEach((c,i)=>c.textContent=T(topicPairs[i]));
   exit.textContent=T(tr('العودة إلى الرحلة','Return to the journey'));
@@ -121,7 +122,7 @@ const StoryTour=(()=>{
   open.style.transformOrigin='54.5% 43.6%';tx(open,-4.5*move,-4.3*move,z);opacity(open,1-e(p,.407,.426));opacity(open.querySelector('.open-label'),e(p,.34,.359));opacity($('vault-labels'),e(p,.335,.35)*(1-e(p,.36,.385)));
   const mi=e(p,.378,.407);opacity(macro,mi*(1-e(p,.469,.496)));tx(macro,0,0,mix(1.06,1,mi));
   // The photographed flap is lifted away from its real hinge. Documents emerge
-  // from the visible pocket; the selected learning sheet grows to the new page.
+  // from the visible pocket; the selected protected sheet grows to the new page.
   const f=e(p,.420,.443),paper=e(p,.433,.458),sheet=e(p,.456,.481),leave=e(p,.475,.494);
   opacity(cavity,e(p,.419,.425)*(1-e(p,.470,.49)));opacity(flap,e(p,.419,.425)*(1-e(p,.467,.488)));
   flap.style.transform='perspective(900px) rotateX('+(112*f)+'deg)';
@@ -132,7 +133,7 @@ const StoryTour=(()=>{
   opacity(docBack,1-sheet);opacity(docMid,1-sheet);
   }
   if(changedPhase(1,p,.469,.660)){
-  // The teacher's extracted document reveals the closed, photographed book.
+  // The extracted protected document reveals the closed, photographed book.
   // The front cloth cover rotates around its actual hinge; its reverse is the
   // illustrated page, and the two full photographic pages settle in place.
   const rev=e(p,.470,.501),opening=e(p,.532,.567),closing=e(p,.605,.634),
