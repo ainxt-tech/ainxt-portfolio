@@ -10,6 +10,8 @@
  hero.src='assets/hero.webp';lab.src='assets/room-ainxt.webp';orb.src='assets/orb.webp';
  let W=0,H=0,D=1,shown=0,target=0,raf=0,playing=false,autoStart=0,autoFrom=0,animated=false,isReady=false;
  let mobile=false,labImage,labSpec,chapterMove=0,moveState=null,drawnTour=false;
+ let scrollStart=0,scrollSpan=1,lastTickAt=0,navChapter=null,oldRange=-1;
+ const navButtons=Array.from(document.querySelectorAll('.nav [data-jump]'));
  // Registration landmarks are the measured source pixels of the real photographed glass sphere.
  const heroDot={x:.629,y:.644};
  const desktopSpec={x:1278/1672,y:662/941,r:141/1672};
@@ -130,33 +132,37 @@
  }
  function frame(p){
    if(!animated||!labImage||!W)return;
-   c.setTransform(D,0,0,D,0,0);c.imageSmoothingEnabled=true;c.imageSmoothingQuality='high';const tourNow=p>=.266;
-   if(!tourNow||!drawnTour){c.fillStyle='#f3efe5';c.fillRect(0,0,W,H)}
-   drawnTour=tourNow;
-   const d=details(),ip=clamp(p/INTRO_END);
-   if(p<.143){
-    if(ip<MATCH)inkFrame(ip,d);else pullback(ip,d);
-   }else if(p<.266){
-    LabWorld.enter(c,p,W,H,d.base,StoryTour.entryRect());
+   const tourNow=p>=.266,ip=clamp(p/INTRO_END);
+   // Once the photo-based tour is visible, stop touching the full-screen canvas.
+   if(!tourNow||!drawnTour){
+    c.setTransform(D,0,0,D,0,0);c.imageSmoothingEnabled=true;c.imageSmoothingQuality='high';
+    c.fillStyle='#f3efe5';c.fillRect(0,0,W,H);
+    if(!tourNow){const d=details();
+     if(p<.143){if(ip<MATCH)inkFrame(ip,d);else pullback(ip,d)}
+     else LabWorld.enter(c,p,W,H,d.base,StoryTour.entryRect());
+    }
    }
+   drawnTour=tourNow;
    opacity(opening,p<INTRO_END?1-ease(.015,.115,ip):0);
    opacity(ending,ease(.88,.99,ip)*(1-ease(.160,.181,p)));
-   updatePanel(null,0,0);
    StoryTour.render(p,lang);
-   document.querySelectorAll('.nav [data-jump]').forEach(el=>el.classList.toggle('active',StoryTour.chapter(p)===el.dataset.jump));
+   const activeChapter=StoryTour.chapter(p);
+   if(navChapter!==activeChapter){navChapter=activeChapter;navButtons.forEach(el=>el.classList.toggle('active',activeChapter===el.dataset.jump))}
    stage.classList.toggle('inside',ip>.39&&ip<.72&&p<INTRO_END);
-   range.value=String(Math.round(p*1000));
-   range.style.setProperty('--progress',(p*100)+'%');
-   range.setAttribute('aria-valuetext',Math.round(p*100)+'٪');
+   const rangeValue=Math.round(p*1000);
+   if(oldRange!==rangeValue){oldRange=rangeValue;range.value=String(rangeValue);range.setAttribute('aria-valuetext',Math.round(p*100)+'٪')}
    const label=p>=.995?L('اكتملت الرحلة · أعد التجربة متى شئت','Journey complete · replay whenever you like'):L('مرّر لاكتشاف الرحلة · أو اختر مشروعًا','Scroll to explore · or select a project');
    if(instruction.textContent!==label)instruction.textContent=label;
  }
- function readProgress(){return clamp(-film.getBoundingClientRect().top/Math.max(1,film.offsetHeight-stage.offsetHeight))}
- function go(p){window.scrollTo({top:film.offsetTop+clamp(p)*(film.offsetHeight-stage.offsetHeight),behavior:'auto'})}
+ // Cache document geometry at resize; scroll sampling must not force a layout each frame.
+ function metrics(){scrollStart=film.getBoundingClientRect().top+window.scrollY;scrollSpan=Math.max(1,film.offsetHeight-stage.offsetHeight)}
+ function readProgress(){return clamp((window.scrollY-scrollStart)/scrollSpan)}
+ function go(p){window.scrollTo({top:scrollStart+clamp(p)*scrollSpan,behavior:'auto'})}
  function schedule(){if(!raf)raf=requestAnimationFrame(tick)}
  function tick(now){
    raf=0;
    if(!animated)return;
+   const dt=lastTickAt?clamp(now-lastTickAt,8,120):16.67;lastTickAt=now;
    if(moveState){
      const m=moveState,f=ease(0,m.duration,now-m.t0);
      shown=target=lerp(m.start,m.end,f);
@@ -171,15 +177,21 @@
      if(q>=1)stop();
    }else{
      target=readProgress();
-     shown=Math.abs(target-shown)<.00065?target:lerp(shown,target,target>=.266&&shown>=.266?.24:.13);
+     // Time-based easing remains responsive even when a phone misses frames.
+     const tau=target>=.266&&shown>=.266?52:105;
+     shown=Math.abs(target-shown)<.00065?target:lerp(shown,target,1-Math.exp(-dt/tau));
    }
    frame(shown);
    if(playing||Math.abs(target-shown)>.0006)schedule();
  }
  function resize(){
+   const oldY=scrollStart+target*scrollSpan,actualY=window.scrollY;
+   metrics();
    const rect=stage.getBoundingClientRect(),nw=Math.max(1,rect.width),nh=Math.max(1,rect.height),nd=Math.min(devicePixelRatio||1,1.5);
    if(W===nw&&H===nh&&D===nd&&canvas.width===Math.round(nw*nd)&&canvas.height===Math.round(nh*nd))return;
-   const previousProgress=W&&H&&animated?target:null;
+   // A scroll may arrive while the address bar, viewport or orientation is
+   // changing. Respect the new scroll rather than sending the visitor back.
+   const previousProgress=W&&H&&animated?(Math.abs(actualY-oldY)>8?readProgress():target):null;
    W=nw;H=nh;mobile=W<760&&H>W;
    labImage=lab;labSpec=desktopSpec;
    panelW=panel.offsetWidth;panelH=panel.offsetHeight;
@@ -192,7 +204,7 @@
    isReady=hero.complete&&hero.naturalWidth&&lab.complete&&lab.naturalWidth&&LabWorld.isReady();
    animated=!!(c&&isReady&&!mq.matches);
    root.classList.toggle('motion',animated);root.classList.toggle('reduce',mq.matches);
-   if(animated){resize();schedule()}
+   if(animated){metrics();resize();schedule()}
    else{stop();opacity(opening,1);opacity(ending,0);StoryTour.render(0,lang)}
  }
  function stop(){chapterMove++;moveState=null;playing=false;play.classList.remove('playing');playText.textContent=L('تشغيل','Play');play.setAttribute('aria-label',L('تشغيل الرحلة','Play journey'))}
@@ -278,6 +290,7 @@
  window.addEventListener('keydown',e=>{if(['ArrowDown','ArrowUp','PageDown','PageUp','Home','End',' '].includes(e.key)&&(playing||moveState)&&e.target!==play)stop()});
  mq.addEventListener?mq.addEventListener('change',setup):mq.addListener(setup);
  hero.addEventListener('load',setup);lab.addEventListener('load',setup);orb.addEventListener('load',()=>{if(animated)resize()});
- Promise.all([hero.decode().catch(()=>{}),lab.decode().catch(()=>{}),orb.decode().catch(()=>{}),LabWorld.ready,StoryTour.ready]).then(()=>{setup();const hash=location.hash.slice(1);if(stops[hash]!==undefined&&hash!=='home')jump(hash,false)});
+ const decoded=im=>typeof im.decode==='function'?im.decode().catch(()=>{}):new Promise(resolve=>{if(im.complete)resolve();else{im.addEventListener('load',resolve,{once:true});im.addEventListener('error',resolve,{once:true})}});
+ Promise.all([decoded(hero),decoded(lab),decoded(orb),LabWorld.ready,StoryTour.ready]).then(()=>{setup();const hash=location.hash.slice(1);if(stops[hash]!==undefined&&hash!=='home')jump(hash,false)});
  translate();setup();
 })();

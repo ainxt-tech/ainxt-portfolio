@@ -69,8 +69,10 @@ const StoryTour=(()=>{
   satTitle:tr('عالم متصل','A connected world'),satBody:tr('مصادر عالمية، أخبار وأبحاث في مكان واحد.','Global sources, news and research in one place.'),satTopics:tr('تقنية · اتصالات · أبحاث','Technology · Communications · Research'),
   share:tr('شارك المعرفة','Share knowledge'),shareSub:tr('من الخبر إلى فكرة مفيدة','From news to useful ideas'),phoneTag:tr('المعرفة للجميع','Knowledge for everyone'),phoneLink:tr('تابع على إنستغرام','Follow on Instagram'),phoneNote:tr('مجالات المحتوى التعليمي','Educational content themes')
  };
- const ready=Promise.all(Array.from(photo.querySelectorAll('img'),im=>im.decode().catch(()=>{})));
- let lang='ar',last=-1,lastLang='',demoId=null,demoStart=0,lastProgress=0,photoSide=0;
+ const ready=Promise.all(Array.from(photo.querySelectorAll('img'),im=>typeof im.decode==='function'?im.decode().catch(()=>{}):new Promise(resolve=>{if(im.complete)resolve();else{im.addEventListener('load',resolve,{once:true});im.addEventListener('error',resolve,{once:true})}})));
+ let lang='ar',last=-1,lastLang='',demoId=null,demoStart=0,lastProgress=0,photoSide=0,tourOn=false;
+ const stage=root.closest('.stage'),phaseMemo=[];
+ function changedPhase(i,p,lo,hi){const q=clamp(p,lo,hi);if(phaseMemo[i]===q)return false;phaseMemo[i]=q;return true}
  const T=v=>v[lang==='ar'?0:1],opacity=(x,a)=>{x.style.opacity=clamp(a).toFixed(3)},tx=(x,a,b,z)=>{x.style.transform='translate('+a.toFixed(3)+'%,'+b.toFixed(3)+'%) scale('+z.toFixed(4)+')'},inset=(x,t,r,b,l)=>{x.style.clipPath='inset('+[t,r,b,l].map(v=>v.toFixed(3)+'%').join(' ')+')'},rect=(x,l,t,w,h)=>{x.style.left=l+'%';x.style.top=t+'%';x.style.width=w+'%';x.style.height=h+'%'};
  const projectLink=(href,t,primary=false)=>'<a class="'+(primary?'solid-button':'outline-button')+'" href="'+href+'" target="_blank" rel="noopener noreferrer">'+T(t)+'</a>';
  const demoButton=()=>'<button type="button" class="solid-button" data-photo-demo>'+T(tr('جرّب بنفسك','Try it yourself'))+'</button>';
@@ -109,9 +111,10 @@ const StoryTour=(()=>{
   if(s.id==='social')actions.innerHTML=projectLink(instagram,tr('تابع ai.nxt','Follow ai.nxt'),true)+projectLink(whatsapp,tr('واتساب','WhatsApp'));
   previous.dataset.tourgo=String(i?scenes[i-1].hold:.143);previous.dataset.tourbridge='yes';previous.dataset.tourd='1800';previous.textContent=T(tr('السابق','Previous'));
   next.hidden=!s.n;if(s.n){next.dataset.tourgo=String(scenes[i+1].hold);next.dataset.tourbridge='yes';next.dataset.tourd=String(s.id!==scenes[i+1].id?2650:2000);next.textContent=T(s.n)}
-  $('tour-info').hidden=true;copyLanguage();size();
+  $('tour-info').hidden=true;if(lastLang!==lang)copyLanguage();size();
  }
  function draw(p){
+  if(changedPhase(0,p,.266,.496)){
   const a=e(p,.295,.340),front=e(a,0,.63),side=e(a,.55,1),initial=1-e(a,0,.075);
   opacity(closed,initial);opacity(left,(1-side)*(1-initial));inset(left,0,74+26*side,0,0);opacity(door,(1-initial)*(1-e(a,.60,.72)));door.style.transform='perspective(1150px) rotateY('+(-90*front)+'deg)';
   const move=e(p,.351,.396),z=1+1.57*move;
@@ -127,6 +130,8 @@ const StoryTour=(()=>{
   docMid.style.transform='translate('+mix(0,36,paper)+'%,'+mix(44,-25,paper)+'%) rotate('+mix(0,12,paper)+'deg)';
   docFront.style.transform='translate(0,'+mix(42,-29,paper)+'%) scale('+mix(1,1.74,sheet)+') rotate('+mix(-3,0,sheet)+'deg)';
   opacity(docBack,1-sheet);opacity(docMid,1-sheet);
+  }
+  if(changedPhase(1,p,.469,.660)){
   // The teacher's extracted document reveals the closed, photographed book.
   // The front cloth cover rotates around its actual hinge; its reverse is the
   // illustrated page, and the two full photographic pages settle in place.
@@ -148,6 +153,8 @@ const StoryTour=(()=>{
   opacity(swing,inHinge?1:0);
   swing.querySelector('.swing-front').style.visibility=turnAngle<.5?'visible':'hidden';
   swing.querySelector('.swing-back').style.visibility=turnAngle>=.5?'visible':'hidden';
+  }
+  if(changedPhase(2,p,.643,.708)){
   // A solid geometric reveal grows from the book into the information network.
   const networkIn=e(p,.643,.659),grow=e(p,.644,.666);
   opacity(network,p>=.643&&p<.708?1:0);
@@ -158,6 +165,8 @@ const StoryTour=(()=>{
    node.line.style.transform='rotate(var(--angle)) scaleX('+g+')';opacity(node.line,g);
    node.el.style.transform='translate(-50%,-50%) scale('+mix(.22,1,g)+')';opacity(node.el,e(g,.45,1));
   }
+  }
+  if(changedPhase(3,p,.688,.917)){
   // A circular reveal grows from the hub into a robot, followed by a match
   // cut at the robot sensor and the car's sensor. The car signal becomes orbit.
   const ri=e(p,.688,.707),rc=e(p,.735,.756),cs=e(p,.789,.811),st=e(p,.885,.917);
@@ -170,6 +179,8 @@ const StoryTour=(()=>{
   for(const [i,el] of techPhotos.entries()){
     const x=[ri,rc,cs][i];const cp=el.querySelector('.tech-photo-copy');opacity(cp,e(x,.34,1));cp.style.transform='translateY('+mix(2,0,x)+'cqw)';
   }
+  }
+  if(changedPhase(4,p,.824,.969)){
   // Satellite signals gather into a textured share card. Preserve the
   // previously approved Instagram colors, screen and closing scene.
   const converge=e(p,.832,.864),burst=e(p,.824,.840),packetOut=e(p,.856,.881);
@@ -184,13 +195,14 @@ const StoryTour=(()=>{
   share.style.setProperty('--share-color',String(expand));share.classList.toggle('colored',expand>.48);opacity(share,lift*(1-out));
   const pi=e(p,.899,.935);opacity(phone,pi);inset(phone,8.3*(1-pi),30.3*(1-pi),7.7*(1-pi),30.3*(1-pi));tx(phone,0,0,mix(1.06,1,pi));
   opacity(phoneUI,e(p,.927,.943));for(let i=0;i<6;i++){const u=e(p,.936+i*.003,.953+i*.003);opacity(phoneCards[i],u);phoneCards[i].style.transform='translateY('+(.6*(1-u))+'cqw)'}
+  }
  }
  function render(p,l){
-  lang=l;const active=p>=.266;root.classList.toggle('active',active);root.closest('.stage').classList.toggle('tour-active',active);root.inert=!active;
+  lang=l;const active=p>=.266;if(active!==tourOn){tourOn=active;root.classList.toggle('active',active);stage.classList.toggle('tour-active',active);root.inert=!active;size()}
   if(!active){closeDemo();last=-1;return}
   const i=sceneAt(p),s=scenes[i];lastProgress=p;if(demoId&&(demoId!==s.id||Math.abs(p-demoStart)>.014))closeDemo();
   if(last!==i||lastLang!==l){setupCopy(i);last=i;lastLang=l}
-  size();draw(p);if(demoId)LiveWorks.render(s.id,s.demo,lang,1);
+  if(!window.ResizeObserver)size();draw(p);if(demoId)LiveWorks.render(s.id,s.demo,lang,1);
  }
  document.addEventListener('click',ev=>{const b=ev.target.closest('[data-photo-demo],[data-photo-exit]');if(!b||root.inert)return;if(b.hasAttribute('data-photo-exit')){closeDemo();root.querySelector('[data-photo-demo]')?.focus({preventScroll:true});return}
   const s=scenes[sceneAt(lastProgress)];if(s.id==='social')return;document.dispatchEvent(new CustomEvent('tour-interact'));if($('dialog').open)$('dialog').close();demoId=s.id;demoStart=lastProgress;root.classList.add('show-demo');exit.hidden=false;LiveWorks.render(s.id,s.demo,lang,1);LiveWorks.enterManual();exit.focus({preventScroll:true});
