@@ -185,10 +185,13 @@
    if(playing||Math.abs(target-shown)>.0006)schedule();
  }
  function resize(){
+   const oldY=scrollStart+target*scrollSpan,actualY=window.scrollY;
    metrics();
    const rect=stage.getBoundingClientRect(),nw=Math.max(1,rect.width),nh=Math.max(1,rect.height),nd=Math.min(devicePixelRatio||1,1.5);
    if(W===nw&&H===nh&&D===nd&&canvas.width===Math.round(nw*nd)&&canvas.height===Math.round(nh*nd))return;
-   const previousProgress=W&&H&&animated?target:null;
+   // A scroll may arrive while the address bar, viewport or orientation is
+   // changing. Respect the new scroll rather than sending the visitor back.
+   const previousProgress=W&&H&&animated?(Math.abs(actualY-oldY)>8?readProgress():target):null;
    W=nw;H=nh;mobile=W<760&&H>W;
    labImage=lab;labSpec=desktopSpec;
    panelW=panel.offsetWidth;panelH=panel.offsetHeight;
