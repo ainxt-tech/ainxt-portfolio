@@ -21,4 +21,4 @@ jobs:
       - run: npm install --no-save playwright@1.62.1
       - run: npx playwright install --with-deps ${{ matrix.engine }}
       - run: python3 -m http.server 8000 --bind 127.0.0.1 > /tmp/ainxt-qa-http.log 2>&1 &
-      - run: node qa/browser-qa.cjs ${{ matrix.engine }}
+      - run: node qa/motion-qa.cjs ${{ matrix.engine }}
