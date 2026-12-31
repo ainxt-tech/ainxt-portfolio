@@ -74,7 +74,7 @@ const LabWorld=(()=>{
   if(lockLanguage===lang&&lockPlate)return;
   const ar=lang==='ar',p=plate(imgs.safe,1050,660,'contain'),g=p.getContext('2d');
   const side=660,x=(1050-side)/2+.495*side,top=.26*side,max=.41*side;
-  const titleSize=side*(ar?.0645:.051),tagSize=side*(ar?.0315:.0265);
+  const titleSize=side*(ar?.0645:.051),tagSize=side*(ar?.037:.030);
   g.direction=ar?'rtl':'ltr';g.textAlign='center';g.textBaseline='middle';
   g.shadowColor='#071e1d9e';g.shadowOffsetY=.0015*side;g.shadowBlur=.003*side;
   g.fillStyle='#f9edd2';g.font='900 '+titleSize+'px Arabic, Arial, sans-serif';
@@ -88,12 +88,16 @@ const LabWorld=(()=>{
   }
   if(line)lines.push(line);
   const y=top+titleSize*1.18+.015*side;
-  lines.forEach((text,i)=>g.fillText(text,x,y+(i+.5)*tagSize*1.45,max));
+  lines.forEach((text,i)=>g.fillText(text,x,y+(i+.5)*tagSize*1.30,max));
   lockPlate=p;tiles.lock=tile(lockPlate,quads.lock);lockLanguage=lang;
  }
  function build(){
-  if(!Object.values(imgs).every(im=>im.complete&&im.naturalWidth))return false;
+  if(![imgs.room,imgs.safe].every(im=>im.complete&&im.naturalWidth))return false;
   updateLockPlate(document.documentElement.lang);
+  built=true;return true
+ }
+ function buildLegacyTiles(){
+  if(tiles.madar||![imgs.madar,imgs.afaaq].every(im=>im.complete&&im.naturalWidth))return;
   // The boy's real silhouette is physically in front of the large display.
   const boy=[[1173,238],[1177,211],[1194,189],[1226,171],[1261,158],[1301,152],[1341,155],[1370,169],[1391,199],[1402,268],[1422,294],[1426,327],[1222,352],[1197,321],[1184,290]];
   tiles.madar=tile(plate(imgs.madar,1440,720,'contain'),quads.madar,boy);
@@ -103,7 +107,7 @@ const LabWorld=(()=>{
   tiles.social=tile(phone(),quads.social);
   built=true;return true
  }
- const ready=Promise.all([...Object.values(imgs).map(im=>typeof im.decode==='function'?im.decode().catch(()=>{}):new Promise(resolve=>{if(im.complete)resolve();else{im.addEventListener('load',resolve,{once:true});im.addEventListener('error',resolve,{once:true})}})),document.fonts?.load('900 42px Arabic','بيت القفل برنامج يصنع خزنة لحماية ملفاتك').catch(()=>{})]).then(build);
+ const ready=Promise.all([...[imgs.room,imgs.safe].map(im=>typeof im.decode==='function'?im.decode().catch(()=>{}):new Promise(resolve=>{if(im.complete)resolve();else{im.addEventListener('load',resolve,{once:true});im.addEventListener('error',resolve,{once:true})}})),document.fonts?.load('900 42px Arabic','بيت القفل برنامج يصنع خزنة لحماية ملفاتك').catch(()=>{})]).then(build);
  // Source-coordinate camera path: boy -> near laptop -> monitor -> tablet/robot -> phone.
  // Each hold is generous and smooth, with a wide establishing view between devices.
  const keyframes=[
@@ -132,12 +136,12 @@ const LabWorld=(()=>{
  }
  function render(c,p,w,h,base,language=document.documentElement.lang){
   if(!built)return;
-  updateLockPlate(language);
+  updateLockPlate(language);buildLegacyTiles();
   const o=cam(p,w,h,base),s=Math.max(o.s,w/SW,h/SH);
   const ox=clamp(w*.5-o.x*s,w-SW*s,0),oy=clamp(h*.5-o.y*s,h-SH*s,0);
   c.save();c.beginPath();c.rect(0,0,w,h);c.clip();c.imageSmoothingEnabled=true;c.imageSmoothingQuality='high';c.drawImage(imgs.room,ox,oy,SW*s,SH*s);
   for(const [id,a] of Object.entries({lock:ease(.28,.33,p),madar:ease(.47,.53,p),afaaq:ease(.65,.70,p),social:ease(.81,.875,p)})){
-   if(a<.002)continue;const t=tiles[id],dx=ox+t.x*s,dy=oy+t.y*s,dw=t.w*s,dh=t.h*s;
+   if(a<.002)continue;const t=tiles[id];if(!t)continue;const dx=ox+t.x*s,dy=oy+t.y*s,dw=t.w*s,dh=t.h*s;
    if(dx+dw<0||dy+dh<0||dx>w||dy>h)continue;
    c.globalAlpha=a;c.drawImage(t.b,dx,dy,dw,dh);
   }
@@ -165,7 +169,7 @@ const LabWorld=(()=>{
   const q=q0.map((pt,i)=>[mix(pt[0],q1[i][0],f),mix(pt[1],q1[i][1],f)]);
   c.save();c.globalAlpha=ease(.222,.232,p);polygon(c,q);c.clip();
   // On the final frame retain the original full resolution screenshot inside the LCD.
-  const n=5;
+  const n=4;
   for(let i=0;i<n;i++)for(let j=0;j<n;j++){
    const u=i/n,v=j/n,U=(i+1)/n,V=(j+1)/n;
    const a=[u*1050,v*660],b=[U*1050,v*660],d=[U*1050,V*660],e=[u*1050,V*660];
