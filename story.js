@@ -2,12 +2,12 @@
 /* A single reversible scroll timeline: the safe opens, a protected file
    releases a page, an illustrated book opens and closes, knowledge forms a network, then the technological story becomes a phone. */
 const StoryTour=(()=>{
- const $=id=>document.getElementById(id),root=$('tour'),visual=$('tour-visual'),layer=$('tour-layers'),title=$('tour-title'),description=$('tour-description'),chapterLabel=$('tour-chapter'),actions=$('tour-actions'),next=$('tour-next'),previous=$('tour-prev');
+ const $=id=>document.getElementById(id),root=$('tour'),visual=$('tour-visual'),layer=$('tour-layers'),title=$('tour-title'),description=$('tour-description'),chapterLabel=$('tour-chapter'),actions=$('tour-actions');
  const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),mix=(a,b,t)=>a+(b-a)*t,e=(p,a,b)=>{const t=clamp((p-a)/(b-a));return t*t*(3-2*t)};
  const tr=(a,b)=>[a,b],labels={lock:tr('بيت القفل','Lock House'),madar:tr('مدار المعرفة','Madar Knowledge'),afaaq:tr('آفاق التقنية','Afaaq Tech'),social:tr('ai.nxt','ai.nxt')};
  const instagram='https://www.instagram.com/ai.nxt/',whatsapp='https://wa.me/96894050877',madar='https://ainxt-tech.github.io/madar-knowledge/',afaaq='https://ainxt-tech.github.io/radar/';
  const scenes=[
-  {at:.266,hold:.288,id:'lock',demo:0,h:tr('برنامج لصنع خزنة للملفات.','Create digital file vaults.'),d:tr('أنشئ خزنة لملفاتك الخاصة، واحمِها بكلمة مرور مستقلة.','Create a vault for your private files and protect it with its own password.'),n:tr('افتح الخزنة','Open the vault')},
+  {at:.266,hold:.288,id:'lock',demo:0,h:tr('برنامج يصنع خزنة لحماية ملفاتك.','Create vaults to protect your files.'),d:tr('أنشئ خزنة لملفاتك الخاصة، واحمِها بكلمة مرور مستقلة.','Create a vault for your private files and protect it with its own password.'),n:tr('افتح الخزنة','Open the vault')},
   {at:.310,hold:.347,id:'lock',demo:2,h:tr('احمِ ملفاتك الخاصة بأرقام سرية.','Protect your private files.'),d:tr('أنشئ خزائن لصورك ومستنداتك وملفات العمل، واجعل لكل خزنة كلمة مرور خاصة لا يفتحها إلا من يملكها.','Create vaults for photos, documents and work files, each requiring its own password.'),n:tr('استكشف الملفات الخاصة','Explore private files')},
   {at:.375,hold:.415,id:'lock',demo:3,h:tr('ملفاتك تحت سيطرتك.','Your files, your control.'),d:tr('احتفظ بملفاتك في خزائن منفصلة، وافتح كل خزنة بكلمة مرورها. ومن تنظيم الملفات ننتقل إلى اكتشاف المعرفة.','Keep files in separate vaults, each with its own password. From organizing files, we move to discovering knowledge.'),n:tr('افتح مدار المعرفة','Open Madar Knowledge')},
   {at:.462,hold:.510,id:'madar',demo:4,h:tr('نافذتك على العلوم والتعلّم.','Your window into science and learning.'),d:tr('مرصد عالمي للعلوم والتعليم والأبحاث والابتكار. امسح الرمز لزيارة الموقع، أو افتح الكتاب لتكتشف ما يقدّمه.','A global observatory of science, education, research and innovation. Scan the QR code or open the book to discover it.'),n:tr('افتح كتاب المعرفة','Open the knowledge book')},
@@ -21,7 +21,7 @@ const StoryTour=(()=>{
  ];
  layer.innerHTML=`<div id="photo-stage" class="photo-stage" aria-hidden="true">
   <div class="photo-scene" id="photo-open"><img src="assets/motion/open-v2.webp" alt=""><span class="photo-label open-label" data-photo-label></span><div id="vault-labels"></div></div>
-  <div class="photo-scene" id="photo-closed"><img src="assets/motion/closed.webp" alt=""><div class="safe-name"><span data-t="safeProgram"></span><strong data-t="safeName"></strong><small data-t="safeTag"></small></div></div><div class="photo-scene" id="photo-left"><img src="assets/motion/closed.webp" alt=""></div><div class="door-photo" id="photo-door"><div class="safe-name"><span data-t="safeProgram"></span><strong data-t="safeName"></strong><small data-t="safeTag"></small></div></div>
+  <div class="photo-scene" id="photo-closed"><img src="assets/motion/closed.webp" alt=""><div class="safe-name"><strong data-t="safeName"></strong><small data-t="safeTag"></small></div></div><div class="photo-scene" id="photo-left"><img src="assets/motion/closed.webp" alt=""></div><div class="door-photo" id="photo-door"><div class="safe-name"><strong data-t="safeName"></strong><small data-t="safeTag"></small></div></div>
   <div class="photo-scene" id="photo-macro"><img src="assets/motion/macro-v2.webp" alt=""><span class="photo-label macro-label" data-photo-label></span></div>
   <div id="folder-cavity"></div><div id="folder-flap"><span data-photo-label></span></div>
   <div id="folder-documents"><div class="folder-document back" id="doc-back"><small data-t="docB"></small><b data-t="docB2"></b><i></i><i></i></div><div class="folder-document middle" id="doc-mid"><small data-t="docM"></small><b data-t="docM2"></b><i></i><i></i></div><div class="folder-document front" id="doc-front"><small data-t="docF"></small><b data-t="docF2"></b><div class="document-lines"><i></i><i></i><i></i></div><span data-t="docF3"></span></div></div>
@@ -58,7 +58,7 @@ const StoryTour=(()=>{
  const phoneCards=Array.from(phoneGrid.children);
  // Actual source examples are drawn from the local snapshot already used in the interactive preview.
  const strings={
-  safeProgram:tr('برنامج','Application'),safeName:tr('بيت القفل','Lock House'),safeTag:tr('لصنع خزنة للملفات','Create secure file vaults'),
+  safeName:tr('بيت القفل','Lock House'),safeTag:tr('برنامج يصنع خزنة لحماية ملفاتك','A program that creates vaults to protect your files'),
   docB:tr('ملفات خاصة','Private files'),docB2:tr('صور شخصية','Personal photos'),docM:tr('ملفات خاصة','Private files'),docM2:tr('مستندات خاصة','Private documents'),docF:tr('بيت القفل','Lock House'),docF2:tr('احمِ ملفاتك الخاصة','Protect your private files'),docF3:tr('بأرقام سرية · خزائن مستقلة','Passwords · Separate vaults'),
   madarName:tr('موقع مدار المعرفة','Madar Knowledge'),madarTag:tr('علوم · تعليم · أبحاث · ابتكار','Science · Education · Research · Innovation'),scanQR:tr('امسح الرمز لزيارة الموقع','Scan to visit the website'),
   bookHeadingLeft:tr('مرصد العلوم والأبحاث','Science and research'),bookHeadingRight:tr('التعلّم والابتكار','Learning and innovation'),
@@ -110,9 +110,8 @@ const StoryTour=(()=>{
   if(s.id==='madar')actions.innerHTML=demoButton()+projectLink(madar,tr('زيارة المنصة','Visit platform'));
   if(s.id==='afaaq')actions.innerHTML=demoButton()+projectLink(afaaq,tr('زيارة المنصة','Visit platform'));
   if(s.id==='social')actions.innerHTML=projectLink(instagram,tr('تابع ai.nxt','Follow ai.nxt'),true)+projectLink(whatsapp,tr('واتساب','WhatsApp'));
-  previous.dataset.tourgo=String(i?scenes[i-1].hold:.143);previous.dataset.tourbridge='yes';previous.dataset.tourd='1800';previous.textContent=T(tr('السابق','Previous'));
-  next.hidden=!s.n;if(s.n){next.dataset.tourgo=String(scenes[i+1].hold);next.dataset.tourbridge='yes';next.dataset.tourd=String(s.id!==scenes[i+1].id?2650:2000);next.textContent=T(s.n)}
-  $('tour-info').hidden=true;if(lastLang!==lang)copyLanguage();size();
+  $('tour-scroll-cue').hidden=i===scenes.length-1;
+  if(lastLang!==lang)copyLanguage();size();
  }
  function draw(p){
   if(changedPhase(0,p,.266,.496)){
