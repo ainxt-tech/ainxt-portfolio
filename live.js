@@ -95,7 +95,7 @@ const LiveWorks=(()=>{
     body+='<div class="live-content"><h3>'+esc(savedOnly?t('قائمة القراءة','Reading list'):start?t('استكشف المحتوى','Explore content'):pageName(page))+'</h3>'+filtersHtml()+'<div id="live-results">'+resultMarkup()+'</div></div>';
   }
   if(!savedOnly&&((madar&&['teacher','lab'].includes(page))||(!madar&&['news','tools'].includes(page)))){
-    body+='<div class="live-content">'+bridgeButton(madar?t('التقنية — انتقل إلى آفاق التقنية','Technology — Explore Afaaq Tech'):t('التواصل الاجتماعي — اكتشف ai.nxt','Social media — Explore ai.nxt'),madar?.744:.969,madar?.662:.824)+'</div>';
+    body+='<div class="live-content">'+bridgeButton(madar?t('التقنية — انتقل إلى آفاق التقنية','Technology — Explore Afaaq Tech'):t('التواصل الاجتماعي — اكتشف ai.nxt','Social media — Explore ai.nxt'),madar?.713:.969,madar?.602:.825)+'</div>';
   }
   const foot='<span>'+t('لقطة بيانات حقيقية · 30 ديسمبر 2026','Real data snapshot · Dec 30, 2026')+'</span><a href="'+homeUrls[current]+'" target="_blank" rel="noopener noreferrer">'+t('النسخة المحدّثة','Live platform')+'</a>';
   return shell({name,logo:madar?'':'assets/afaaq-live-logo.webp',body,nav:navHtml(),foot})+detailMarkup()

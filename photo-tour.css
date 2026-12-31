@@ -127,3 +127,65 @@
 #book-turn::after{content:"";position:absolute;inset:0;transform:rotateY(180deg);backface-visibility:hidden;background:linear-gradient(90deg,#dbcdb2,#f8eedb 12%,#f4e9d4 94%,#d8c7a9);border-radius:.5cqw}
 #photo-phone-ui{top:10%;height:82.2%}
 .share-card.colored b,.share-card.colored small{color:white}.share-card.colored .share-mark,.share-card.colored .share-mark:after{border-color:white}
+
+/* The illustrated knowledge book and the technology narrative (photo3).
+   The actual cloth cover and photographed spread retain the same desk, light,
+   book dimensions and camera plane; only the selected leaf is articulated. */
+#madar-cover{z-index:9;opacity:0}
+.cover-typography{position:absolute;inset:19.45% 23.2% 16% 22.6%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:1.15cqw;color:#f8ebce;text-shadow:0 1px 2px #123f3b70;padding:2.6cqw 2cqw;direction:rtl}
+.cover-typography>strong{font-size:5.8cqw;line-height:1.16;font-weight:700;max-width:94%;letter-spacing:0}
+.cover-typography>span{font-size:2cqw;line-height:1.45;color:#efe6d4;font-weight:500}
+.cover-typography .madar-qr{display:block;width:23cqw;height:23cqw;object-fit:contain;position:static;box-sizing:content-box;border:.45cqw solid #f7f2e9;border-radius:.6cqw;margin-top:.6cqw;background:white;image-rendering:pixelated;flex-shrink:0;box-shadow:0 .7cqw 2cqw #0c282a36}
+.cover-typography>small{font-size:2cqw;font-weight:700;line-height:1.3;color:#fff4db}
+#cover-swing{position:absolute;z-index:10;transform-style:preserve-3d;transform-origin:left center;pointer-events:none;opacity:0;perspective:1150px}
+.swing-face{position:absolute;inset:0;border-radius:.55cqw;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:.55cqw .3cqw 1.7cqw #2c281c25}
+.swing-front{background:url(assets/motion/madar-cover.webp) 49.4% 55%/184.5% 154.8% no-repeat}
+.swing-front .cover-typography{inset:0;padding:2cqw 1.5cqw}
+.swing-back{transform:rotateY(180deg);background:url(assets/motion/book.webp) 3% 55%/209.2% 154.8% no-repeat}
+.swing-back .illustrated-page{inset:65% 8% auto;width:84%}
+#photo-book{z-index:9}
+.page-title{position:absolute;top:21.7%;height:5.1%;width:42%;display:grid;place-items:center;color:#215d55;font-size:3.05cqw;font-weight:700;line-height:1.1;text-align:center;direction:rtl}
+.left-title{left:6%}.right-title{left:52%}
+.illustrated-page{position:absolute;top:61%;width:40%;padding:1.2cqw 0 0;color:#28584e;text-align:center;direction:rtl}
+.page-left{left:7%}.page-right{left:53%}
+.illustrated-page h3{font-size:3.5cqw;line-height:1.2;margin:0 0 .7cqw;font-weight:700}
+.illustrated-page p{font-size:2.5cqw;line-height:1.42;margin:0 0 1cqw;color:#536a60;font-weight:500}
+.illustrated-page span{font-size:2.1cqw;line-height:1.3;color:#876b45;font-weight:700;border-top:1px solid #beaa8d6b;padding-top:.65cqw;display:block}
+#information-network{position:absolute;z-index:11;inset:0;opacity:0;overflow:hidden;background:radial-gradient(ellipse at center,#e2f0e8 0%,#eaece0 36%,#e6d8bd 74%,#dbc5a3);pointer-events:none;color:#174d46}
+.information-network::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at center,#65958e28 0 1px,transparent 1.4px) 0 0/3.7cqw 3.7cqw;mask-image:radial-gradient(ellipse,black 20%,transparent 78%);opacity:.65}
+#network-lines,#network-nodes{position:absolute;inset:0}
+.network-line{position:absolute;left:50%;top:49%;height:.22cqw;background:linear-gradient(90deg,#186e63,#659b8b 72%,#c7a975);transform-origin:left center;opacity:0;box-shadow:0 0 .8cqw #cde5d5;will-change:transform,opacity}
+.network-line::after{content:'';position:absolute;right:0;top:50%;transform:translate(50%,-50%);width:1.1cqw;height:1.1cqw;border-radius:50%;background:#c79954}
+.network-hub{position:absolute;left:50%;top:49%;transform:translate(-50%,-50%);z-index:3;width:23cqw;height:23cqw;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.4cqw;color:#f9efd9;background:radial-gradient(circle at 35% 24%,#3a9080,#185951 56%,#0c423d);box-shadow:0 0 0 1.2cqw #287e6830,0 0 0 3.3cqw #22796813,0 1.8cqw 3cqw #245d4840;border:.25cqw solid #d4b682;direction:rtl}
+.network-hub i{width:3.6cqw;height:3.6cqw;border-radius:50%;background:#e9cf9c;box-shadow:0 0 1.4cqw #f6dba1}
+.network-hub strong{font-size:4.3cqw;line-height:1.15}
+.network-node{position:absolute;z-index:2;transform:translate(-50%,-50%);opacity:0;border:1px solid #82a99a;min-width:17cqw;max-width:25cqw;min-height:10cqw;background:#f8f3e6;border-radius:1.2cqw;box-shadow:0 .7cqw 1.5cqw #1d524c20;color:#1c6055;display:grid;place-items:center;text-align:center;padding:1.4cqw 1cqw;font-size:3.1cqw;font-weight:700;line-height:1.1;direction:rtl}
+.tech-photo{z-index:12;opacity:0;isolation:isolate;transform-origin:center}
+#afaaq-car,#afaaq-satellite{z-index:13}
+.tech-photo-copy{position:absolute;right:5%;width:41%;top:15%;display:flex;flex-direction:column;align-items:stretch;gap:1.45cqw;text-align:start;direction:rtl;color:#173d35;z-index:2}
+.tech-photo-copy h3{font-size:6cqw;font-weight:700;line-height:1.16;letter-spacing:0;margin:0;color:#134f46}
+.tech-photo-copy p{font-size:3.05cqw;font-weight:500;line-height:1.42;margin:0;color:#324b41}
+.tech-photo-copy>small{font-size:2.4cqw;font-weight:700;line-height:1.25;color:#426b5b}
+.tech-photo-copy>span{font-size:2.25cqw;line-height:1.35;font-weight:700;color:#245f53;padding-top:1.15cqw;border-top:1px solid #537f697a}
+.robot-caption{right:5.5%;top:17%;width:43%}
+.car-caption{top:9%;right:5.4%;width:43%}
+.car-caption h3{font-size:5.5cqw}
+.satellite-caption{top:16%;right:5.4%;width:43%;color:#fff6e0}
+.satellite-caption h3{color:#f8f1dc;font-size:5.8cqw}
+.satellite-caption p{color:#dcece4}
+.satellite-caption>small,.satellite-caption>span{color:#b9e0d7}
+.satellite-caption>span{border-top-color:#b9e0d775}
+.object-pulse{position:absolute;width:8cqw;height:8cqw;border:.35cqw solid #7eaaa0;border-radius:50%;box-shadow:0 0 1.2cqw #e8ecd9;opacity:0;z-index:3;pointer-events:none}
+#robot-pulse{left:27%;top:17%}#car-pulse{left:37%;top:41%}
+#signal-particles{position:absolute;inset:0;z-index:14;opacity:0;pointer-events:none}
+#signal-particles i{position:absolute;width:1.5cqw;height:1.5cqw;border-radius:50%;box-shadow:0 0 1.1cqw #c7e5e3;transform:translate(-50%,-50%)}
+html[dir=ltr] .cover-typography,html[dir=ltr] .illustrated-page,html[dir=ltr] .page-title,html[dir=ltr] .network-node,html[dir=ltr] .network-hub,html[dir=ltr] .tech-photo-copy{direction:ltr}
+html[dir=ltr] .cover-typography>strong{font-size:5.2cqw}
+html[dir=ltr] .tech-photo-copy h3{font-size:5.1cqw}
+html[dir=ltr] .tech-photo-copy p{font-size:2.65cqw}
+html[dir=ltr] .network-node{font-size:2.65cqw}
+#guide-madar .guide-qr-link{display:inline-flex;vertical-align:middle;align-items:center;margin-inline-start:12px;min-width:100px;padding:4px;background:white;border:1px solid #d4dacd;border-radius:4px}
+#guide-madar .guide-qr{display:block;width:100px;height:100px;object-fit:contain;border-radius:0;image-rendering:pixelated;background:white}
+
+#book-desk{z-index:8;opacity:0}
+.swing-back .page-title{left:7%;top:3.4%;width:86%;height:8%}

@@ -1,6 +1,6 @@
 'use strict';
 /* A single reversible scroll timeline: the safe opens, the teacher's file
-   releases a page, a book turns, a page becomes the tablet and data becomes a phone. */
+   releases a page, an illustrated book opens and closes, knowledge forms a network, then the technological story becomes a phone. */
 const StoryTour=(()=>{
  const $=id=>document.getElementById(id),root=$('tour'),visual=$('tour-visual'),layer=$('tour-layers'),title=$('tour-title'),description=$('tour-description'),chapterLabel=$('tour-chapter'),actions=$('tour-actions'),next=$('tour-next'),previous=$('tour-prev');
  const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),mix=(a,b,t)=>a+(b-a)*t,e=(p,a,b)=>{const t=clamp((p-a)/(b-a));return t*t*(3-2*t)};
@@ -10,11 +10,12 @@ const StoryTour=(()=>{
   {at:.266,hold:.288,id:'lock',demo:0,h:tr('لكل ملف مكان آمن.','A place for every file.'),d:tr('نظّم مستندات المؤسسة في خزائن رقمية مستقلة، لكل خزنة كلمة مرور خاصة بها.','Organize institutional documents in separate digital vaults, each with its own password.'),n:tr('افتح الخزنة','Open the vault')},
   {at:.310,hold:.347,id:'lock',demo:2,h:tr('تنظيمٌ وصلاحيات.','Keep access organized.'),d:tr('خصّص خزائن للإدارة والموظفين والمراسلات. المدير يدير الإنشاء والحذف، والموظف يفتح خزنته فقط.','Create vaults for administration, employees and correspondence. Administrators manage creation and deletion; employees access their own vault.'),n:tr('افتح ملفات المعلّم','Open teacher files')},
   {at:.375,hold:.415,id:'lock',demo:3,h:tr('من الملف إلى الدرس.','From a file to a lesson.'),d:tr('خزنة المعلم تجمع خطط الدروس وأوراق العمل والتقويم. لكن أين يجد موارد وأفكارًا جديدة؟','A teacher’s vault organizes lesson plans, worksheets and assessments. But where can teachers find new ideas and resources?'),n:tr('افتح مدار المعرفة','Open Madar Knowledge')},
-  {at:.462,hold:.510,id:'madar',demo:4,h:tr('معرفة تتجاوز الصف.','Knowledge beyond the classroom.'),d:tr('مرصد عالمي يجمع العلوم والتعليم والأبحاث والابتكار؛ للمعلم والطالب والتربوي والأسرة.','A global observatory of science, education, research and innovation for teachers, students, educators and families.'),n:tr('قلّب صفحات المعرفة','Turn the pages')},
-  {at:.545,hold:.594,id:'madar',demo:6,h:tr('اكتشف. جرّب. شارك.','Discover. Experiment. Share.'),d:tr('ابحث عن مسابقة لطلابك، تجربة تفاعلية للدرس، بحث علمي أو فكرة مشروع؛ انتقل مباشرة إلى مصادرها.','Find student competitions, interactive experiments, research or project ideas, and open their original sources.'),n:tr('من العلوم إلى التقنية','From science to technology')},
-  {at:.631,hold:.662,id:'madar',demo:7,h:tr('العلم يقودنا إلى التقنية.','Science leads to technology.'),d:tr('المختبرات والمحاكاة والابتكار تطبيقات للعلم. تابع الآن ما يستجد في عالم الأدوات والتقنيات.','Labs, simulations and innovation put science to work. Now explore emerging tools and technology.'),n:tr('اكتشف آفاق التقنية','Discover Afaaq Tech')},
-  {at:.705,hold:.744,id:'afaaq',demo:8,h:tr('العالم التقني في نافذة.','A window into the tech world.'),d:tr('آفاق التقنية مرصد عربي يجمع مستجدات التقنية من مصادر عالمية؛ الذكاء الاصطناعي والروبوتات والأمن السيبراني وإنترنت الأشياء.','Afaaq Tech brings global technology sources together: AI, robotics, cybersecurity and the Internet of Things.'),n:tr('استكشف الأخبار والمجالات','Explore news and topics')},
-  {at:.773,hold:.824,id:'afaaq',demo:9,h:tr('من الخبر إلى الفائدة.','From news to knowledge.'),d:tr('رشّح الأخبار حسب المجال والمصدر، اكتشف أدوات وأبحاثًا، وافتح الخبر من مصدره الأصلي أو احفظه للقراءة.','Filter news by topic and source, discover tools and research, and open the original source or save it for later.'),n:tr('شارك المعرفة','Share knowledge')},
+  {at:.462,hold:.510,id:'madar',demo:4,h:tr('موقع مدار المعرفة','Madar Knowledge website'),d:tr('مرصد عالمي للعلوم والتعليم والأبحاث والابتكار. امسح الرمز لزيارة الموقع، أو افتح الكتاب لتكتشف ما يقدّمه.','A global observatory of science, education, research and innovation. Scan the QR code or open the book to discover it.'),n:tr('افتح كتاب المعرفة','Open the knowledge book')},
+  {at:.533,hold:.581,id:'madar',demo:6,h:tr('من الفضول إلى الاكتشاف.','From curiosity to discovery.'),d:tr('يجد المعلم تجارب وأفكارًا للدرس، ويكتشف الطالب الأبحاث والمسابقات والفرص التعليمية من مصادرها الأصلية.','Teachers find experiments and lesson ideas, while learners discover research, competitions and opportunities from original sources.'),n:tr('أغلق الكتاب واستكشف الشبكة','Close the book and explore the network')},
+  {at:.607,hold:.669,id:'madar',demo:7,h:tr('المعرفة شبكة مترابطة.','Knowledge is a connected network.'),d:tr('تتصل العلوم والتعليم والابتكار بالتقنية؛ ومن هذه الشبكة ننتقل إلى مرصد آفاق التقنية.','Science, education and innovation connect through technology; follow the network into Afaaq Tech.'),n:tr('اكتشف آفاق التقنية','Discover Afaaq Tech')},
+  {at:.685,hold:.713,id:'afaaq',demo:8,h:tr('موقع آفاق التقنية','Afaaq Tech website'),d:tr('بوابتك اليومية إلى أخبار التقنية والذكاء الاصطناعي والروبوتات والابتكار، من مصادر عالمية في مكان واحد.','Your daily gateway to global technology, artificial intelligence, robotics and innovation news.'),n:tr('اكتشف التقنيات الذكية','Explore smart technologies')},
+  {at:.737,hold:.770,id:'afaaq',demo:9,h:tr('التقنية من الفكرة إلى الواقع.','Technology from idea to reality.'),d:tr('تعرّف إلى تطبيقات الذكاء الاصطناعي وإنترنت الأشياء، واستكشف الأدوات والابتكارات التي تغيّر حياتنا.','Explore AI, the Internet of Things, new tools and innovations changing our daily lives.'),n:tr('من الأرض إلى الفضاء','From Earth to space')},
+  {at:.794,hold:.825,id:'afaaq',demo:10,h:tr('عالم يتصل كل يوم.','A world growing more connected.'),d:tr('تابع مستجدات التقنية والاتصالات والأمن السيبراني والأبحاث، وصفّ الأخبار حسب المجال والمصدر وافتح المصدر الأصلي.','Follow technology, communications, cybersecurity and research, filter news by topic and source, and open original sources.'),n:tr('شارك المعرفة','Share knowledge')},
   {at:.889,hold:.969,id:'social',demo:12,h:tr('المعرفة تصل إليك.','Knowledge reaches you.'),d:tr('ai.nxt حساب تعليمي وثقافي على إنستغرام. أشارك مفاهيم الذكاء الاصطناعي، الثقافة العلمية، التقنية وأفكارًا قابلة للتطبيق.','ai.nxt is an educational and cultural Instagram account sharing AI concepts, science, technology and practical ideas.'),n:tr('لنتعاون','Let’s collaborate')},
   {at:.980,hold:1,id:'social',demo:13,h:tr('الفكرة تستمر معك.','The idea continues with you.'),d:tr('تابع المحتوى التعليمي، أو تواصل معي لتبادل الأفكار والتعاون في صناعة حلول جديدة.','Follow educational content or contact me to exchange ideas and collaborate on new solutions.')}
  ];
@@ -24,37 +25,48 @@ const StoryTour=(()=>{
   <div class="photo-scene" id="photo-macro"><img src="assets/motion/macro-v2.webp" alt=""><span class="photo-label macro-label" data-photo-label></span></div>
   <div id="folder-cavity"></div><div id="folder-flap"><span data-photo-label></span></div>
   <div id="folder-documents"><div class="folder-document back" id="doc-back"><small data-t="docB"></small><b data-t="docB2"></b><i></i><i></i></div><div class="folder-document middle" id="doc-mid"><small data-t="docM"></small><b data-t="docM2"></b><i></i><i></i></div><div class="folder-document front" id="doc-front"><small data-t="docF"></small><b data-t="docF2"></b><div class="document-lines"><i></i><i></i><i></i></div><span data-t="docF3"></span></div></div>
-  <div class="photo-scene" id="photo-book"><img src="assets/motion/book.webp" alt=""><div class="book-copy book-left"><strong data-t="bookL"></strong><span data-t="bookLS"></span></div><div class="book-copy book-right"><strong data-t="bookR"></strong><span data-t="bookRS"></span></div>
-   <div id="book-spread" class="book-editorial">
-    <div class="paper-page"><small data-t="world"></small><h3 data-t="resources"></h3><div class="book-resource"><span class="resource-symbol">✦</span><div><b data-t="lab"></b><small data-t="labD"></small><em dir="ltr">PhET</em></div></div><div class="book-resource"><span class="resource-symbol">◎</span><div><b data-t="ideas"></b><small data-t="ideasD"></small><em dir="ltr">Science Buddies</em></div></div><div class="book-resource"><span class="resource-symbol">◉</span><div><b data-t="research"></b><small data-t="researchD"></small></div></div></div>
-    <div class="paper-page"><small data-t="forPeople"></small><h3 data-t="learn"></h3><div class="book-resource"><span class="resource-symbol">▤</span><div><b data-t="teacher"></b><small data-t="teacherD"></small></div></div><div class="book-resource"><span class="resource-symbol">◇</span><div><b data-t="student"></b><small data-t="studentD"></small><em dir="ltr">World Robot Olympiad</em></div></div><div class="book-resource"><span class="resource-symbol">⌂</span><div><b data-t="family"></b><small data-t="familyD"></small></div></div></div>
-   </div>
-   <div id="book-turn"><div class="turn-face"><small data-t="bookL"></small><strong data-t="nextPage"></strong><div class="turn-line"></div></div></div>
-   <div id="technology-page" class="technology-page"><span data-t="science"></span><img src="assets/afaaq-live-hero.webp" alt=""><b data-t="techKey"></b><small data-t="techSub"></small></div>
+  <div class="photo-scene" id="book-desk"><img src="assets/motion/madar-desk.webp" alt=""></div>
+  <div class="photo-scene" id="madar-cover"><img src="assets/motion/madar-cover.webp" alt=""><div class="cover-typography" id="cover-typography"><strong data-t="madarName"></strong><span data-t="madarTag"></span><img class="madar-qr" src="assets/motion/madar-qr.png" alt=""><small data-t="scanQR"></small></div></div>
+  <div class="photo-scene" id="photo-book"><img src="assets/motion/book.webp" alt="">
+   <div class="illustrated-page page-left"><h3 data-t="scienceHead"></h3><p data-t="scienceBody"></p><span data-t="scienceTopics"></span></div>
+   <div class="illustrated-page page-right"><h3 data-t="learningHead"></h3><p data-t="learningBody"></p><span data-t="learningTopics"></span></div>
+   <div class="page-title left-title" data-t="bookHeadingLeft"></div><div class="page-title right-title" data-t="bookHeadingRight"></div>
   </div>
-  <div id="technology-leaf" class="technology-page"><span data-t="science"></span><img src="assets/afaaq-live-hero.webp" alt=""><b data-t="techKey"></b><small data-t="techSub"></small></div>
-  <div class="photo-scene" id="photo-tech"><img src="assets/motion/tech.webp" alt="">
-   <div id="tech-screen"><img id="tech-original" src="assets/afaaq.webp" alt="">
-    <div id="radar-view" class="radar-view"><div class="radar-head"><strong data-t="radarName"></strong><small data-t="radarLive"></small></div><div class="radar-categories"><span data-t="ai"></span><span data-t="robot"></span><span data-t="cyber"></span><span data-t="iot"></span></div>
-    <div class="radar-news"><article data-news="ai"><span data-t="ai"></span><b data-t="aiNews"></b><small>Google AI</small></article><article data-news="robot"><span data-t="robot"></span><b data-t="robotNews"></b><small>Pandaily</small></article><article data-news="iot"><span data-t="iot"></span><b data-t="iotNews"></b><small>Tahawul Tech</small></article></div>
-    <div class="radar-foot"><span data-t="radarDate"></span><b data-t="sources"></b></div></div>
-   </div>
-  </div>
+  <div id="cover-swing"><div class="swing-face swing-front"><div class="cover-typography"><strong data-t="madarName"></strong><span data-t="madarTag"></span><img class="madar-qr" src="assets/motion/madar-qr.png" alt=""><small data-t="scanQR"></small></div></div><div class="swing-face swing-back"><div class="page-title" data-t="bookHeadingLeft"></div><div class="illustrated-page"><h3 data-t="scienceHead"></h3><p data-t="scienceBody"></p><span data-t="scienceTopics"></span></div></div></div>
+  <div id="information-network" class="information-network"><div id="network-lines"></div><div id="network-nodes"></div><div class="network-hub"><i></i><strong data-t="networkHub"></strong></div></div>
+  <div class="photo-scene tech-photo" id="afaaq-robot"><img src="assets/motion/afaaq-robot.webp" alt=""><div class="tech-photo-copy robot-caption"><h3 data-t="afaaqName"></h3><p data-t="afaaqIntro"></p><span data-t="robotTopics"></span></div><div id="robot-pulse" class="object-pulse"></div></div>
+  <div class="photo-scene tech-photo" id="afaaq-car"><img src="assets/motion/afaaq-car.webp" alt=""><div class="tech-photo-copy car-caption"><small data-t="afaaqName"></small><h3 data-t="carTitle"></h3><p data-t="carBody"></p><span data-t="carTopics"></span></div><div id="car-pulse" class="object-pulse"></div></div>
+  <div class="photo-scene tech-photo" id="afaaq-satellite"><img src="assets/motion/afaaq-satellite.webp" alt=""><div class="tech-photo-copy satellite-caption"><small data-t="afaaqName"></small><h3 data-t="satTitle"></h3><p data-t="satBody"></p><span data-t="satTopics"></span></div></div>
+  <div id="signal-particles"></div>
   <div id="share-card" class="share-card"><div class="share-mark"></div><b data-t="share"></b><small data-t="shareSub"></small></div>
   <div class="photo-scene" id="photo-phone"><img src="assets/motion/phone.webp" alt=""><div class="phone-screen" id="photo-phone-ui"><div class="insta-mark"><i></i></div><b class="phone-logo" dir="ltr">ai.nxt</b><p data-t="phoneTag"></p><div class="phone-link" data-t="phoneLink"></div><div class="phone-grid"></div><small data-t="phoneNote"></small></div></div>
  </div>`;
- const photo=$('photo-stage'),open=$('photo-open'),closed=$('photo-closed'),left=$('photo-left'),door=$('photo-door'),macro=$('photo-macro'),book=$('photo-book'),tech=$('photo-tech'),phone=$('photo-phone'),phoneUI=$('photo-phone-ui'),cavity=$('folder-cavity'),flap=$('folder-flap'),docs=$('folder-documents'),docBack=$('doc-back'),docMid=$('doc-mid'),docFront=$('doc-front'),spread=$('book-spread'),turn=$('book-turn'),techPage=$('technology-page'),leaf=$('technology-leaf'),original=$('tech-original'),radar=$('radar-view'),share=$('share-card');
+ const photo=$('photo-stage'),open=$('photo-open'),closed=$('photo-closed'),left=$('photo-left'),door=$('photo-door'),macro=$('photo-macro'),book=$('photo-book'),desk=$('book-desk'),cover=$('madar-cover'),swing=$('cover-swing'),network=$('information-network'),robot=$('afaaq-robot'),car=$('afaaq-car'),satellite=$('afaaq-satellite'),phone=$('photo-phone'),phoneUI=$('photo-phone-ui'),cavity=$('folder-cavity'),flap=$('folder-flap'),docs=$('folder-documents'),docBack=$('doc-back'),docMid=$('doc-mid'),docFront=$('doc-front'),share=$('share-card');
+ const techPhotos=[robot,car,satellite],networkNodes=[
+  {x:23,y:24,label:tr('العلوم','Science')},{x:77,y:24,label:tr('التعليم','Education')},
+  {x:15,y:53,label:tr('الأبحاث','Research')},{x:85,y:53,label:tr('الابتكار','Innovation')},
+  {x:28,y:78,label:tr('ذكاء اصطناعي','Artificial intelligence')},{x:72,y:78,label:tr('الروبوتات','Robotics')}
+ ];
+ for(const node of networkNodes){
+   const dx=node.x-50,dy=node.y-49,ln=document.createElement('div'),n=document.createElement('div');
+   ln.className='network-line';ln.style.width=Math.hypot(dx,dy)+'%';ln.style.setProperty('--angle',Math.atan2(dy,dx)*180/Math.PI+'deg');$('network-lines').append(ln);node.line=ln;
+   n.className='network-node';n.style.left=node.x+'%';n.style.top=node.y+'%';$('network-nodes').append(n);node.el=n;
+ }
+ const particles=Array.from({length:12},(_,i)=>{const el=document.createElement('i');$('signal-particles').append(el);return {el,x:31+(i%4)*10+Math.floor(i/4)*3,y:36+Math.floor(i/4)*15+(i%3)*4}});
  const topicPairs=[tr('ذكاء اصطناعي','AI'),tr('تقنية','Technology'),tr('علوم','Science'),tr('ثقافة','Culture'),tr('أدوات','Tools'),tr('أفكار','Ideas')];
  const phoneGrid=phoneUI.querySelector('.phone-grid');for(const _ of topicPairs)phoneGrid.append(document.createElement('span'));
  const phoneCards=Array.from(phoneGrid.children);
  // Actual source examples are drawn from the local snapshot already used in the interactive preview.
  const strings={
   docB:tr('ملفات المعلم','Teacher files'),docB2:tr('التقويم','Assessment'),docM:tr('ملفات المعلم','Teacher files'),docM2:tr('أوراق العمل','Worksheets'),docF:tr('خطة درس','Lesson plan'),docF2:tr('مصادر التعلّم','Learning resources'),docF3:tr('أبحاث · تجارب · فرص','Research · Labs · Opportunities'),
-  bookL:tr('مدار المعرفة','Madar Knowledge'),bookLS:tr('علوم · أبحاث · تجارب','Science · Research · Labs'),bookR:tr('فرص التعلّم','Learning opportunities'),bookRS:tr('للمعلم والطالب','For teachers and students'),
-  world:tr('المرصد العالمي','Global observatory'),resources:tr('اكتشف المعرفة','Discover knowledge'),lab:tr('المختبر العلمي','Science labs'),labD:tr('محاكاة وتجارب تفاعلية','Interactive simulations'),ideas:tr('عالم الابتكار','Innovation'),ideasD:tr('أفكار مشاريع علمية','Science project ideas'),research:tr('العلوم والأبحاث','Science & research'),researchD:tr('أخبار ومصادر علمية','News and scientific sources'),
-  forPeople:tr('فرص التعلّم','Learning opportunities'),learn:tr('لكل متعلّم مسار','A path for every learner'),teacher:tr('عالم المعلم','Teachers'),teacherD:tr('أدوات وأفكار للتدريس','Teaching tools and ideas'),student:tr('الفرص والفعاليات','Opportunities'),studentD:tr('مسابقات وأولمبيادات','Competitions and olympiads'),family:tr('عالم الأسرة','Families'),familyD:tr('موارد للتعلّم في المنزل','Resources for home learning'),nextPage:tr('المعرفة عمـلٌ وتجربة','Knowledge in action'),
-  science:tr('من العلم إلى الابتكار','From science to innovation'),techKey:tr('التقنية','Technology'),techSub:tr('ماذا يحدث في عالم التقنية؟','What is new in technology?'),
-  radarName:tr('آفاق التقنية','Afaaq Tech'),radarLive:tr('مرصد عالمي','Global radar'),ai:tr('ذكاء اصطناعي','Artificial intelligence'),robot:tr('روبوتات','Robotics'),cyber:tr('أمن سيبراني','Cybersecurity'),iot:tr('إنترنت الأشياء','Internet of Things'),aiNews:tr('مستجدات Google AI في ديسمبر','Google AI updates in December'),robotNews:tr('نموذج للروبوتات بذاكرة ممتدة','Robotics model with extended memory'),iotNews:tr('اتفاق لتطوير قدرات إنترنت الأشياء','Agreement to advance IoT capabilities'),radarDate:tr('عينة من بيانات 30 ديسمبر 2026','Snapshot · 30 Dec 2026'),sources:tr('المصدر الأصلي','Original sources'),
+  madarName:tr('موقع مدار المعرفة','Madar Knowledge'),madarTag:tr('علوم · تعليم · أبحاث · ابتكار','Science · Education · Research · Innovation'),scanQR:tr('امسح الرمز لزيارة الموقع','Scan to visit the website'),
+  bookHeadingLeft:tr('مرصد العلوم والأبحاث','Science and research'),bookHeadingRight:tr('التعلّم والابتكار','Learning and innovation'),
+  scienceHead:tr('اكتشف العالم من حولك','Discover the world around you'),scienceBody:tr('معارف علمية وأبحاث وتجارب تساعدك على طرح الأسئلة والاستكشاف.','Science, research and experiments help you ask questions and explore.'),scienceTopics:tr('علوم · أبحاث · مختبرات','Science · Research · Labs'),
+  learningHead:tr('تعلّم بالتجربة','Learn through experience'),learningBody:tr('أدوات تعليمية، أفكار مشاريع ومسابقات وفرص للمعلم والطالب.','Learning tools, project ideas, competitions and opportunities.'),learningTopics:tr('تعليم · ابتكار · فرص','Education · Innovation · Opportunities'),
+  networkHub:tr('المعرفة','Knowledge'),
+  afaaqName:tr('موقع آفاق التقنية','Afaaq Tech'),afaaqIntro:tr('مرصد عالمي لمستجدات التقنية والابتكار.','A global technology and innovation observatory.'),robotTopics:tr('الروبوتات · الذكاء الاصطناعي','Robotics · AI'),
+  carTitle:tr('تقنيات ذكية','Smart technologies'),carBody:tr('اكتشف تطبيقات الذكاء الاصطناعي وأجهزة إنترنت الأشياء.','Explore applied AI and Internet of Things devices.'),carTopics:tr('إنترنت الأشياء · الابتكار','IoT · Innovation'),
+  satTitle:tr('عالم متصل','A connected world'),satBody:tr('مصادر عالمية، أخبار وأبحاث في مكان واحد.','Global sources, news and research in one place.'),satTopics:tr('تقنية · اتصالات · أبحاث','Technology · Communications · Research'),
   share:tr('شارك المعرفة','Share knowledge'),shareSub:tr('من الخبر إلى فكرة مفيدة','From news to useful ideas'),phoneTag:tr('المعرفة للجميع','Knowledge for everyone'),phoneLink:tr('تابع على إنستغرام','Follow on Instagram'),phoneNote:tr('مجالات المحتوى التعليمي','Educational content themes')
  };
  const ready=Promise.all(Array.from(photo.querySelectorAll('img'),im=>im.decode().catch(()=>{})));
@@ -81,7 +93,7 @@ const StoryTour=(()=>{
  function copyLanguage(){
   photo.querySelectorAll('[data-photo-label]').forEach(el=>el.textContent=T(tr('ملفات المعلّم','Teacher files')));
   photo.querySelectorAll('[data-t]').forEach(el=>{el.textContent=T(strings[el.dataset.t])});
-  vaultLabels.forEach(x=>x.el.textContent=T(x.label));phoneCards.forEach((c,i)=>c.textContent=T(topicPairs[i]));
+  vaultLabels.forEach(x=>x.el.textContent=T(x.label));networkNodes.forEach(x=>x.el.textContent=T(x.label));phoneCards.forEach((c,i)=>c.textContent=T(topicPairs[i]));
   exit.textContent=T(tr('العودة إلى الرحلة','Return to the journey'));
  }
  function size(){const s=Math.max(0,Math.floor(Math.min(visual.clientWidth,visual.clientHeight)));if(s&&s!==photoSide){photoSide=s;photo.style.width=s+'px';photo.style.height=s+'px'}}
@@ -115,28 +127,60 @@ const StoryTour=(()=>{
   docMid.style.transform='translate('+mix(0,36,paper)+'%,'+mix(44,-25,paper)+'%) rotate('+mix(0,12,paper)+'deg)';
   docFront.style.transform='translate(0,'+mix(42,-29,paper)+'%) scale('+mix(1,1.74,sheet)+') rotate('+mix(-3,0,sheet)+'deg)';
   opacity(docBack,1-sheet);opacity(docMid,1-sheet);
-  // From the expanded cream page the photographed book is revealed, not a full-screen fade.
-  const rev=e(p,.470,.501);opacity(book,e(p,.469,.478)*(1-e(p,.689,.721)));inset(book,24*(1-rev),26*(1-rev),22*(1-rev),26*(1-rev));tx(book,0,0,1);
-  // A genuine perspective page turn, with a second editorial spread visible beneath.
-  const pag=e(p,.530,.573),pgOn=e(p,.526,.54),pgOut=e(p,.568,.58);
-  opacity(spread,e(p,.548,.558));opacity(turn,pgOn*(1-pgOut));turn.style.transform='perspective(950px) rotateY('+(-163*pag)+'deg)';turn.style.setProperty('--turn-shade',String(.1+.3*Math.sin(Math.PI*pag)));
-  // The academic technology page arrives in the right half; its photographed
-  // technology illustration and physical cream sheet are carried into the device.
-  const tpg=e(p,.620,.646),pull=e(p,.663,.699),fade=e(p,.696,.719);
-  opacity(techPage,tpg*(1-e(p,.663,.668)));
-  rect(leaf,mix(50,13.45,pull),mix(22,27.91,pull),mix(45,73.1,pull),mix(59,44.65,pull));
-  leaf.style.transform='perspective(950px) rotateY('+mix(-2,0,pull)+'deg) rotate('+mix(0,-2*Math.sin(Math.PI*pull),pull)+'deg)';
-  opacity(leaf,e(p,.662,.669)*(1-fade));
-  const ti=e(p,.689,.724),te=e(p,.879,.917),zi=e(p,.755,.793),zo=e(p,.844,.879);
-  opacity(tech,ti*(1-te));inset(tech,27.91*(1-ti),13.45*(1-ti),27.44*(1-ti),13.45*(1-ti));tx(tech,0,0,1+.28*zi*(1-zo));
-  opacity(original,1-e(p,.755,.784));opacity(radar,e(p,.756,.790));
-  // News summaries reveal in-place, using actual categories and sources.
-  const entries=radar.querySelectorAll('article');entries.forEach((el,i)=>{const v=e(p,.779+i*.005,.804+i*.005);opacity(el,v);el.style.transform='translateY('+mix(2,0,v)+'cqw)'});
-  // A share tile lifts out of the device and changes to an Instagram-inspired
-  // gradient while becoming the phone's vertical screen.
+  // The teacher's extracted document reveals the closed, photographed book.
+  // The front cloth cover rotates around its actual hinge; its reverse is the
+  // illustrated page, and the two full photographic pages settle in place.
+  const rev=e(p,.470,.501),opening=e(p,.532,.567),closing=e(p,.605,.634),
+        turnAngle=opening*(1-closing),swingPos=e(p,.520,.532)*(1-e(p,.635,.643)),
+        coverIn=e(p,.469,.481),inHinge=(p>=.520&&p<.569)||(p>=.603&&p<.643),
+        fullyOpen=p>=.569&&p<.603;
+  // Keep a solid clean background and explicitly select the visible leaf face:
+  // no ghosting of the QR or doubling of the page during rotation.
+  opacity(cover,(p<.520||p>=.643)?coverIn*(1-e(p,.659,.660)):0);
+  inset(cover,24*(1-rev),26*(1-rev),22*(1-rev),26*(1-rev));
+  opacity(desk,inHinge?1:0);
+  opacity(book,fullyOpen||(inHinge&&turnAngle>.02)?1:0);
+  if(fullyOpen)inset(book,0,0,0,0);
+  else inset(book,19.5,1.2,15.7,Math.max(1.1,50*(1-e(turnAngle,.48,1))));
+  tx(book,0,0,1);
+  rect(swing,mix(22.6,50,swingPos),19.45,mix(54.2,47.8,swingPos),64.6);
+  swing.style.transform='perspective(1150px) rotateY('+(-180*turnAngle)+'deg)';
+  opacity(swing,inHinge?1:0);
+  swing.querySelector('.swing-front').style.visibility=turnAngle<.5?'visible':'hidden';
+  swing.querySelector('.swing-back').style.visibility=turnAngle>=.5?'visible':'hidden';
+  // A solid geometric reveal grows from the book into the information network.
+  const networkIn=e(p,.643,.659),grow=e(p,.644,.666);
+  opacity(network,p>=.643&&p<.708?1:0);
+  network.style.clipPath='circle('+mix(0,145,networkIn)+'% at 50% 55%)';
+  network.querySelector('.network-hub').style.transform='translate(-50%,-50%) scale('+mix(.19,1,grow)+')';
+  for(let i=0;i<networkNodes.length;i++){
+   const node=networkNodes[i],g=e(p,.643+i*.0016,.661+i*.0016);
+   node.line.style.transform='rotate(var(--angle)) scaleX('+g+')';opacity(node.line,g);
+   node.el.style.transform='translate(-50%,-50%) scale('+mix(.22,1,g)+')';opacity(node.el,e(g,.45,1));
+  }
+  // A circular reveal grows from the hub into a robot, followed by a match
+  // cut at the robot sensor and the car's sensor. The car signal becomes orbit.
+  const ri=e(p,.688,.707),rc=e(p,.735,.756),cs=e(p,.789,.811),st=e(p,.885,.917);
+  opacity(robot,ri>0&&p<.756?1:0);robot.style.clipPath='circle('+mix(0,145,ri)+'% at 50% 49%)';tx(robot,0,0,mix(1.05,1,ri));
+  opacity(car,rc>0&&p<.811?1:0);car.style.clipPath='circle('+mix(0,145,rc)+'% at 37% 42%)';tx(car,0,0,mix(1.07,1,rc));
+  opacity(satellite,cs>0?(1-st):0);satellite.style.clipPath='circle('+mix(0,145,cs)+'% at 36% 42%)';tx(satellite,0,0,mix(1.065,1,cs));
+  const robotRing=e(p,.721,.735),carRing=e(p,.778,.789);
+  opacity($('robot-pulse'),robotRing*(1-rc));$('robot-pulse').style.transform='translate(-50%,-50%) scale('+mix(.35,4,robotRing)+')';
+  opacity($('car-pulse'),carRing*(1-cs));$('car-pulse').style.transform='translate(-50%,-50%) scale('+mix(.35,4,carRing)+')';
+  for(const [i,el] of techPhotos.entries()){
+    const x=[ri,rc,cs][i];const cp=el.querySelector('.tech-photo-copy');opacity(cp,e(x,.34,1));cp.style.transform='translateY('+mix(2,0,x)+'cqw)';
+  }
+  // Satellite signals gather into a textured share card. Preserve the
+  // previously approved Instagram colors, screen and closing scene.
+  const converge=e(p,.832,.864),burst=e(p,.824,.840),packetOut=e(p,.856,.881);
+  opacity($('signal-particles'),burst*(1-packetOut));
+  for(const [i,o] of particles.entries()){
+   const q=e(converge,i*.022,.78+i*.018);
+   o.el.style.left=mix(o.x,50,q)+'%';o.el.style.top=mix(o.y,54,q)+'%';o.el.style.transform='translate(-50%,-50%) scale('+mix(1,.24,q)+')';o.el.style.backgroundColor=q>.5?'#d94b92':'#b3e3de';
+  }
   const lift=e(p,.846,.869),expand=e(p,.865,.906),out=e(p,.898,.933);
-  rect(share,mix(49,30.3,expand),mix(57,8.3,expand),mix(29,39.4,expand),mix(12,84,expand));
-  share.style.transform='perspective(900px) translateY('+mix(15,0,lift)+'%) rotateY('+mix(-12,0,lift)+'deg)';
+  rect(share,mix(45,30.3,expand),mix(49,8.3,expand),mix(12,39.4,expand),mix(10,84,expand));
+  share.style.transform='perspective(900px) translateY('+mix(11,0,lift)+'%) rotateY('+mix(-12,0,lift)+'deg)';
   share.style.setProperty('--share-color',String(expand));share.classList.toggle('colored',expand>.48);opacity(share,lift*(1-out));
   const pi=e(p,.899,.935);opacity(phone,pi);inset(phone,8.3*(1-pi),30.3*(1-pi),7.7*(1-pi),30.3*(1-pi));tx(phone,0,0,mix(1.06,1,pi));
   opacity(phoneUI,e(p,.927,.943));for(let i=0;i<6;i++){const u=e(p,.936+i*.003,.953+i*.003);opacity(phoneCards[i],u);phoneCards[i].style.transform='translateY('+(.6*(1-u))+'cqw)'}
