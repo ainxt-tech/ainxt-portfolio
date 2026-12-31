@@ -245,3 +245,17 @@ html[dir=ltr] .safe-name>small{font-size:2.55cqw}
  #tour .tour-copy #tour-description{font-size:12px;line-height:1.35;margin-bottom:4px}
  #tour .tour-copy .tour-navigation{margin-top:4px}
 }
+
+/* The journey is driven by the visitor's scroll, with no previous/next buttons. */
+#tour .tour-copy .tour-scroll-cue{font-size:13px;font-weight:600;color:#658075;line-height:1.45;margin:16px 0 0}
+#tour .tour-copy .tour-scroll-cue[hidden]{display:none}
+.safe-name{top:26%;gap:1.5cqw}
+.door-photo .safe-name{top:21.922%;gap:1.5cqw}
+.safe-name>small{font-size:3.15cqw;white-space:normal;max-width:100%;line-height:1.45}
+html[dir=ltr] .safe-name>small{font-size:2.65cqw}
+@media(max-width:900px) and (orientation:portrait){
+ #tour .tour-copy .tour-scroll-cue{font-size:12px;margin:3px 0}
+}
+@media(max-height:500px) and (orientation:landscape){
+ #tour .tour-copy .tour-scroll-cue{font-size:11px;margin:4px 0 0}
+}

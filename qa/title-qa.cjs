@@ -22,6 +22,7 @@ const scenes=[['safe',.288,'بيت القفل','#photo-closed'],['open',.347,'ب
     await page.waitForTimeout(130);
     const list=await page.evaluate(({name,label,selector})=>{
      let a=[],h=document.querySelector('#tour-chapter'),sub=document.querySelector('#tour-title'),photo=document.querySelector('#photo-stage'),r=photo.getBoundingClientRect();
+     if(document.querySelector('#tour-prev,#tour-next,.tour-navigation'))a.push('previous/next controls still present');
      if(h.textContent!==label&&name!=='files')a.push('chapter '+h.textContent);
      if(parseFloat(getComputedStyle(h).fontSize)<=parseFloat(getComputedStyle(sub).fontSize)*1.3)a.push('title not dominant');
      if(r.width<110||r.height<110)a.push('photo too small '+r.width);
@@ -38,7 +39,7 @@ const scenes=[['safe',.288,'بيت القفل','#photo-closed'],['open',.347,'ب
       if(q.getBoundingClientRect().width<26)a.push('QR tiny');
       if(![...document.querySelectorAll('#tour-actions a')].some(a=>a.href==='https://ainxt-tech.github.io/radar/'))a.push('bad Afaaq link');
      }
-     if(name==='safe'&&!document.querySelector('#photo-closed .safe-name').textContent.includes('لصنع خزنة للملفات'))a.push('safe title missing');
+     if(name==='safe'&&!document.querySelector('#photo-closed .safe-name').textContent.includes('برنامج يصنع خزنة لحماية ملفاتك'))a.push('safe title missing');
      if(name==='files'&&!document.querySelector('#doc-front').textContent.includes('احمِ ملفاتك الخاصة'))a.push('file text missing');
      return a
     },{name,label,selector});
