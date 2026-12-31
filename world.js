@@ -7,7 +7,7 @@ const LabWorld=(()=>{
  const ease=(a,b,p)=>{let t=clamp((p-a)/(b-a));return t*t*(3-2*t)};
  const imgs={};
  for(const [id,file] of Object.entries({room:'room-ainxt.webp',lock:'lock.jpg',safe:'motion/closed.webp',madar:'madar.webp',afaaq:'afaaq.webp'})){const im=new Image();im.src='assets/'+file;imgs[id]=im}
- const tiles={};let built=false,lockPlate;
+ const tiles={};let built=false,lockPlate,lockLanguage;
  const quads={
   lock:[[96,479],[434,476],[449,688],[95,704]],
   madar:[[762,35],[1341,33],[1341,311],[762,311]],
@@ -67,9 +67,33 @@ const LabWorld=(()=>{
   if(occlusion.length){g.save();g.globalCompositeOperation='destination-out';polygon(g,occlusion);g.fill();g.restore()}
   g.restore();return {b,x,y,w,h}
  }
+ // Put the name on the photographed door BEFORE the laptop perspective mapping.
+ // The very same labelled plate is used for the approach and the straightening shot.
+ function updateLockPlate(language){
+  const lang=language==='en'?'en':'ar';
+  if(lockLanguage===lang&&lockPlate)return;
+  const ar=lang==='ar',p=plate(imgs.safe,1050,660,'contain'),g=p.getContext('2d');
+  const side=660,x=(1050-side)/2+.495*side,top=.26*side,max=.41*side;
+  const titleSize=side*(ar?.0645:.051),tagSize=side*(ar?.0315:.0265);
+  g.direction=ar?'rtl':'ltr';g.textAlign='center';g.textBaseline='middle';
+  g.shadowColor='#071e1d9e';g.shadowOffsetY=.0015*side;g.shadowBlur=.003*side;
+  g.fillStyle='#f9edd2';g.font='900 '+titleSize+'px Arabic, Arial, sans-serif';
+  g.fillText(ar?'بيت القفل':'Lock House',x,top+titleSize*1.18/2,max);
+  g.fillStyle='#f0e2c3';g.font='700 '+tagSize+'px Arabic, Arial, sans-serif';
+  const words=(ar?'برنامج يصنع خزنة لحماية ملفاتك':'A program that creates vaults to protect your files').split(' ');
+  const lines=[];let line='';
+  for(const word of words){
+   const combined=line?line+' '+word:word;
+   if(line&&g.measureText(combined).width>max){lines.push(line);line=word}else line=combined;
+  }
+  if(line)lines.push(line);
+  const y=top+titleSize*1.18+.015*side;
+  lines.forEach((text,i)=>g.fillText(text,x,y+(i+.5)*tagSize*1.45,max));
+  lockPlate=p;tiles.lock=tile(lockPlate,quads.lock);lockLanguage=lang;
+ }
  function build(){
   if(!Object.values(imgs).every(im=>im.complete&&im.naturalWidth))return false;
-  lockPlate=plate(imgs.safe,1050,660,'contain');tiles.lock=tile(lockPlate,quads.lock);
+  updateLockPlate(document.documentElement.lang);
   // The boy's real silhouette is physically in front of the large display.
   const boy=[[1173,238],[1177,211],[1194,189],[1226,171],[1261,158],[1301,152],[1341,155],[1370,169],[1391,199],[1402,268],[1422,294],[1426,327],[1222,352],[1197,321],[1184,290]];
   tiles.madar=tile(plate(imgs.madar,1440,720,'contain'),quads.madar,boy);
@@ -79,7 +103,7 @@ const LabWorld=(()=>{
   tiles.social=tile(phone(),quads.social);
   built=true;return true
  }
- const ready=Promise.all([...Object.values(imgs).map(im=>typeof im.decode==='function'?im.decode().catch(()=>{}):new Promise(resolve=>{if(im.complete)resolve();else{im.addEventListener('load',resolve,{once:true});im.addEventListener('error',resolve,{once:true})}})),document.fonts?.load('700 32px Arabic').catch(()=>{})]).then(build);
+ const ready=Promise.all([...Object.values(imgs).map(im=>typeof im.decode==='function'?im.decode().catch(()=>{}):new Promise(resolve=>{if(im.complete)resolve();else{im.addEventListener('load',resolve,{once:true});im.addEventListener('error',resolve,{once:true})}})),document.fonts?.load('900 42px Arabic','بيت القفل برنامج يصنع خزنة لحماية ملفاتك').catch(()=>{})]).then(build);
  // Source-coordinate camera path: boy -> near laptop -> monitor -> tablet/robot -> phone.
  // Each hold is generous and smooth, with a wide establishing view between devices.
  const keyframes=[
@@ -106,8 +130,9 @@ const LabWorld=(()=>{
   for(let i=1;i<keyframes.length;i++){const a=keyframes[i-1],b=keyframes[i];if(p<=b.p){const u=pose(a,w,h,base),v=pose(b,w,h,base),f=ease(a.p,b.p,p);return{x:mix(u.x,v.x,f),y:mix(u.y,v.y,f),s:Math.exp(mix(Math.log(u.s),Math.log(v.s),f))}}}
   return pose(keyframes[keyframes.length-1],w,h,base)
  }
- function render(c,p,w,h,base){
+ function render(c,p,w,h,base,language=document.documentElement.lang){
   if(!built)return;
+  updateLockPlate(language);
   const o=cam(p,w,h,base),s=Math.max(o.s,w/SW,h/SH);
   const ox=clamp(w*.5-o.x*s,w-SW*s,0),oy=clamp(h*.5-o.y*s,h-SH*s,0);
   c.save();c.beginPath();c.rect(0,0,w,h);c.clip();c.imageSmoothingEnabled=true;c.imageSmoothingQuality='high';c.drawImage(imgs.room,ox,oy,SW*s,SH*s);
@@ -118,8 +143,9 @@ const LabWorld=(()=>{
   }
   c.restore()
  }
- function enter(c,p,w,h,base,rect){
+ function enter(c,p,w,h,base,rect,language=document.documentElement.lang){
   if(!built)return;
+  updateLockPlate(language);
   // Start with exactly the final pullback pose, then pan across the SAME desk.
   const x0=(w*.5-base.x)/base.s,y0=(h*.5-base.y)/base.s;
   const pan=ease(.163,.206,p),approach=ease(.193,.238,p);
