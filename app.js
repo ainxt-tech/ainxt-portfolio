@@ -15,7 +15,7 @@
  const desktopSpec={x:1278/1672,y:662/941,r:141/1672};
  const MATCH=.535, INTRO_END=.143, DURATION=110000;
  const panel=document.getElementById('project-panel'),panelContents=document.getElementById('panel-contents'),dialog=document.getElementById('dialog'),dialogBody=document.getElementById('dialog-body');
- const stops={home:0,lock:.288,madar:.510,afaaq:.730,social:.966};
+ const stops={home:0,lock:.288,madar:.510,afaaq:.744,social:.969};
  let lang='ar',currentPanel=null,panelW=0,panelH=0,dialogState=null,lastFocus=null;
  try{if(localStorage.getItem('ainxt-language')==='en')lang='en'}catch{}
  const L=(ar,en)=>lang==='ar'?ar:en;
@@ -247,7 +247,7 @@
    const el=e.target.closest('button,a');if(!el)return;
    if(el.dataset.tourgo){
     e.preventDefault();stop();LiveWorks.resumeGuidance();
-    const start=el.dataset.bridgeStart?Math.max(shown,Number(el.dataset.bridgeStart)):shown,end=Number(el.dataset.tourgo),duration=el.dataset.tourbridge==='yes'?1500:650;
+    const start=el.dataset.bridgeStart?Math.max(shown,Number(el.dataset.bridgeStart)):shown,end=Number(el.dataset.tourgo),duration=Number(el.dataset.tourd)||(el.dataset.tourbridge==='yes'?1500:650);
     // One animation loop owns scroll progress. This prevents two RAF loops fighting during navigation.
     moveState={start,end,duration,t0:performance.now()};schedule();
    }
