@@ -10,6 +10,8 @@
  hero.src='assets/hero.webp';lab.src='assets/room-ainxt.webp';orb.src='assets/orb.webp';
  let W=0,H=0,D=1,shown=0,target=0,raf=0,playing=false,autoStart=0,autoFrom=0,animated=false,isReady=false;
  let mobile=false,labImage,labSpec,chapterMove=0,moveState=null,drawnTour=false;
+ let initialized=false,bootExpired=false,pendingJump=null,entryGeometry=null;
+ const bootTimeout=setTimeout(()=>{bootExpired=true;root.classList.remove('booting')},15000);
  let scrollStart=0,scrollSpan=1,lastTickAt=0,navChapter=null,oldRange=-1;
  const navButtons=Array.from(document.querySelectorAll('.nav [data-jump]'));
  // Registration landmarks are the measured source pixels of the real photographed glass sphere.
@@ -139,7 +141,7 @@
     c.fillStyle='#f3efe5';c.fillRect(0,0,W,H);
     if(!tourNow){const d=details();
      if(p<.143){if(ip<MATCH)inkFrame(ip,d);else pullback(ip,d)}
-     else LabWorld.enter(c,p,W,H,d.base,StoryTour.entryRect(),lang);
+     else LabWorld.enter(c,p,W,H,d.base,p>=.222?(entryGeometry||(entryGeometry=StoryTour.entryRect())):null,lang);
     }
    }
    drawnTour=tourNow;
@@ -178,13 +180,15 @@
    }else{
      target=readProgress();
      // Time-based easing remains responsive even when a phone misses frames.
-     const tau=target>=.266&&shown>=.266?52:105;
+     const tau=Math.abs(target-shown)>.12?24:(target>=.266&&shown>=.266?34:66);
      shown=Math.abs(target-shown)<.00065?target:lerp(shown,target,1-Math.exp(-dt/tau));
    }
    frame(shown);
    if(playing||Math.abs(target-shown)>.0006)schedule();
  }
  function resize(){
+   if(!initialized)return;
+   entryGeometry=null;
    const oldY=scrollStart+target*scrollSpan,actualY=window.scrollY;
    metrics();
    const rect=stage.getBoundingClientRect(),nw=Math.max(1,rect.width),nh=Math.max(1,rect.height),nd=Math.min(devicePixelRatio||1,1.5);
@@ -201,10 +205,12 @@
    if(animated)frame(shown)
  }
  function setup(){
+   if(!initialized)return;
    isReady=hero.complete&&hero.naturalWidth&&lab.complete&&lab.naturalWidth&&LabWorld.isReady();
-   animated=!!(c&&isReady&&!mq.matches);
-   root.classList.toggle('motion',animated);root.classList.toggle('reduce',mq.matches);
-   if(animated){metrics();resize();schedule()}
+   animated=!!(c&&isReady&&!mq.matches&&!bootExpired);
+   root.classList.toggle('motion',animated);root.classList.toggle('reduce',mq.matches);root.classList.remove('booting');
+   entryGeometry=null;
+   if(animated){metrics();resize();frame(shown);schedule()}
    else{stop();opacity(opening,1);opacity(ending,0);StoryTour.render(0,lang)}
  }
  function stop(){chapterMove++;moveState=null;playing=false;play.classList.remove('playing');playText.textContent=L('تشغيل','Play');play.setAttribute('aria-label',L('تشغيل الرحلة','Play journey'))}
@@ -215,8 +221,9 @@
    if(from>.99){go(0);from=0;shown=0;frame(0)}
    playing=true;autoFrom=from;autoStart=performance.now();play.classList.add('playing');playText.textContent=L('إيقاف','Pause');play.setAttribute('aria-label',L('إيقاف الرحلة','Pause journey'));schedule();
  }
- function reset(){stop();LiveWorks.resumeGuidance();if(animated){go(0);shown=0;frame(0)}else window.scrollTo({top:0,behavior:'auto'})}
+ function reset(){if(!initialized&&!bootExpired)pendingJump="home";stop();LiveWorks.resumeGuidance();if(animated){go(0);shown=0;frame(0)}else window.scrollTo({top:0,behavior:'auto'})}
  function jump(where,updateHash=true){
+   if(!initialized&&!bootExpired){pendingJump=where;if(updateHash)history.replaceState(null,'','#'+where);return}
    stop();LiveWorks.resumeGuidance();if(dialog.open)dialog.close();
    if(animated){const p=stops[where]??0;shown=target=p;frame(p);go(p)}
    else if(where==='home'){window.scrollTo({top:0,behavior:'auto'})}
@@ -230,7 +237,7 @@
    document.querySelectorAll('[data-language]').forEach(el=>{el.textContent=L('EN','AR');el.setAttribute('aria-label',L('English','العربية'))});
    document.getElementById('menu').setAttribute('aria-label',L('القائمة','Menu'));
    document.getElementById('close-dialog').setAttribute('aria-label',L('إغلاق','Close'));
-   renderPanel(currentPanel);if(dialogState)renderDialog();if(animated)frame(shown)
+   renderPanel(currentPanel);if(dialogState)renderDialog();entryGeometry=null;if(animated)frame(shown)
  }
  function toggleLang(){lang=L('en','ar');try{localStorage.setItem('ainxt-language',lang)}catch{}translate()}
  function demoHtml(s){
@@ -289,8 +296,9 @@
  ['wheel','touchstart'].forEach(k=>window.addEventListener(k,e=>{if(!e.target.closest('.controls'))stop()},{passive:true}));
  window.addEventListener('keydown',e=>{if(['ArrowDown','ArrowUp','PageDown','PageUp','Home','End',' '].includes(e.key)&&(playing||moveState)&&e.target!==play)stop()});
  mq.addEventListener?mq.addEventListener('change',setup):mq.addListener(setup);
- hero.addEventListener('load',setup);lab.addEventListener('load',setup);orb.addEventListener('load',()=>{if(animated)resize()});
+ 
  const decoded=im=>typeof im.decode==='function'?im.decode().catch(()=>{}):new Promise(resolve=>{if(im.complete)resolve();else{im.addEventListener('load',resolve,{once:true});im.addEventListener('error',resolve,{once:true})}});
- Promise.all([decoded(hero),decoded(lab),decoded(orb),LabWorld.ready,StoryTour.ready]).then(()=>{setup();const hash=location.hash.slice(1);if(stops[hash]!==undefined&&hash!=='home')jump(hash,false)});
- translate();setup();
+ const finishStartup=()=>{if(initialized)return;initialized=true;clearTimeout(bootTimeout);setup();const hash=pendingJump||location.hash.slice(1);if(stops[hash]!==undefined&&hash!=='home')jump(hash,false)};
+ Promise.all([decoded(hero),decoded(lab),decoded(orb),LabWorld.ready,StoryTour.ready]).then(finishStartup,()=>{bootExpired=true;finishStartup()});
+ translate();
 })();

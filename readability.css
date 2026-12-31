@@ -1,0 +1,115 @@
+/* Readable, responsive typography without changing the approved photos. */
+html.booting .static-guide{display:none}
+html.booting #view{visibility:hidden}
+.stage .still{background-position:50% 50%}
+@media(max-width:759px) and (orientation:portrait){.stage .still{background-position:67% 50%}}
+html.booting .film{height:100vh;height:100svh}
+html.booting .stage{position:relative}
+@media(prefers-reduced-motion:reduce){html.booting .static-guide{display:block}}
+
+/* A shorter scroll distance, preserving the original sequence and proportions. */
+.motion .film{height:1580vh;height:1580svh}
+@media(max-width:900px) and (orientation:portrait){.motion .film{height:1590vh;height:1590svh}}
+@media(min-width:901px){#tour .tour-visual{width:60%}#tour .tour-copy{width:33%;right:clamp(14px,3.1vw,48px)}}
+#tour .tour-copy #tour-description{font-size:clamp(21px,1.85vw,29px);line-height:1.52;color:#314b40;margin:0 0 16px}
+#tour .tour-copy #tour-title{font-size:clamp(23px,2.2vw,34px);line-height:1.25}
+#tour .tour-copy .tour-scroll-cue{font-size:16px;color:#44695d;line-height:1.35;margin-top:12px}
+#tour .tour-actions button,#tour .tour-actions a{font-size:17px;line-height:1.25;padding:9px 14px;min-height:44px}
+#tour .tour-copy{overflow-wrap:anywhere}
+.message .byline{font-size:clamp(20px,1.8vw,26px)}
+.scroll-cue{font-size:17px}
+.stage header .nav button{font-size:16px}
+#guide p,.dialog-content p,.case-grid p,.demo-box p{font-size:clamp(18px,1.5vw,23px);line-height:1.65}
+.dialog-content .dialog-kicker,.dialog-menu button,.demo-result,.dialog-content button,.guide-inner .solid-button,.guide-inner .outline-button{font-size:18px}
+.dialog-content .dialog-close{font-size:28px}
+
+/* Object labels have a finite physical surface: enlarge the meaningful copy,
+   keep text away from the hinge, keypad, photographs, and QR codes. */
+.safe-name>small{font-size:3.7cqw;line-height:1.30}
+html[dir=ltr] .safe-name>small{font-size:3.0cqw}
+.macro-label,#folder-flap>span{font-size:4.6cqw}
+.folder-document small{font-size:3.15cqw}
+#doc-front b{font-size:4.6cqw}
+#doc-front span,.folder-document span{font-size:3.0cqw;line-height:1.24}
+.cover-typography>strong{font-size:6.4cqw}
+.cover-typography>span,.cover-typography>small{font-size:3.15cqw;line-height:1.25}
+.cover-typography{gap:1.1cqw;padding:1.8cqw 1.5cqw}
+.cover-typography .madar-qr{width:22cqw;height:22cqw}
+.page-title{font-size:4.05cqw;line-height:1.1}
+.illustrated-page{top:60.8%;padding:.65cqw 0 0}
+.illustrated-page h3{font-size:4.25cqw;line-height:1.12;margin:0 0 .6cqw}
+.illustrated-page p{font-size:3.8cqw;line-height:1.23;margin:0 0 .5cqw;font-weight:700}
+.illustrated-page span{font-size:2.85cqw;line-height:1.2;padding-top:.45cqw}
+.network-hub strong{font-size:4.9cqw}
+.network-node{font-size:3.9cqw;max-width:27cqw}
+.tech-photo-copy p{font-size:4.25cqw;line-height:1.27;font-weight:700}
+.tech-photo-copy>small,.tech-photo-copy>span{font-size:3.2cqw;line-height:1.25}
+.tech-photo-copy{gap:1.1cqw}
+.afaaq-qr-plate>small{font-size:3.0cqw;line-height:1.15}
+.share-card b{font-size:3.6cqw}.share-card small{font-size:2.7cqw}
+.phone-screen p{font-size:3.45cqw;line-height:1.22}
+.phone-link{font-size:3.05cqw;line-height:1.2;padding:1.65cqw .5cqw}
+.phone-grid span{font-size:3.35cqw;min-height:10cqw;line-height:1.2;white-space:normal}
+.phone-screen small{font-size:2.65cqw;line-height:1.25}
+html[dir=ltr] .cover-typography>strong{font-size:5.8cqw}
+html[dir=ltr] .tech-photo-copy p{font-size:3.65cqw;line-height:1.25}
+html[dir=ltr] .illustrated-page p{font-size:3.3cqw}
+html[dir=ltr] .illustrated-page h3{font-size:3.6cqw}
+html[dir=ltr] .illustrated-page span{font-size:2.45cqw}
+html[dir=ltr] .network-node{font-size:3.2cqw}
+html[dir=ltr] .phone-grid span{font-size:2.95cqw}
+
+/* Real demo UI: readable touch targets and comfortable article text. */
+#live-demo{font-size:17px}
+.live-brand{font-size:clamp(18px,2vw,24px)}
+.live-badge,.live-chip,.live-card-meta,.live-foot,.live-results-head,.live-mobile-nav,.live-filters label{font-size:14px}
+.live-nav button,.live-btn,.live-save,.live-tab,.live-link,.live-card-actions button,.live-roles button{font-size:16px}
+.live-hero p,.live-content .sub,.live-card p,.live-status,.lock-intro p,.lock-role,.lock-note,.lock-form label,.lock-error,.social-info{font-size:17px;line-height:1.5}
+.live-card h4,.lock-item b,.lock-file,.social-post b{font-size:18px;line-height:1.35}
+.lock-file span{font-size:15px}
+.lock-action{font-size:18px}
+.live-filters input,.live-filters select,.lock-form input,#live-nav-select{font-size:17px}
+#photo-close{font-size:17px}
+
+@media(max-width:900px) and (orientation:portrait){
+ #tour{grid-template-rows:minmax(0,1fr) auto;gap:7px;padding:4px 12px 6px}
+ #tour .tour-copy{justify-content:start;min-height:0;width:100%;padding:0 2px}
+ #tour .tour-copy #tour-chapter{font-size:clamp(32px,8.2vw,44px)}
+ #tour .tour-copy #tour-title{font-size:clamp(20px,5.45vw,26px);margin-bottom:6px;line-height:1.18}
+ #tour .tour-copy #tour-description{font-size:clamp(18px,5.15vw,22px);line-height:1.45;margin:0 0 9px}
+ #tour .tour-copy #tour-actions{gap:6px;margin-bottom:3px;flex-wrap:wrap}
+ #tour .tour-actions button,#tour .tour-actions a{font-size:16px;line-height:1.25;padding:7px 10px}
+ #tour .tour-copy .tour-scroll-cue{font-size:15px;margin:3px 0 0}
+ .message .byline{font-size:19px}
+ .scroll-cue{font-size:16px}
+ /* A stable photo area when the device has enough vertical room. */
+}
+@media(min-width:360px) and (max-width:900px) and (min-height:740px) and (orientation:portrait){
+ #tour{grid-template-rows:minmax(0,1fr) minmax(clamp(290px,41%,350px),auto)}
+}
+@media(max-height:739px) and (orientation:portrait){
+ #tour .tour-copy #tour-chapter{font-size:clamp(28px,7.7vw,36px)}
+ #tour .tour-copy #tour-title{font-size:clamp(18px,5vw,22px);margin:0 0 5px}
+ #tour .tour-copy #tour-description{font-size:clamp(17px,4.8vw,20px);line-height:1.35;margin-bottom:6px}
+ #tour .tour-copy .tour-scroll-cue{font-size:13px}
+ #tour .tour-actions button,#tour .tour-actions a{font-size:15px;padding:6px 9px}
+}
+@media(max-height:500px) and (orientation:landscape){
+ #tour .tour-copy{width:42%;right:10px;max-height:100%;overflow-y:auto}
+ #tour .tour-visual{width:54%}
+ #tour .tour-copy #tour-title{font-size:20px;line-height:1.2;margin-bottom:5px}
+ #tour .tour-copy #tour-description{font-size:17px;line-height:1.3;margin-bottom:6px}
+ #tour .tour-copy .tour-scroll-cue{font-size:13px;margin-top:3px}
+ #tour .tour-actions button,#tour .tour-actions a{font-size:15px;padding:5px 8px}
+ .stage header .nav button{font-size:13px}
+}
+@media(max-width:900px) and (orientation:portrait){
+ /* When a demo is deliberately opened, give its interactive content the whole
+    project viewport; the exit at the top remains reachable. */
+ #tour.show-demo{grid-template-rows:minmax(0,1fr)}
+ #tour.show-demo .tour-copy{display:none}
+ #tour.show-demo .tour-visual{height:100%;grid-row:1}
+ .live-hero p,.live-content .sub,.live-card p{font-size:16px}
+}
+
+html[dir=ltr] .page-title{font-size:3.2cqw}
