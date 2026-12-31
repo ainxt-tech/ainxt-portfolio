@@ -79,7 +79,7 @@ const LabWorld=(()=>{
   tiles.social=tile(phone(),quads.social);
   built=true;return true
  }
- const ready=Promise.all([...Object.values(imgs).map(im=>im.decode().catch(()=>{})),document.fonts?.load('700 32px Arabic').catch(()=>{})]).then(build);
+ const ready=Promise.all([...Object.values(imgs).map(im=>typeof im.decode==='function'?im.decode().catch(()=>{}):new Promise(resolve=>{if(im.complete)resolve();else{im.addEventListener('load',resolve,{once:true});im.addEventListener('error',resolve,{once:true})}})),document.fonts?.load('700 32px Arabic').catch(()=>{})]).then(build);
  // Source-coordinate camera path: boy -> near laptop -> monitor -> tablet/robot -> phone.
  // Each hold is generous and smooth, with a wide establishing view between devices.
  const keyframes=[

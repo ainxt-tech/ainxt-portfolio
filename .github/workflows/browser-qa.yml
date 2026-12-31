@@ -1,0 +1,24 @@
+name: Browser compatibility QA
+on:
+  push:
+    branches: [qa-browser-compat]
+permissions:
+  contents: read
+jobs:
+  browser:
+    name: ${{ matrix.engine }} — responsive motion
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, firefox, webkit]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save playwright@1.62.1
+      - run: npx playwright install --with-deps ${{ matrix.engine }}
+      - run: python3 -m http.server 8000 --bind 127.0.0.1 > /tmp/ainxt-qa-http.log 2>&1 &
+      - run: node qa/browser-qa.cjs ${{ matrix.engine }}
