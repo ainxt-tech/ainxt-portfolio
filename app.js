@@ -139,7 +139,7 @@
     c.fillStyle='#f3efe5';c.fillRect(0,0,W,H);
     if(!tourNow){const d=details();
      if(p<.143){if(ip<MATCH)inkFrame(ip,d);else pullback(ip,d)}
-     else LabWorld.enter(c,p,W,H,d.base,StoryTour.entryRect());
+     else LabWorld.enter(c,p,W,H,d.base,StoryTour.entryRect(),lang);
     }
    }
    drawnTour=tourNow;
