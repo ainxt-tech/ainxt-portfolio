@@ -6,7 +6,7 @@ const LabWorld=(()=>{
  const mix=(a,b,t)=>a+(b-a)*t;
  const ease=(a,b,p)=>{let t=clamp((p-a)/(b-a));return t*t*(3-2*t)};
  const imgs={};
- for(const [id,file] of Object.entries({room:'room-ainxt.webp',lock:'lock.jpg',madar:'madar.webp',afaaq:'afaaq.webp'})){const im=new Image();im.src='assets/'+file;imgs[id]=im}
+ for(const [id,file] of Object.entries({room:'room-ainxt.webp',lock:'lock.jpg',safe:'motion/closed.webp',madar:'madar.webp',afaaq:'afaaq.webp'})){const im=new Image();im.src='assets/'+file;imgs[id]=im}
  const tiles={};let built=false,lockPlate;
  const quads={
   lock:[[96,479],[434,476],[449,688],[95,704]],
@@ -69,7 +69,7 @@ const LabWorld=(()=>{
  }
  function build(){
   if(!Object.values(imgs).every(im=>im.complete&&im.naturalWidth))return false;
-  lockPlate=plate(imgs.lock,1050,660,'contain');tiles.lock=tile(lockPlate,quads.lock);
+  lockPlate=plate(imgs.safe,1050,660,'contain');tiles.lock=tile(lockPlate,quads.lock);
   // The boy's real silhouette is physically in front of the large display.
   const boy=[[1173,238],[1177,211],[1194,189],[1226,171],[1261,158],[1301,152],[1341,155],[1370,169],[1391,199],[1402,268],[1422,294],[1426,327],[1222,352],[1197,321],[1184,290]];
   tiles.madar=tile(plate(imgs.madar,1440,720,'contain'),quads.madar,boy);

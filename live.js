@@ -218,5 +218,5 @@ const LiveWorks=(()=>{
  });
  root.addEventListener('input',e=>{if(e.target.id==='live-query'){interaction();query=e.target.value;limit=12;updateResults()}});
  root.addEventListener('change',e=>{if(e.target.id==='live-nav-select'){interaction();if(e.target.value==='saved'){resetFilters();savedOnly=true;paint()}else setPage(e.target.value);return}if(e.target.id==='live-filter'||e.target.id==='live-source'){interaction();if(e.target.id==='live-filter')filter=e.target.value;else source=e.target.value;limit=12;updateResults()}});
- return {render,hide,resumeGuidance};
+ return {render,hide,resumeGuidance,enterManual:()=>setManual(true)};
 })();

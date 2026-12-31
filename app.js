@@ -15,7 +15,7 @@
  const desktopSpec={x:1278/1672,y:662/941,r:141/1672};
  const MATCH=.535, INTRO_END=.143, DURATION=110000;
  const panel=document.getElementById('project-panel'),panelContents=document.getElementById('panel-contents'),dialog=document.getElementById('dialog'),dialogBody=document.getElementById('dialog-body');
- const stops={home:0,lock:.285,madar:.490,afaaq:.716,social:.932};
+ const stops={home:0,lock:.288,madar:.510,afaaq:.730,social:.966};
  let lang='ar',currentPanel=null,panelW=0,panelH=0,dialogState=null,lastFocus=null;
  try{if(localStorage.getItem('ainxt-language')==='en')lang='en'}catch{}
  const L=(ar,en)=>lang==='ar'?ar:en;
